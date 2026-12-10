@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracking Servis Online</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1b5e20;
+      --primary-soft: #dcfce7;
+      --border: #e2e8f0;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --err-bg: #fee2e2;
+      --err-fg: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .container { max-width: 560px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(27, 94, 32, 0.18);
+    }
+    .hero h1 { margin: 0 0 4px 0; font-size: 20px; }
+    .hero p { margin: 0; font-size: 13px; opacity: .92; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .04);
+    }
+    .search-row { display: flex; gap: 8px; }
+    .search-row input {
+      flex: 1; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid #cbd5e1; font-size: 14px; outline: none;
+    }
+    .search-row input:focus { border-color: var(--primary); }
+    .btn {
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 12px; padding: 12px 16px; font-weight: 700;
+      font-size: 14px; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-outline {
+      background: #fff; color: var(--primary); border: 1.5px solid var(--primary);
+    }
+    .btn-wa { background: #16a34a; }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      font-weight: 700; font-size: 12px; background: var(--primary-soft); color: var(--primary);
+    }
+    .badge-err { background: var(--err-bg); color: var(--err-fg); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .row {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13px;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: var(--muted); }
+    .val { font-weight: 700; text-align: right; }
+    .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .step { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+    .dot {
+      width: 22px; height: 22px; border-radius: 999px; display: flex;
+      align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+      background: #e2e8f0; color: #64748b; flex-shrink: 0;
+    }
+    .step.done { color: var(--text); font-weight: 600; }
+    .step.done .dot { background: var(--primary); color: #fff; }
+    .step.active { color: var(--primary); font-weight: 700; }
+    .step.active .dot { background: #16a34a; color: #fff; box-shadow: 0 0 0 4px #dcfce7; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .actions .btn { flex: 1; min-width: 140px; font-size: 13px; padding: 10px 12px; }
+    .muted-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1 id="shopName">Tracking Servis Online</h1>
+      <p id="shopMeta">Memuat informasi bengkel...</p>
+    </div>
+
+    <div class="card">
+      <div class="search-row">
+        <input id="codeInput" type="text" placeholder="Masukkan Kode Tiket (misal: SRV-173...)" />
+        <button class="btn" onclick="lookupTicket()">Cek</button>
+      </div>
+      <div class="muted-note">Scan QR / Barcode pada nota servis atau masukkan kode tiket Anda untuk melihat progres perbaikan terbaru.</div>
+    </div>
+
+    <div id="resultArea"></div>
+  </div>
+
+  <script>
+    const STEPS = ["Unit Diterima (Antri)", "Diagnosa Teknisi", "Konfirmasi Biaya", "Sedang Dikerjakan", "Selesai Diperbaiki", "Sudah Diambil"];
+    let db = null;
+
+    function fmtRp(n) {
+      if (!n || n <= 0) return "Menunggu diagnosa";
+      return "Rp " + Math.round(n).toLocaleString("id-ID");
+    }
+
+    function fmtDate(ms) {
+      if (!ms) return "-";
+      return new Date(ms).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    async function loadData() {
+      const resArea = document.getElementById("resultArea");
+      try {
+        const res = await fetch("./tickets.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("Data tracking belum dipublikasikan.");
+        db = await res.json();
+        const shop = db.shop || {};
+        document.getElementById("shopName").textContent = shop.name || "Tracking Servis Online";
+        document.getElementById("shopMeta").textContent = [shop.address, shop.phoneDisplay ? "WA: " + shop.phoneDisplay : ""].filter(Boolean).join(" • ");
+
+        const params = new URLSearchParams(window.location.search);
+        const q = (params.get("kode") || params.get("code") || "").trim();
+        if (q) {
+          document.getElementById("codeInput").value = q;
+          renderTicketLookup(q);
+        } else {
+          resArea.innerHTML = '<div class="card"><p style="margin:0;font-size:13px;color:#475569;">Silakan masukkan kode servis (contoh: <b>SRV-173...</b>) atau scan QR Code di struk tanda terima Anda.</p></div>';
+        }
+      } catch (err) {
+        resArea.innerHTML = '<div class="card"><span class="badge badge-err">Gagal Memuat</span><p class="muted-note">' + (err.message || "Periksa koneksi internet Anda.") + '</p></div>';
+      }
+    }
+
+    function lookupTicket() {
+      const q = document.getElementById("codeInput").value.trim();
+      const url = new URL(window.location.href);
+      if (q) url.searchParams.set("kode", q);
+      else url.searchParams.delete("kode");
+      window.history.replaceState({}, "", url);
+      renderTicketLookup(q);
+    }
+
+    function renderTicketLookup(query) {
+      const resArea = document.getElementById("resultArea");
+      if (!db || !query) return;
+      const clean = query.toLowerCase().replace(/^#/, "");
+      const t = (db.tickets || []).find(item =>
+        (item.serviceId && item.serviceId.toLowerCase() === clean) ||
+        String(item.id) === clean
+      );
+      if (!t) {
+        resArea.innerHTML = '<div class="card"><span class="badge badge-warn">Tiket Tidak Ditemukan</span><p class="muted-note">Kode tiket <b>' + escapeHtml(query) + '</b> belum ditemukan atau belum disinkronkan oleh toko. Hubungi admin toko jika baru saja mendaftar.</p></div>';
+        return;
+      }
+
+      const shop = db.shop || {};
+      const badgeClass = t.isFailure ? "badge-err" : (t.status === "KONFIRMASI" ? "badge-warn" : "");
+      const activeStep = t.statusStep;
+      const stepsHtml = t.isFailure
+        ? '<p class="muted-note" style="color:#991b1b;font-weight:700;">Status Akhir: ' + escapeHtml(t.statusLabel) + '</p>'
+        : '<div class="steps">' + STEPS.map((label, idx) => {
+            const cls = idx < activeStep ? "done" : (idx === activeStep ? "active" : "");
+            const mark = idx <= activeStep ? "✓" : (idx + 1);
+            return '<div class="step ' + cls + '"><div class="dot">' + mark + '</div><div>' + label + '</div></div>';
+          }).join("") + '</div>';
+
+      const displayTotal = t.totalPrice > 0 ? t.totalPrice : t.estimatedCost;
+      const remaining = Math.max(0, (displayTotal || 0) - (t.downPayment || 0));
+      const waText = encodeURIComponent("Halo " + (shop.name || "") + ", saya ingin menanyakan update servis kode " + t.serviceId + " (" + t.deviceModel + ").");
+      const waBtn = shop.phone ? '<a class="btn btn-wa" target="_blank" href="https://wa.me/' + shop.phone + '?text=' + waText + '">Chat WhatsApp Toko</a>' : '';
+      const tgBtn = shop.telegramBot ? '<a class="btn btn-outline" target="_blank" href="https://t.me/' + shop.telegramBot + '?start=' + encodeURIComponent(t.serviceId) + '">Pantau via Telegram Bot</a>' : '';
+
+      resArea.innerHTML =
+        '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+            '<div>' +
+              '<div style="font-size:11px;color:#64748b;">KODE TIKET SERVIS</div>' +
+              '<div style="font-size:18px;font-weight:800;color:#1b5e20;">' + escapeHtml(t.serviceId) + '</div>' +
+            '</div>' +
+            '<span class="badge ' + badgeClass + '">' + escapeHtml(t.statusLabel) + '</span>' +
+          '</div>' +
+          '<div class="row"><span class="label">Perangkat</span><span class="val">' + escapeHtml(t.deviceModel) + '</span></div>' +
+          '<div class="row"><span class="label">Pelanggan</span><span class="val">' + escapeHtml(t.customerMasked) + '</span></div>' +
+          '<div class="row"><span class="label">Keluhan</span><span class="val">' + escapeHtml(t.damageDescription) + '</span></div>' +
+          '<div class="row"><span class="label">Teknisi</span><span class="val">' + escapeHtml(t.technicianName || "Tim Teknisi") + '</span></div>' +
+          '<div class="row"><span class="label">Estimasi / Total Biaya</span><span class="val">' + fmtRp(displayTotal) + '</span></div>' +
+          (t.downPayment > 0 ? '<div class="row"><span class="label">Uang Muka (DP)</span><span class="val">' + fmtRp(t.downPayment) + '</span></div>' : '') +
+          (displayTotal > 0 ? '<div class="row"><span class="label">Sisa Pembayaran</span><span class="val">' + fmtRp(remaining) + '</span></div>' : '') +
+          (t.estimatedCompletionTime ? '<div class="row"><span class="label">Estimasi Selesai</span><span class="val">' + escapeHtml(t.estimatedCompletionTime) + '</span></div>' : '') +
+          (t.warrantyDays > 0 ? '<div class="row"><span class="label">Garansi</span><span class="val">' + t.warrantyDays + ' Hari</span></div>' : '') +
+          '<div class="row"><span class="label">Update Terakhir</span><span class="val">' + fmtDate(t.updatedAt) + '</span></div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div style="font-weight:700;font-size:14px;">Progres Pengerjaan</div>' +
+          stepsHtml +
+          '<div class="actions">' +
+            '<button class="btn btn-outline" onclick="loadData()">Refresh Status</button>' +
+            waBtn +
+            tgBtn +
+          '</div>' +
+        '</div>';
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    document.getElementById("codeInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") lookupTicket();
+    });
+    loadData();
+  </script>
+</body>
+</html>
