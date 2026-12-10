@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LCD Price Checker</title>
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ----- HEADER ----- */
+        .header {
+            background: linear-gradient(135deg, #0b2b4a 0%, #1a4b6d 100%);
+            color: white;
+            padding: 20px 28px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 13px;
+            font-weight: 400;
+            opacity: 0.75;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-settings {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-settings:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .data-status {
+            font-size: 13px;
+            opacity: 0.8;
+            background: rgba(255,255,255,0.10);
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .data-status.loaded {
+            background: rgba(34,197,94,0.25);
+            color: #86efac;
+        }
+
+        /* ----- TOOLBAR ----- */
+        .toolbar {
+            background: white;
+            padding: 16px 24px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .search-box {
+            flex: 1 1 280px;
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 0 14px;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #1a4b6d;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26,75,109,0.10);
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 11px 10px;
+            font-size: 15px;
+            width: 100%;
+            outline: none;
+            color: #0b2b4a;
+        }
+
+        .search-box input::placeholder {
+            color: #94a3b8;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .filter-group select {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0b2b4a;
+            cursor: pointer;
+            outline: none;
+            min-width: 130px;
+        }
+
+        .filter-group select:focus {
+            border-color: #1a4b6d;
+        }
+
+        .stats {
+            font-size: 14px;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 5px 18px;
+            border-radius: 30px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .stats strong {
+            color: #0b2b4a;
+        }
+
+        /* ----- TABLE ----- */
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            padding: 0 4px 4px 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 600px;
+        }
+
+        thead {
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        thead th {
+            text-align: left;
+            padding: 14px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #475569;
+            position: sticky;
+            top: 0;
+            background: #f8fafc;
+            z-index: 2;
+        }
+
+        thead th:first-child { width: 38%; }
+        thead th:nth-child(2) { width: 18%; text-align: right; }
+        thead th:nth-child(3) { width: 18%; text-align: right; }
+        thead th:last-child { width: 26%; text-align: right; }
+
+        tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: 0.12s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody td {
+            padding: 12px 18px;
+            vertical-align: middle;
+            color: #1e293b;
+        }
+
+        tbody td:first-child {
+            font-weight: 500;
+        }
+
+        tbody td:not(:first-child) {
+            text-align: right;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .product-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .product-name .icon-lcd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #dbeafe;
+            color: #1a4b6d;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 0 10px;
+            border-radius: 20px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .price {
+            color: #0b2b4a;
+        }
+
+        .price-service {
+            color: #b45309;
+        }
+
+        .price-service .note {
+            font-weight: 400;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-left: 4px;
+        }
+
+        .badge-type {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #e2e8f0;
+            color: #475569;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-type.iphone { background: #e0f2fe; color: #0369a1; }
+        .badge-type.samsung { background: #dbeafe; color: #1d4ed8; }
+        .badge-type.oppo { background: #fce7f3; color: #be185d; }
+        .badge-type.xiaomi { background: #fef9c3; color: #a16207; }
+        .badge-type.vivo { background: #d1fae5; color: #065f46; }
+        .badge-type.infinix { background: #e0e7ff; color: #3730a3; }
+        .badge-type.realme { background: #f3e8ff; color: #7c3aed; }
+        .badge-type.asus { background: #fef3c7; color: #92400e; }
+        .badge-type.huawei { background: #fce4ec; color: #b71c1c; }
+        .badge-type.lenovo { background: #e8f5e9; color: #1b5e20; }
+        .badge-type.nokia { background: #e3f2fd; color: #0d47a1; }
+        .badge-type.sony { background: #f3e5f5; color: #4a148c; }
+        .badge-type.lain { background: #f1f5f9; color: #475569; }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #94a3b8;
+        }
+
+        .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+        .empty-state p { font-size: 16px; font-weight: 500; }
+        .empty-state .sub { font-size: 14px; color: #b0b8c4; margin-top: 4px; }
+
+        /* ----- MODAL ----- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            max-width: 520px;
+            width: 100%;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalIn 0.25s ease;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal h2 {
+            font-size: 20px;
+            color: #0b2b4a;
+            margin-bottom: 8px;
+        }
+
+        .modal .desc {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal .file-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .modal .file-area:hover {
+            border-color: #1a4b6d;
+            background: #f8fafc;
+        }
+
+        .modal .file-area input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .modal .file-area .icon-upload {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .modal .file-area .label {
+            font-weight: 600;
+            color: #0b2b4a;
+        }
+
+        .modal .file-area .hint {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .modal .file-info {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #0b2b4a;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal .file-info.show {
+            display: flex;
+        }
+
+        .modal .file-info .remove {
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            background: none;
+            border: none;
+        }
+
+        .modal .btn-primary {
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            background: #1a4b6d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal .btn-primary:hover {
+            background: #0b2b4a;
+        }
+
+        .modal .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .modal .btn-secondary {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            background: #f1f5f9;
+            color: #475569;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .modal .btn-danger {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .modal .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 768px) {
+            .header {
+                padding: 16px 20px;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .header h1 { font-size: 20px; justify-content: center; flex-wrap: wrap; }
+            .header-actions { justify-content: center; }
+            .toolbar { flex-direction: column; align-items: stretch; padding: 14px 16px; }
+            .filter-group { justify-content: stretch; }
+            .filter-group select { flex: 1; min-width: 0; }
+            .stats { text-align: center; }
+            thead th, tbody td { padding: 10px 12px; font-size: 13px; }
+            .modal { padding: 24px; margin: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .header h1 { font-size: 17px; }
+            .header h1 small { display: block; font-size: 11px; }
+            .btn-settings { font-size: 12px; padding: 6px 14px; }
+        }
+
+        .table-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .table-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0b2b4a;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 2000;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { background: #16a34a; }
+        .toast.error { background: #dc2626; }
+        .toast.info { background: #1a4b6d; }
+
+        /* ----- LOGIN ----- */
+        body.locked .app-container { display: none; }
+        .login-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0b2b4a 0%, #1a4b6d 100%);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        body.locked .login-overlay { display: flex; }
+        .login-box {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 380px;
+            padding: 36px 32px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .login-icon { font-size: 44px; margin-bottom: 8px; }
+        .login-box h2 { font-size: 22px; color: #0b2b4a; margin-bottom: 6px; }
+        .login-box p { font-size: 14px; color: #64748b; margin-bottom: 20px; }
+        .login-box input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            color: #0b2b4a;
+        }
+        .login-box input:focus { border-color: #1a4b6d; box-shadow: 0 0 0 4px rgba(26,75,109,0.10); }
+        .login-box button {
+            width: 100%;
+            margin-top: 14px;
+            padding: 12px;
+            background: #1a4b6d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .login-box button:hover { background: #0b2b4a; }
+        .login-box button:disabled { opacity: 0.6; cursor: wait; }
+        .login-error { min-height: 20px; margin-top: 10px; font-size: 13px; color: #dc2626; font-weight: 500; }
+    </style>
+</head>
+<body class="locked">
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>
+            📱 LCD Price Checker
+            <small>— cek harga cepat</small>
+        </h1>
+        <div class="header-actions">
+            <span class="data-status" id="dataStatus">⚠️ Belum ada data</span>
+            <button class="btn-settings" id="btnLogout">🔓 Keluar</button>
+        </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <div class="search-box">
+            <span style="color:#94a3b8; font-size:18px;">🔍</span>
+            <input type="text" id="searchInput" placeholder="Cari produk LCD..." />
+        </div>
+        <div class="filter-group">
+            <label for="brandFilter">Brand</label>
+            <select id="brandFilter">
+                <option value="all">Semua Brand</option>
+            </select>
+        </div>
+        <div class="stats" id="statsDisplay">
+            <strong id="countDisplay">0</strong> produk
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrapper">
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Produk</th>
+                        <th>Harga Pokok</th>
+                        <th>Harga Jual</th>
+                        <th>Harga + Servis</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <div class="icon">📂</div>
+                            <p>Belum ada data</p>
+                            <div class="sub">Data tidak tersedia</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- LOGIN -->
+<div class="login-overlay" id="loginOverlay">
+    <form class="login-box" id="loginForm" autocomplete="on">
+        <div class="login-icon">🔒</div>
+        <h2>LCD Price Checker</h2>
+        <p>Masukkan password untuk melihat daftar harga.</p>
+        <input type="password" id="passwordInput" placeholder="Password" autocomplete="current-password" required />
+        <div class="login-error" id="loginError"></div>
+        <button type="submit" id="btnLogin">Masuk</button>
+    </form>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+    // ============================================================
+    //  KONFIGURASI
+    // ============================================================
+    const ENC_FILE = 'data.enc';           // data terenkripsi (hasil encrypt.js)
+    const SESSION_KEY = 'lcd_session_key'; // kunci sesi (hilang saat tab ditutup)
+
+    // ============================================================
+    //  DOM REFS
+    // ============================================================
+    const tbody = document.getElementById('tableBody');
+    const searchInput = document.getElementById('searchInput');
+    const brandFilter = document.getElementById('brandFilter');
+    const countDisplay = document.getElementById('countDisplay');
+    const dataStatus = document.getElementById('dataStatus');
+    const toast = document.getElementById('toast');
+    const loginForm = document.getElementById('loginForm');
+    const passwordInput = document.getElementById('passwordInput');
+    const loginError = document.getElementById('loginError');
+    const btnLogin = document.getElementById('btnLogin');
+    const btnLogout = document.getElementById('btnLogout');
+
+    let rawData = [];
+    let toastTimeout = null;
+
+    // ============================================================
+    //  UTILITY
+    // ============================================================
+    function formatRupiah(num) {
+        if (num >= 1000000) {
+            return 'Rp ' + (num / 1000000).toFixed(1).replace('.', ',') + ' jt';
+        }
+        return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function getBrand(name) {
+        const upper = name.toUpperCase();
+        if (upper.includes(' IPHONE')) return 'iPhone';
+        if (upper.includes(' SAMSUNG')) return 'Samsung';
+        if (upper.includes(' OPPO')) return 'Oppo';
+        if (upper.includes(' XIAOMI')) return 'Xiaomi';
+        if (upper.includes(' VIVO')) return 'Vivo';
+        if (upper.includes(' INFINIX')) return 'Infinix';
+        if (upper.includes(' REALME')) return 'Realme';
+        if (upper.includes(' ASUS')) return 'Asus';
+        if (upper.includes(' HUAWEI')) return 'Huawei';
+        if (upper.includes(' LENOVO')) return 'Lenovo';
+        if (upper.includes(' NOKIA')) return 'Nokia';
+        if (upper.includes(' SONY')) return 'Sony';
+        return 'Lain';
+    }
+
+    function showToast(message, type = 'info') {
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toast.textContent = message;
+        toast.className = 'toast ' + type + ' show';
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // ============================================================
+    //  POPULATE BRAND FILTER
+    // ============================================================
+    function populateBrands(data) {
+        const brandSet = new Set();
+        data.forEach(item => {
+            brandSet.add(getBrand(item[0]));
+        });
+        const currentValue = brandFilter.value;
+        brandFilter.innerHTML = '<option value="all">Semua Brand</option>';
+        Array.from(brandSet).sort().forEach(b => {
+            const opt = document.createElement('option');
+            opt.value = b;
+            opt.textContent = b;
+            brandFilter.appendChild(opt);
+        });
+        if (currentValue && brandSet.has(currentValue)) {
+            brandFilter.value = currentValue;
+        }
+    }
+
+    // ============================================================
+    //  RENDER TABLE
+    // ============================================================
+    function render() {
+        if (!rawData || rawData.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        <div class="icon">📂</div>
+                        <p>Belum ada data</p>
+                        <div class="sub">Data tidak tersedia</div>
+                    </td>
+                </tr>
+            `;
+            countDisplay.textContent = '0';
+            dataStatus.textContent = '⚠️ Belum ada data';
+            dataStatus.className = 'data-status';
+            return;
+        }
+
+        const keyword = searchInput.value.toLowerCase().trim();
+        const selectedBrand = brandFilter.value;
+
+        const filtered = rawData.filter(item => {
+            const name = item[0];
+            const brand = getBrand(name);
+            const matchBrand = selectedBrand === 'all' || brand === selectedBrand;
+            const matchSearch = name.toLowerCase().includes(keyword);
+            return matchBrand && matchSearch;
+        });
+
+        countDisplay.textContent = filtered.length;
+        dataStatus.textContent = `✅ ${rawData.length} produk tersimpan`;
+        dataStatus.className = 'data-status loaded';
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        <div class="icon">🔍</div>
+                        <p>Tidak ada produk yang ditemukan</p>
+                        <div class="sub">Coba ubah kata kunci atau filter brand</div>
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        let html = '';
+        filtered.forEach(item => {
+            const name = item[0];
+            const pokok = item[1];
+            const jual = item[2];
+            const service = item[3];
+            const brand = getBrand(name);
+            const brandClass = brand.toLowerCase();
+
+            html += `
+                <tr>
+                    <td>
+                        <div class="product-name">
+                            <span class="icon-lcd">LCD</span>
+                            <span>${name}</span>
+                            <span class="badge-type ${brandClass}">${brand}</span>
+                        </div>
+                    </td>
+                    <td class="price">${formatRupiah(pokok)}</td>
+                    <td class="price">${formatRupiah(jual)}</td>
+                    <td class="price-service">
+                        ${formatRupiah(service)}
+                        <span class="note">+servis</span>
+                    </td>
+                </tr>
+            `;
+        });
+
+        tbody.innerHTML = html;
+    }
+
+    // ============================================================
+    //  PARSE CSV
+    // ============================================================
+    function parseCSV(text) {
+        const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
+        if (lines.length === 0) return [];
+
+        const result = [];
+        // Skip header jika ada (cari baris yang mengandung "Nama Produk" atau "LCD")
+        let startIndex = 0;
+        if (lines[0].toLowerCase().includes('nama') || lines[0].toLowerCase().includes('produk')) {
+            startIndex = 1;
+        }
+
+        for (let i = startIndex; i < lines.length; i++) {
+            // Parse CSV dengan handling koma dalam tanda kutip
+            const line = lines[i];
+            const values = [];
+            let current = '';
+            let inQuotes = false;
+
+            for (let j = 0; j < line.length; j++) {
+                const char = line[j];
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    values.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            values.push(current.trim());
+
+            if (values.length >= 4) {
+                const name = values[0];
+                const pokok = parseFloat(values[1].replace(/\./g, '').replace(/,/g, ''));
+                const jual = parseFloat(values[2].replace(/\./g, '').replace(/,/g, ''));
+                const service = parseFloat(values[3].replace(/\./g, '').replace(/,/g, ''));
+
+                if (!isNaN(pokok) && !isNaN(jual) && !isNaN(service) && name.length > 0) {
+                    result.push([name, pokok, jual, service]);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    // ============================================================
+    //  KRIPTOGRAFI (WebCrypto: PBKDF2 + AES-GCM)
+    // ============================================================
+    function b64ToBytes(s) {
+        return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    }
+    function bytesToB64(buf) {
+        let s = '';
+        new Uint8Array(buf).forEach(b => s += String.fromCharCode(b));
+        return btoa(s);
+    }
+
+    async function fetchEncrypted() {
+        const res = await fetch(ENC_FILE + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('Tidak bisa memuat ' + ENC_FILE + ' (HTTP ' + res.status + ')');
+        return res.json();
+    }
+
+    async function deriveKey(password, pkg) {
+        const base = await crypto.subtle.importKey(
+            'raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']
+        );
+        return crypto.subtle.deriveKey(
+            { name: 'PBKDF2', salt: b64ToBytes(pkg.salt), iterations: pkg.iter, hash: 'SHA-256' },
+            base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']
+        );
+    }
+
+    async function decryptWith(key, pkg) {
+        const buf = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: b64ToBytes(pkg.iv) }, key, b64ToBytes(pkg.data)
+        );
+        return new TextDecoder().decode(buf);
+    }
+
+    // ============================================================
+    //  LOGIN / LOGOUT
+    // ============================================================
+    function showApp(csvText) {
+        const data = parseCSV(csvText.replace(/^﻿/, ''));
+        if (data.length === 0) throw new Error('Isi data kosong / format salah');
+        rawData = data;
+        populateBrands(rawData);
+        render();
+        document.body.classList.remove('locked');
+    }
+
+    async function login(password) {
+        const pkg = await fetchEncrypted();
+        const key = await deriveKey(password, pkg);
+        let text;
+        try {
+            text = await decryptWith(key, pkg);
+        } catch (e) {
+            const err = new Error('Password salah');
+            err.wrongPassword = true;
+            throw err;
+        }
+        showApp(text);
+        try {
+            const raw = await crypto.subtle.exportKey('raw', key);
+            sessionStorage.setItem(SESSION_KEY, bytesToB64(raw));
+        } catch (e) {}
+    }
+
+    async function tryAutoLogin() {
+        let saved = null;
+        try { saved = sessionStorage.getItem(SESSION_KEY); } catch (e) {}
+        if (!saved) return false;
+        try {
+            const pkg = await fetchEncrypted();
+            const key = await crypto.subtle.importKey(
+                'raw', b64ToBytes(saved), { name: 'AES-GCM' }, false, ['decrypt']
+            );
+            showApp(await decryptWith(key, pkg));
+            return true;
+        } catch (e) {
+            try { sessionStorage.removeItem(SESSION_KEY); } catch (e2) {}
+            return false;
+        }
+    }
+
+    function logout() {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+        rawData = [];
+        tbody.innerHTML = '';
+        searchInput.value = '';
+        passwordInput.value = '';
+        loginError.textContent = '';
+        document.body.classList.add('locked');
+        passwordInput.focus();
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pw = passwordInput.value;
+        if (!pw) return;
+        btnLogin.disabled = true;
+        btnLogin.textContent = 'Memeriksa...';
+        loginError.textContent = '';
+        try {
+            if (!window.crypto || !crypto.subtle) {
+                throw new Error('Browser butuh HTTPS atau localhost untuk login');
+            }
+            await login(pw);
+            passwordInput.value = '';
+        } catch (err) {
+            loginError.textContent = err.wrongPassword ? '❌ Password salah.' : '⚠️ ' + err.message;
+            passwordInput.select();
+        } finally {
+            btnLogin.disabled = false;
+            btnLogin.textContent = 'Masuk';
+        }
+    });
+
+    btnLogout.addEventListener('click', logout);
+
+    // ============================================================
+    //  SEARCH & FILTER EVENTS
+    // ============================================================
+    searchInput.addEventListener('input', render);
+    brandFilter.addEventListener('change', render);
+
+    // ============================================================
+    //  INIT
+    // ============================================================
+    tryAutoLogin().then(ok => { if (!ok) passwordInput.focus(); });
+</script>
+
+</body>
+</html>
