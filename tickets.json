@@ -8,7 +8,7 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1796990615864
+    "generatedAt": 1796997922144
   },
   "tickets": [
     {
@@ -1084,7 +1084,7 @@
     },
     {
       "serviceId": "SRV-1795273620",
-      "id": 62,
+      "id": 61,
       "status": "DIAMBIL",
       "statusLabel": "Diambil",
       "statusStep": 5,
@@ -1120,34 +1120,39 @@
     },
     {
       "serviceId": "SRV-1795273620",
-      "id": 61,
+      "id": 62,
       "status": "DIAMBIL",
       "statusLabel": "Diambil",
       "statusStep": 5,
       "isTerminal": true,
       "isFailure": false,
-      "deviceModel": "oppo a1k",
-      "damageDescription": "Ganti LCD",
+      "deviceModel": "oppo a57",
+      "damageDescription": "Ganti LCD + tg",
       "customerMasked": "Pelanggan Umum",
       "phoneLast4": "",
       "technicianName": "adam",
-      "serviceFee": 60000,
-      "partsTotal": 170000,
-      "totalPrice": 230000,
+      "serviceFee": 75000,
+      "partsTotal": 190000,
+      "totalPrice": 265000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
       "warrantyDays": 0,
       "parts": [
         {
-          "name": "LCD OPPO A1K BLACK MEETOO TS (REALME C2)",
+          "name": "lcd",
           "qty": 1,
-          "sellPrice": 170000
+          "sellPrice": 175000
+        },
+        {
+          "name": "tg",
+          "qty": 1,
+          "sellPrice": 15000
         }
       ],
       "createdAt": 1795273620000,
-      "updatedAt": 1796412501689,
-      "completedAt": 1795249051223
+      "updatedAt": 1796412501919,
+      "completedAt": 1795601278472
     },
     {
       "serviceId": "SRV-1795273440",
