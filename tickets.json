@@ -8,22 +8,22 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797102313933
+    "generatedAt": 1797102361694
   },
   "tickets": [
     {
       "serviceId": "SRV-1797102264",
       "id": 119,
-      "status": "KONFIRMASI",
-      "statusLabel": "Konfirmasi",
-      "statusStep": 2,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Test",
       "damageDescription": "Uji",
       "customerMasked": "sa**",
       "phoneLast4": "5587",
-      "technicianName": "Tim Teknisi",
+      "technicianName": "ahmad musai",
       "serviceFee": 50000,
       "partsTotal": 20000,
       "totalPrice": 70000,
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797102264002,
-      "updatedAt": 1797102307885,
-      "completedAt": 0
+      "updatedAt": 1797102355955,
+      "completedAt": 1797102355955
     },
     {
       "serviceId": "SRV-1797097410",
