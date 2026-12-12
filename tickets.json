@@ -8,25 +8,25 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797082702176
+    "generatedAt": 1797082767839
   },
   "tickets": [
     {
       "serviceId": "SRV-1797072447",
       "id": 110,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Samsung A07",
       "damageDescription": "Lupa pola",
       "customerMasked": "Pelanggan Umum",
       "phoneLast4": "",
       "technicianName": "teknisi1",
-      "serviceFee": 75000,
+      "serviceFee": 65000,
       "partsTotal": 10000,
-      "totalPrice": 85000,
+      "totalPrice": 75000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797072447903,
-      "updatedAt": 1797082682503,
-      "completedAt": 1797082682503
+      "updatedAt": 1797082762327,
+      "completedAt": 1797082762327
     },
     {
       "serviceId": "SRV-1797077921",
