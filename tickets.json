@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797069247936
+    "generatedAt": 1797069253384
   },
   "tickets": [
     {
       "serviceId": "SRV-1797052121",
       "id": 109,
-      "status": "DIKERJAKAN",
-      "statusLabel": "Dikerjakan",
-      "statusStep": 3,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Redmi Note 8",
@@ -33,8 +33,8 @@
       "warrantyDays": 0,
       "parts": [],
       "createdAt": 1797052121200,
-      "updatedAt": 1797069242240,
-      "completedAt": 0
+      "updatedAt": 1797069247972,
+      "completedAt": 1797069247972
     },
     {
       "serviceId": "SRV-1797051927",
