@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797076147920
+    "generatedAt": 1797076208949
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797072447",
+      "id": 110,
+      "status": "KONFIRMASI",
+      "statusLabel": "Konfirmasi",
+      "statusStep": 2,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Samsung A07",
+      "damageDescription": "Lupa pola",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 75000,
+      "partsTotal": 10000,
+      "totalPrice": 85000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "unlock",
+          "qty": 1,
+          "sellPrice": 10000
+        }
+      ],
+      "createdAt": 1797072447903,
+      "updatedAt": 1797076203147,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1797051862",
       "id": 107,
@@ -35,31 +66,6 @@
       "createdAt": 1797051862362,
       "updatedAt": 1797076141633,
       "completedAt": 1797076141633
-    },
-    {
-      "serviceId": "SRV-1797072447",
-      "id": 110,
-      "status": "DIAGNOSA",
-      "statusLabel": "Diagnosa",
-      "statusStep": 1,
-      "isTerminal": false,
-      "isFailure": false,
-      "deviceModel": "Samsung A07",
-      "damageDescription": "Lupa pola",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "teknisi1",
-      "serviceFee": 75000,
-      "partsTotal": 0,
-      "totalPrice": 75000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [],
-      "createdAt": 1797072447903,
-      "updatedAt": 1797076133758,
-      "completedAt": 0
     },
     {
       "serviceId": "SRV-1797051799",
