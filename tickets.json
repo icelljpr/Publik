@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797051892516
+    "generatedAt": 1797051932753
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797051927",
+      "id": 108,
+      "status": "ANTRI",
+      "statusLabel": "Antri",
+      "statusStep": 0,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Oppo A53",
+      "damageDescription": "Lcd",
+      "customerMasked": "Fi***",
+      "phoneLast4": "",
+      "technicianName": "Tim Teknisi",
+      "serviceFee": 0,
+      "partsTotal": 0,
+      "totalPrice": 0,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1797051927152,
+      "updatedAt": 1797051927152,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1797051862",
       "id": 107,
