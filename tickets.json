@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797087479563
+    "generatedAt": 1797087950259
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797087940",
+      "id": 114,
+      "status": "ANTRI",
+      "statusLabel": "Antri",
+      "statusStep": 0,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Realme C2 dan Oppo A16",
+      "damageDescription": "Ganti lcd dan servis",
+      "customerMasked": "Sa****",
+      "phoneLast4": "9443",
+      "technicianName": "teknisi1",
+      "serviceFee": 75000,
+      "partsTotal": 175000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "lcd",
+          "qty": 1,
+          "sellPrice": 175000
+        }
+      ],
+      "createdAt": 1797087940674,
+      "updatedAt": 1797087940674,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1797077921",
       "id": 112,
