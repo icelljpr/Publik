@@ -8,7 +8,7 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797104427502
+    "generatedAt": 1797104436774
   },
   "tickets": [
     {
@@ -20,7 +20,7 @@
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Nokia 6600 adalah hp legenda",
-      "damageDescription": " pembayaran nya bisa di proses ya kak untuk pembayaran ",
+      "damageDescription": " pembayaran nya bisa di proses ya kak ",
       "customerMasked": "sa**",
       "phoneLast4": "5587",
       "technicianName": "ahmad musai",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797102264002,
-      "updatedAt": 1797104421398,
-      "completedAt": 1797104421398
+      "updatedAt": 1797104430837,
+      "completedAt": 1797104430837
     },
     {
       "serviceId": "SRV-1797097410",
