@@ -8,7 +8,7 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797102361694
+    "generatedAt": 1797103214246
   },
   "tickets": [
     {
@@ -28,7 +28,7 @@
       "partsTotal": 20000,
       "totalPrice": 70000,
       "estimatedCost": 0,
-      "downPayment": 0,
+      "downPayment": 10000,
       "estimatedCompletionTime": "",
       "warrantyDays": 0,
       "parts": [
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797102264002,
-      "updatedAt": 1797102355955,
-      "completedAt": 1797102355955
+      "updatedAt": 1797103205286,
+      "completedAt": 1797103205286
     },
     {
       "serviceId": "SRV-1797097410",
