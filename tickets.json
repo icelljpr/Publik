@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797082767839
+    "generatedAt": 1797082841772
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797082836",
+      "id": 113,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Vivo Y20",
+      "damageDescription": "Bootloop",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 75000,
+      "partsTotal": 0,
+      "totalPrice": 75000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1797082836259,
+      "updatedAt": 1797082836259,
+      "completedAt": 1797082836259
+    },
     {
       "serviceId": "SRV-1797072447",
       "id": 110,
