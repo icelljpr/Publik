@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797087952380
+    "generatedAt": 1797087963466
   },
   "tickets": [
     {
       "serviceId": "SRV-1797087940",
       "id": 114,
-      "status": "DIAGNOSA",
-      "statusLabel": "Diagnosa",
-      "statusStep": 1,
+      "status": "KONFIRMASI",
+      "statusLabel": "Konfirmasi",
+      "statusStep": 2,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Realme C2 dan Oppo A16",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1797087940674,
-      "updatedAt": 1797087946696,
+      "updatedAt": 1797087957994,
       "completedAt": 0
     },
     {
