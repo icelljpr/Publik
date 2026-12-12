@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797094781299
+    "generatedAt": 1797094833665
   },
   "tickets": [
     {
       "serviceId": "SRV-1797051927",
       "id": 108,
-      "status": "DIAGNOSA",
-      "statusLabel": "Diagnosa",
-      "statusStep": 1,
+      "status": "KONFIRMASI",
+      "statusLabel": "Konfirmasi",
+      "statusStep": 2,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Oppo A53",
@@ -24,16 +24,22 @@
       "customerMasked": "Fi***",
       "phoneLast4": "",
       "technicianName": "Tim Teknisi",
-      "serviceFee": 0,
-      "partsTotal": 0,
-      "totalPrice": 0,
+      "serviceFee": 50000,
+      "partsTotal": 200000,
+      "totalPrice": 250000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
       "warrantyDays": 0,
-      "parts": [],
+      "parts": [
+        {
+          "name": "LCD OPPO A53 2020 UNIVERSAL BLACK MEETOO TS (A11S A32 A33 2020 A53S 4G A54 4G A55 4G A76 A96 4G K9S",
+          "qty": 1,
+          "sellPrice": 200000
+        }
+      ],
       "createdAt": 1797051927152,
-      "updatedAt": 1797094775657,
+      "updatedAt": 1797094828238,
       "completedAt": 0
     },
     {
