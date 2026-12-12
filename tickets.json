@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797087460357
+    "generatedAt": 1797087467959
   },
   "tickets": [
     {
       "serviceId": "SRV-1797077921",
       "id": 112,
-      "status": "KONFIRMASI",
-      "statusLabel": "Konfirmasi",
-      "statusStep": 2,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Oppo A1K",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797077921670,
-      "updatedAt": 1797087454329,
-      "completedAt": 0
+      "updatedAt": 1797087462779,
+      "completedAt": 1797087462779
     },
     {
       "serviceId": "SRV-1797082836",
