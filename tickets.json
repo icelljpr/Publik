@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797091793844
+    "generatedAt": 1797091814966
   },
   "tickets": [
     {
       "serviceId": "SRV-1797091782",
       "id": 117,
-      "status": "DIAGNOSA",
-      "statusLabel": "Diagnosa",
-      "statusStep": 1,
+      "status": "KONFIRMASI",
+      "statusLabel": "Konfirmasi",
+      "statusStep": 2,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Redmi 5 plus",
@@ -44,7 +44,7 @@
         }
       ],
       "createdAt": 1797091782108,
-      "updatedAt": 1797091788016,
+      "updatedAt": 1797091809233,
       "completedAt": 0
     },
     {
