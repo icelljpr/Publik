@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797069366871
+    "generatedAt": 1797069398080
   },
   "tickets": [
     {
       "serviceId": "SRV-1797051862",
       "id": 107,
-      "status": "DIAGNOSA",
-      "statusLabel": "Diagnosa",
-      "statusStep": 1,
+      "status": "KONFIRMASI",
+      "statusLabel": "Konfirmasi",
+      "statusStep": 2,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Samsung M11",
@@ -24,16 +24,16 @@
       "customerMasked": "Ka***",
       "phoneLast4": "4826",
       "technicianName": "Tim Teknisi",
-      "serviceFee": 0,
+      "serviceFee": 40000,
       "partsTotal": 0,
-      "totalPrice": 0,
+      "totalPrice": 40000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
       "warrantyDays": 0,
       "parts": [],
       "createdAt": 1797051862362,
-      "updatedAt": 1797069361232,
+      "updatedAt": 1797069392737,
       "completedAt": 0
     },
     {
