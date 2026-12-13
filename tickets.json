@@ -8,7 +8,7 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797177131476
+    "generatedAt": 1797177143703
   },
   "tickets": [
     {
@@ -24,9 +24,9 @@
       "customerMasked": "As**",
       "phoneLast4": "",
       "technicianName": "ahmad musai",
-      "serviceFee": 150000,
+      "serviceFee": 0,
       "partsTotal": 150000,
-      "totalPrice": 300000,
+      "totalPrice": 150000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797088386319,
-      "updatedAt": 1797177125281,
-      "completedAt": 1797177125281
+      "updatedAt": 1797177138116,
+      "completedAt": 1797177138116
     },
     {
       "serviceId": "SRV-1797051862",
