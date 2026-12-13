@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797168192849
+    "generatedAt": 1797168212460
   },
   "tickets": [
     {
       "serviceId": "SRV-1797088386",
       "id": 115,
-      "status": "DIAGNOSA",
-      "statusLabel": "Diagnosa",
-      "statusStep": 1,
+      "status": "KONFIRMASI",
+      "statusLabel": "Konfirmasi",
+      "statusStep": 2,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Poco M6 Pro",
@@ -24,16 +24,16 @@
       "customerMasked": "As**",
       "phoneLast4": "2524",
       "technicianName": "Tim Teknisi",
-      "serviceFee": 50000,
+      "serviceFee": 150000,
       "partsTotal": 0,
-      "totalPrice": 50000,
+      "totalPrice": 150000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
       "warrantyDays": 0,
       "parts": [],
       "createdAt": 1797088386319,
-      "updatedAt": 1797168183429,
+      "updatedAt": 1797168206164,
       "completedAt": 0
     },
     {
