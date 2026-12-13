@@ -8,9 +8,45 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797115135076
+    "generatedAt": 1797136514796
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797091782",
+      "id": 117,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Redmi 5 plus",
+      "damageDescription": "Ganti batere dan tombol",
+      "customerMasked": "Ka***",
+      "phoneLast4": "2462",
+      "technicianName": "teknisi1",
+      "serviceFee": 65000,
+      "partsTotal": 110000,
+      "totalPrice": 175000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "batre",
+          "qty": 1,
+          "sellPrice": 100000
+        },
+        {
+          "name": "tombol",
+          "qty": 1,
+          "sellPrice": 10000
+        }
+      ],
+      "createdAt": 1797091782108,
+      "updatedAt": 1797136508821,
+      "completedAt": 1797136508821
+    },
     {
       "serviceId": "SRV-1797102264",
       "id": 119,
@@ -97,42 +133,6 @@
       "createdAt": 1797051927152,
       "updatedAt": 1797094886512,
       "completedAt": 1797094886512
-    },
-    {
-      "serviceId": "SRV-1797091782",
-      "id": 117,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
-      "isFailure": false,
-      "deviceModel": "Redmi 5 plus",
-      "damageDescription": "Ganti batere dan tombol",
-      "customerMasked": "Ka***",
-      "phoneLast4": "2462",
-      "technicianName": "teknisi1",
-      "serviceFee": 50000,
-      "partsTotal": 110000,
-      "totalPrice": 160000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "batre",
-          "qty": 1,
-          "sellPrice": 100000
-        },
-        {
-          "name": "tombol",
-          "qty": 1,
-          "sellPrice": 10000
-        }
-      ],
-      "createdAt": 1797091782108,
-      "updatedAt": 1797091884007,
-      "completedAt": 1797091884007
     },
     {
       "serviceId": "SRV-1797088471",
