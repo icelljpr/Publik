@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797258274470
+    "generatedAt": 1797258279193
   },
   "tickets": [
     {
       "serviceId": "SRV-1797258267",
       "id": 124,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Redmi note 11",
       "damageDescription": "Tombol",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797258267567,
-      "updatedAt": 1797258267567,
-      "completedAt": 1797258267567
+      "updatedAt": 1797258272819,
+      "completedAt": 1797258272819
     },
     {
       "serviceId": "SRV-1797255424",
