@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797273293853
+    "generatedAt": 1797273322520
   },
   "tickets": [
     {
       "serviceId": "SRV-1796990610",
       "id": 105,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Oppo A73 \/ F5 youth",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1796990610119,
-      "updatedAt": 1797273288180,
-      "completedAt": 0
+      "updatedAt": 1797273316123,
+      "completedAt": 1797273316123
     },
     {
       "serviceId": "SRV-1797258267",
