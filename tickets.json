@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797255386353
+    "generatedAt": 1797255430629
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797255424",
+      "id": 123,
+      "status": "ANTRI",
+      "statusLabel": "Antri",
+      "statusStep": 0,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Oppo xxz",
+      "damageDescription": "Virus",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 20000,
+      "partsTotal": 0,
+      "totalPrice": 20000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1797255424922,
+      "updatedAt": 1797255424922,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1797255375",
       "id": 122,
