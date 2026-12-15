@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797340079969
+    "generatedAt": 1797345320982
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797345310",
+      "id": 134,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Infinix smart 9",
+      "damageDescription": "Pasang Lcd",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 75000,
+      "partsTotal": 0,
+      "totalPrice": 75000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1797345310789,
+      "updatedAt": 1797345314791,
+      "completedAt": 1797345314791
+    },
     {
       "serviceId": "SRV-1797340070",
       "id": 133,
