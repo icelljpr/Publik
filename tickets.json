@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797325121330
+    "generatedAt": 1797326438288
   },
   "tickets": [
     {
       "serviceId": "SRV-1797325110",
       "id": 131,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Oppo A3S",
       "damageDescription": "Cas",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797325110767,
-      "updatedAt": 1797325110767,
-      "completedAt": 0
+      "updatedAt": 1797326432837,
+      "completedAt": 1797326432837
     },
     {
       "serviceId": "SRV-1797323924",
