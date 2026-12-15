@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797315494226
+    "generatedAt": 1797317144738
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1796990610",
+      "id": 105,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Oppo A73 \/ F5 youth",
+      "damageDescription": "Lcd, tombol. speaker, kamera minta dibersihin",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 40000,
+      "partsTotal": 200000,
+      "totalPrice": 240000,
+      "estimatedCost": 275000,
+      "downPayment": 0,
+      "estimatedCompletionTime": "3 Hari (14 Des 2026, 17:00)",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "Lcd",
+          "qty": 1,
+          "sellPrice": 200000
+        }
+      ],
+      "createdAt": 1796990610119,
+      "updatedAt": 1797317138967,
+      "completedAt": 1797317138967
+    },
     {
       "serviceId": "SRV-1797315466",
       "id": 128,
@@ -122,37 +153,6 @@
       "createdAt": 1797299335843,
       "updatedAt": 1797299357526,
       "completedAt": 1797299357526
-    },
-    {
-      "serviceId": "SRV-1796990610",
-      "id": 105,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
-      "isFailure": false,
-      "deviceModel": "Oppo A73 \/ F5 youth",
-      "damageDescription": "Lcd, tombol. speaker, kamera minta dibersihin",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "Tim Teknisi",
-      "serviceFee": 50000,
-      "partsTotal": 200000,
-      "totalPrice": 250000,
-      "estimatedCost": 275000,
-      "downPayment": 0,
-      "estimatedCompletionTime": "3 Hari (14 Des 2026, 17:00)",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "Lcd",
-          "qty": 1,
-          "sellPrice": 200000
-        }
-      ],
-      "createdAt": 1796990610119,
-      "updatedAt": 1797273358778,
-      "completedAt": 1797273358778
     },
     {
       "serviceId": "SRV-1797258267",
