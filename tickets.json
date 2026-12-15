@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797307806434
+    "generatedAt": 1797307808205
   },
   "tickets": [
     {
       "serviceId": "SRV-1797307797",
       "id": 127,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Samsung Note 10 Lite",
       "damageDescription": "Lcd",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797307797619,
-      "updatedAt": 1797307797619,
-      "completedAt": 1797307797619
+      "updatedAt": 1797307802169,
+      "completedAt": 1797307802169
     },
     {
       "serviceId": "SRV-1797307000",
