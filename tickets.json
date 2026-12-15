@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797317150859
+    "generatedAt": 1797321263671
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797321257",
+      "id": 129,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Realme 3",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 65000,
+      "partsTotal": 175000,
+      "totalPrice": 240000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD OPPO A7 BLACK MOSHI TS (OPPO A5S REALME 3 REALME 3I OPPO A12 2020 A15 A11K)",
+          "qty": 1,
+          "sellPrice": 175000
+        }
+      ],
+      "createdAt": 1797321257475,
+      "updatedAt": 1797321257475,
+      "completedAt": 1797321257475
+    },
     {
       "serviceId": "SRV-1796990610",
       "id": 105,
