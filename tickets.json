@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797321263671
+    "generatedAt": 1797321272733
   },
   "tickets": [
     {
       "serviceId": "SRV-1797321257",
       "id": 129,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Realme 3",
       "damageDescription": "Ganti LCD",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797321257475,
-      "updatedAt": 1797321257475,
-      "completedAt": 1797321257475
+      "updatedAt": 1797321267182,
+      "completedAt": 1797321267182
     },
     {
       "serviceId": "SRV-1796990610",
