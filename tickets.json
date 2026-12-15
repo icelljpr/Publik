@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797315472165
+    "generatedAt": 1797315483518
   },
   "tickets": [
     {
       "serviceId": "SRV-1797315466",
       "id": 128,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Infinix Smart 5",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797315466690,
-      "updatedAt": 1797315466690,
-      "completedAt": 0
+      "updatedAt": 1797315478198,
+      "completedAt": 1797315478198
     },
     {
       "serviceId": "SRV-1797307797",
