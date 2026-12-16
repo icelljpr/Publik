@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797426121584
+    "generatedAt": 1797426179656
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797088471",
+      "id": 116,
+      "status": "ANTRI",
+      "statusLabel": "Antri",
+      "statusStep": 0,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Infinix Hot 10",
+      "damageDescription": "Lcd",
+      "customerMasked": "zi**",
+      "phoneLast4": "",
+      "technicianName": "Tim Teknisi",
+      "serviceFee": 50000,
+      "partsTotal": 200000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "lcd",
+          "qty": 1,
+          "sellPrice": 200000
+        }
+      ],
+      "createdAt": 1797088471302,
+      "updatedAt": 1797426174084,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1797051927",
       "id": 108,
@@ -624,31 +655,6 @@
       "parts": [],
       "createdAt": 1797097410382,
       "updatedAt": 1797097410382,
-      "completedAt": 0
-    },
-    {
-      "serviceId": "SRV-1797088471",
-      "id": 116,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
-      "isTerminal": false,
-      "isFailure": false,
-      "deviceModel": "Infinix Hot 10",
-      "damageDescription": "Lcd",
-      "customerMasked": "zi**",
-      "phoneLast4": "",
-      "technicianName": "Tim Teknisi",
-      "serviceFee": 50000,
-      "partsTotal": 0,
-      "totalPrice": 50000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [],
-      "createdAt": 1797088471302,
-      "updatedAt": 1797088471302,
       "completedAt": 0
     },
     {
