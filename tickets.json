@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797427044275
+    "generatedAt": 1797427077635
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797088386",
+      "id": 115,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Poco M6 Pro",
+      "damageDescription": "Frp",
+      "customerMasked": "As**",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 0,
+      "partsTotal": 150000,
+      "totalPrice": 150000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "remot",
+          "qty": 1,
+          "sellPrice": 150000
+        }
+      ],
+      "createdAt": 1797088386319,
+      "updatedAt": 1797427072344,
+      "completedAt": 1797177148167
+    },
     {
       "serviceId": "SRV-1797051927",
       "id": 108,
@@ -539,37 +570,6 @@
       "createdAt": 1797241036078,
       "updatedAt": 1797241040993,
       "completedAt": 1797241040993
-    },
-    {
-      "serviceId": "SRV-1797088386",
-      "id": 115,
-      "status": "DIAMBIL",
-      "statusLabel": "Diambil",
-      "statusStep": 5,
-      "isTerminal": true,
-      "isFailure": false,
-      "deviceModel": "Poco M6 Pro",
-      "damageDescription": "Frp",
-      "customerMasked": "As**",
-      "phoneLast4": "",
-      "technicianName": "ahmad musai",
-      "serviceFee": 0,
-      "partsTotal": 150000,
-      "totalPrice": 150000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "remot",
-          "qty": 1,
-          "sellPrice": 150000
-        }
-      ],
-      "createdAt": 1797088386319,
-      "updatedAt": 1797177148167,
-      "completedAt": 1797177148167
     },
     {
       "serviceId": "SRV-1797051862",
