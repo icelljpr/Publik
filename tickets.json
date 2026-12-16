@@ -8,7 +8,7 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797426215364
+    "generatedAt": 1797426922162
   },
   "tickets": [
     {
@@ -23,7 +23,7 @@
       "damageDescription": "Lcd",
       "customerMasked": "zi**",
       "phoneLast4": "",
-      "technicianName": "Tim Teknisi",
+      "technicianName": "adam",
       "serviceFee": 50000,
       "partsTotal": 200000,
       "totalPrice": 250000,
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1797088471302,
-      "updatedAt": 1797426209913,
+      "updatedAt": 1797426916609,
       "completedAt": 1797426202786
     },
     {
