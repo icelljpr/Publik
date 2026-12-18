@@ -8,9 +8,45 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797579421196
+    "generatedAt": 1797579520657
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797579052",
+      "id": 136,
+      "status": "ANTRI",
+      "statusLabel": "Antri",
+      "statusStep": 0,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Oppo A5s",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "adam",
+      "serviceFee": 50000,
+      "partsTotal": 30000,
+      "totalPrice": 80000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "Lcd",
+          "qty": 1,
+          "sellPrice": 20000
+        },
+        {
+          "name": "tg",
+          "qty": 1,
+          "sellPrice": 10000
+        }
+      ],
+      "createdAt": 1797579052681,
+      "updatedAt": 1797579514975,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1797579410",
       "id": 137,
@@ -41,31 +77,6 @@
       "createdAt": 1797579410489,
       "updatedAt": 1797579414563,
       "completedAt": 1797579410489
-    },
-    {
-      "serviceId": "SRV-1797579052",
-      "id": 136,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
-      "isTerminal": false,
-      "isFailure": false,
-      "deviceModel": "Oppo A5s",
-      "damageDescription": "Ganti LCD",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "adam",
-      "serviceFee": 50000,
-      "partsTotal": 0,
-      "totalPrice": 50000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [],
-      "createdAt": 1797579052681,
-      "updatedAt": 1797579052681,
-      "completedAt": 0
     },
     {
       "serviceId": "SRV-1797346347",
