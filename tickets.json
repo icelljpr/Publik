@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797579520657
+    "generatedAt": 1797579538430
   },
   "tickets": [
     {
       "serviceId": "SRV-1797579052",
       "id": 136,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Oppo A5s",
@@ -44,8 +44,8 @@
         }
       ],
       "createdAt": 1797579052681,
-      "updatedAt": 1797579514975,
-      "completedAt": 0
+      "updatedAt": 1797579532631,
+      "completedAt": 1797579532631
     },
     {
       "serviceId": "SRV-1797579410",
