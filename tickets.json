@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797588811054
+    "generatedAt": 1797588858292
   },
   "tickets": [
     {
       "serviceId": "SRV-1797588805",
       "id": 138,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Oppo A57",
       "damageDescription": "Tombol",
@@ -26,7 +26,7 @@
       "technicianName": "teknisi1",
       "serviceFee": 50000,
       "partsTotal": 10000,
-      "totalPrice": 60000,
+      "totalPrice": 100000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1797588805154,
-      "updatedAt": 1797588805154,
+      "updatedAt": 1797588852242,
       "completedAt": 1797588805154
     },
     {
