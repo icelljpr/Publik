@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797579058554
+    "generatedAt": 1797579416402
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797579410",
+      "id": 137,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Samsung A31",
+      "damageDescription": "tidak bisa dicas ",
+      "customerMasked": "Bu Ri** bi*** ba**** ag***",
+      "phoneLast4": "1193",
+      "technicianName": "teknisi1",
+      "serviceFee": 70000,
+      "partsTotal": 5000,
+      "totalPrice": 75000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "konektor c",
+          "qty": 1,
+          "sellPrice": 5000
+        }
+      ],
+      "createdAt": 1797579410489,
+      "updatedAt": 1797579410489,
+      "completedAt": 1797579410489
+    },
     {
       "serviceId": "SRV-1797579052",
       "id": 136,
