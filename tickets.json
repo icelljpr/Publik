@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797641542342
+    "generatedAt": 1797652099133
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797652089",
+      "id": 139,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Oppo A83",
+      "damageDescription": "Frp",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 50000,
+      "partsTotal": 0,
+      "totalPrice": 50000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1797652089807,
+      "updatedAt": 1797652093612,
+      "completedAt": 1797652089807
+    },
     {
       "serviceId": "SRV-1797588805",
       "id": 138,
