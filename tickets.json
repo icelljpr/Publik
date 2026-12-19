@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797652452109
+    "generatedAt": 1797671042721
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797671034",
+      "id": 140,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Vivo Y50",
+      "damageDescription": "Mati",
+      "customerMasked": "Di****",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 35000,
+      "partsTotal": 0,
+      "totalPrice": 35000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1797671034215,
+      "updatedAt": 1797671037122,
+      "completedAt": 1797671034215
+    },
     {
       "serviceId": "SRV-1797652089",
       "id": 139,
