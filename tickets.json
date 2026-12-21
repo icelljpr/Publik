@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797837249785
+    "generatedAt": 1797843921098
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797843912",
+      "id": 146,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Infinix ",
+      "damageDescription": "tidak bisa dicas",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "adam",
+      "serviceFee": 50000,
+      "partsTotal": 0,
+      "totalPrice": 50000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1797843912715,
+      "updatedAt": 1797843915442,
+      "completedAt": 1797843912715
+    },
     {
       "serviceId": "SRV-1797837240",
       "id": 145,
