@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797843986248
+    "generatedAt": 1797843998537
   },
   "tickets": [
     {
       "serviceId": "SRV-1797843980",
       "id": 147,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Poco F6",
@@ -33,8 +33,8 @@
       "warrantyDays": 0,
       "parts": [],
       "createdAt": 1797843980617,
-      "updatedAt": 1797843980617,
-      "completedAt": 0
+      "updatedAt": 1797843993138,
+      "completedAt": 1797843993138
     },
     {
       "serviceId": "SRV-1797843912",
