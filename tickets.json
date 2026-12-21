@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797852655594
+    "generatedAt": 1797852664407
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797852654",
+      "id": 150,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Infinix note 40",
+      "damageDescription": "Ganti tombol",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 75000,
+      "partsTotal": 15000,
+      "totalPrice": 90000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "switch dan tombol set",
+          "qty": 1,
+          "sellPrice": 15000
+        }
+      ],
+      "createdAt": 1797852654941,
+      "updatedAt": 1797852658456,
+      "completedAt": 1797852654941
+    },
     {
       "serviceId": "SRV-1797844516",
       "id": 149,
