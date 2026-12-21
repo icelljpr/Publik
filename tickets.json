@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797844003917
+    "generatedAt": 1797844182418
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797844176",
+      "id": 148,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Samsung A02",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "adam",
+      "serviceFee": 75000,
+      "partsTotal": 175000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD SAMSUNG A022 UNIVERSAL BLACK MEETOO TS (A125 A12 M022 A02 A127 A326 M127 A047 A04S A136 A13 5G",
+          "qty": 1,
+          "sellPrice": 175000
+        }
+      ],
+      "createdAt": 1797844176706,
+      "updatedAt": 1797844176706,
+      "completedAt": 1797844176706
+    },
     {
       "serviceId": "SRV-1797843980",
       "id": 147,
