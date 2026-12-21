@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797844526811
+    "generatedAt": 1797844536560
   },
   "tickets": [
     {
       "serviceId": "SRV-1797844516",
       "id": 149,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Redmi A2",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797844516320,
-      "updatedAt": 1797844516320,
-      "completedAt": 0
+      "updatedAt": 1797844531180,
+      "completedAt": 1797844531180
     },
     {
       "serviceId": "SRV-1797844176",
