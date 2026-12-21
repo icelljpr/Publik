@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797861604335
+    "generatedAt": 1797861685186
   },
   "tickets": [
     {
       "serviceId": "SRV-1797861595",
       "id": 151,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Vivo Y65",
       "damageDescription": "Ganti batere & tombol",
@@ -25,15 +25,21 @@
       "phoneLast4": "",
       "technicianName": "teknisi1",
       "serviceFee": 50000,
-      "partsTotal": 0,
-      "totalPrice": 50000,
+      "partsTotal": 100000,
+      "totalPrice": 150000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
       "warrantyDays": 0,
-      "parts": [],
+      "parts": [
+        {
+          "name": "Batere & tombol",
+          "qty": 1,
+          "sellPrice": 100000
+        }
+      ],
       "createdAt": 1797861595531,
-      "updatedAt": 1797861595531,
+      "updatedAt": 1797861679202,
       "completedAt": 1797861595531
     },
     {
