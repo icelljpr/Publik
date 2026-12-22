@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797930948578
+    "generatedAt": 1797930959756
   },
   "tickets": [
     {
       "serviceId": "SRV-1797930942",
       "id": 155,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Infinix smart 9",
@@ -33,8 +33,8 @@
       "warrantyDays": 0,
       "parts": [],
       "createdAt": 1797930942797,
-      "updatedAt": 1797930942797,
-      "completedAt": 0
+      "updatedAt": 1797930954155,
+      "completedAt": 1797930954155
     },
     {
       "serviceId": "SRV-1797930598",
