@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797941123022
+    "generatedAt": 1797949521119
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797844516",
+      "id": 149,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Redmi A2",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "adam",
+      "serviceFee": 65000,
+      "partsTotal": 185400,
+      "totalPrice": 250400,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD XIAOMI REDMI A1 BLACK MEETOO TS (REDMI A1 PLUS REDMI A2 REDMI A2 PLUS)",
+          "qty": 1,
+          "sellPrice": 185400
+        }
+      ],
+      "createdAt": 1797844516320,
+      "updatedAt": 1797949515581,
+      "completedAt": 1797844531180
+    },
     {
       "serviceId": "SRV-1797941112",
       "id": 158,
@@ -265,37 +296,6 @@
       "createdAt": 1797852654941,
       "updatedAt": 1797852658456,
       "completedAt": 1797852654941
-    },
-    {
-      "serviceId": "SRV-1797844516",
-      "id": 149,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
-      "isFailure": false,
-      "deviceModel": "Redmi A2",
-      "damageDescription": "Ganti LCD",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "adam",
-      "serviceFee": 65000,
-      "partsTotal": 185400,
-      "totalPrice": 250400,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "LCD XIAOMI REDMI A1 BLACK MEETOO TS (REDMI A1 PLUS REDMI A2 REDMI A2 PLUS)",
-          "qty": 1,
-          "sellPrice": 185400
-        }
-      ],
-      "createdAt": 1797844516320,
-      "updatedAt": 1797844531180,
-      "completedAt": 1797844531180
     },
     {
       "serviceId": "SRV-1797844176",
