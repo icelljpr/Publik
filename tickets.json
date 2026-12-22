@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797931196861
+    "generatedAt": 1797931208856
   },
   "tickets": [
     {
       "serviceId": "SRV-1797931190",
       "id": 157,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Poco x3",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1797931190995,
-      "updatedAt": 1797931190995,
-      "completedAt": 0
+      "updatedAt": 1797931203262,
+      "completedAt": 1797931203262
     },
     {
       "serviceId": "SRV-1797931022",
