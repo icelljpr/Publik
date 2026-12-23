@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1797991775862
+    "generatedAt": 1798018540708
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798018534",
+      "id": 161,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Oppo A3X",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "adam",
+      "serviceFee": 50000,
+      "partsTotal": 205000,
+      "totalPrice": 255000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD REALME C65 4G UNIVERSAL MEETOO (A60 C65 5G REALME C55 C75 4G A1S 5G A2 5G OPPO A3 A3 PRO A3X 4G",
+          "qty": 1,
+          "sellPrice": 205000
+        }
+      ],
+      "createdAt": 1798018534838,
+      "updatedAt": 1798018534838,
+      "completedAt": 1798018534838
+    },
     {
       "serviceId": "SRV-1797952215",
       "id": 159,
