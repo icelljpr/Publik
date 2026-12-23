@@ -8,7 +8,7 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798018540708
+    "generatedAt": 1798018585253
   },
   "tickets": [
     {
@@ -24,9 +24,9 @@
       "customerMasked": "Pelanggan Umum",
       "phoneLast4": "",
       "technicianName": "adam",
-      "serviceFee": 50000,
+      "serviceFee": 65000,
       "partsTotal": 205000,
-      "totalPrice": 255000,
+      "totalPrice": 270000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1798018534838,
-      "updatedAt": 1798018534838,
+      "updatedAt": 1798018579658,
       "completedAt": 1798018534838
     },
     {
