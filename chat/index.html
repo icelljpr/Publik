@@ -1,0 +1,109 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chat Servis HP</title>
+<style>
+:root{--bg:#e9efe9;--card:#fff;--ink:#14261a;--brand:#1b5e20;--me:#cfe8c9}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1912;--card:#1c2b20;--ink:#e6efe7;--brand:#2e7d32;--me:#2b4a30;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;max-width:640px;margin:auto}
+header{background:var(--brand);color:#fff;padding:12px 16px}h1{font-size:17px;margin:0}header a{color:#fff}
+#log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{background:var(--card);padding:9px 12px;border-radius:4px 14px 14px 14px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
+.u{background:var(--me);align-self:flex-end;border-radius:14px 4px 14px 14px}.m a{color:inherit;font-weight:600}
+small{opacity:.6;display:block}
+form{display:flex;gap:8px;padding:10px}input{flex:1;min-width:0}input,button{font:inherit;padding:11px 14px;border-radius:8px;border:1px solid #8886;background:var(--card);color:var(--ink)}button{background:var(--brand);color:#fff}
+</style></head><body>
+<header><h1>Chat Servis HP</h1><a id="wa" hidden target="_blank" rel="noopener">Hubungi admin lewat WhatsApp</a></header>
+<div id="log" aria-live="polite"></div>
+<form id="f"><input id="q" maxlength="300" placeholder="Tulis pertanyaan" autocomplete="off" aria-label="Pesan"><button>Kirim</button></form>
+<script>
+// Isi dengan URL Worker untuk mengaktifkan jawaban AI. Kosong = tanpa AI.
+const AI_URL = "";
+const SITE = "https://icelljpr.github.io/Publik/";
+const DATA = "https://raw.githubusercontent.com/upilbalmon/DataAutoResponder/main/knowledge/";
+const TEST = new URLSearchParams(location.search).has("test");
+let topik = "", shop = {};
+
+const norm = s => " " + s.toLowerCase().replace(/[^a-z0-9+]+/g," ").trim() + " ";
+const get = async u => { const r = await fetch(u,{cache:"no-store"}); if(!r.ok) throw Error(r.status); return r.text(); };
+
+// Cari tipe HP yang persis; "Hot 30" tidak boleh cocok dengan "Hot 30 Play".
+function cariTipe(md, pesan){
+  const p = norm(pesan); let best = null;
+  const merek = p.match(/ (infinix|oppo|realme|samsung|vivo|xiaomi) /)?.[1];
+  for(const line of md.split("\n")){
+    const m = line.match(/^- (\w+) ([^:]+)(?::\s*(.*))?$/); if(!m) continue;
+    if(merek && m[1].toLowerCase()!==merek) continue;
+    for(const bagian of m[2].split("/")){
+      const model = norm(bagian.replace(/\(.*?\)/g,"")).trim(); if(!model) continue;
+      const keys = [norm(m[1]+" "+model).trim()];
+      if(/[a-z]/.test(model) && /\d/.test(model) && model.length>2) keys.push(model);
+      for(const k of keys){
+        const i = p.indexOf(" "+k+" "); if(i<0) continue;
+        if(/^(play|pro|plus|lite|5g|4g|s|i|c|a|t|ultra)\b/.test(p.slice(i+k.length+2))) continue;
+        if(!best || k.length>best.k.length) best = {k, nama:m[1]+" "+bagian.trim(), isi:m[3]||""};
+      }
+    }
+  }
+  return best;
+}
+
+async function tiket(kode){
+  const d = JSON.parse(await get(SITE+"tickets.json?t="+Date.now()));
+  if(Date.now()-d.shop.generatedAt > 864e5) throw Error("basi");
+  return d.tickets.find(t => t.serviceId.toUpperCase()===kode);
+}
+
+async function jawab(teks){
+  const p = norm(teks);
+  const kode = teks.toUpperCase().match(/SRV-\d+/)?.[0];
+  if(kode){
+    try{
+      const t = await tiket(kode);
+      return t ? ["tiket", `${t.deviceModel}\nStatus: ${t.statusLabel}\nDetail: ${SITE}?kode=${t.serviceId}`]
+               : ["tiket", "Kode itu belum ditemukan. Cek lagi kode di struk, atau hubungi admin."];
+    }catch{ return ["tiket", "Data status sedang tidak bisa dipastikan. Silakan hubungi admin."]; }
+  }
+  if(/(struk|nota|kode).*(hilang|lupa|ga ada|gak ada|tidak ada)|(hilang|lupa).*(struk|nota|kode)/.test(p))
+    return ["admin","Untuk struk hilang, hubungi admin dan sebutkan nama serta tipe HP ya, Kak."];
+  if(/ (status|sudah jadi|udah jadi|sudah dicek|udah dicek|dikabari|tracking|jadi po dreng|sudah selesai) /.test(p))
+    return ["status",`Mohon kirim kode servis (SRV-...) yang ada di struk ya, Kak. Bisa juga dicek di ${SITE}`];
+  if(/ (kena air|kecemplung|kembung|komplain|refund|garansi|rusak lagi) /.test(p))
+    return ["admin","Hal ini perlu ditangani admin. Silakan hubungi lewat WhatsApp. Jika HP kena air, jangan dicas atau dinyalakan."];
+  if(/ (lcd|layar|touchscreen) /.test(p)) topik="lcd";
+  else if(/ (baterai|batre|cas|tombol|speaker|kamera|software|pola) /.test(p)) topik="";
+  if(topik==="lcd"){
+    try{
+      const [harga, amoled] = await Promise.all([get(DATA+"pricelist-ganti-lcd.md"), get(DATA+"hp-amoled.md")]);
+      const a = cariTipe(amoled,teks), h = cariTipe(harga,teks);
+      const biasa = h ? h.isi.split(" (")[0] : "";
+      if(a) return ["harga",`${a.nama}\nAMOLED: inden 2-3 hari, umumnya Rp700.000 - Rp1.000.000.\nLCD non-AMOLED: ${biasa || "dicek admin"}.\nHarga pasti dikonfirmasi admin.`];
+      if(h) return ["harga",`Ganti LCD ${h.nama}: sekitar ${biasa}, sudah termasuk pasang. LCD non-AMOLED; harga pasti dan stok dikonfirmasi admin.`];
+      return ["harga","Boleh tulis merek dan tipe HP lengkap, Kak? Contoh: Oppo A15. Kalau tidak ada di daftar, admin yang mengecek."];
+    }catch{ return ["harga","Daftar harga belum bisa dibuka. Silakan hubungi admin."]; }
+  }
+  if(AI_URL){
+    try{
+      const r = await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pesan:teks})});
+      const d = await r.json(); if(r.ok && d.balasan) return ["ai",d.balasan];
+    }catch{}
+  }
+  return ["admin","Untuk pertanyaan ini, silakan hubungi admin lewat WhatsApp ya, Kak."];
+}
+
+function tampil(teks, saya, jalur){
+  const el = document.createElement("div"); el.className = saya ? "m u" : "m";
+  for(const b of teks.split(/(https:\/\/\S*[\w\/])/)){
+    if(b.startsWith("https://")){ const a=document.createElement("a"); a.href=a.textContent=b; a.target="_blank"; a.rel="noopener"; el.append(a); }
+    else el.append(b);
+  }
+  if(TEST && jalur){ const s=document.createElement("small"); s.textContent="jalur: "+jalur; el.append(s); }
+  log.append(el); log.scrollTop = log.scrollHeight;
+}
+
+f.onsubmit = async e => {
+  e.preventDefault(); const t=q.value.trim(); if(!t) return;
+  q.value=""; tampil(t,true); f.lastElementChild.disabled=true;
+  const [jalur,balas] = await jawab(t); tampil(balas,false,jalur); f.lastElementChild.disabled=false;
+};
+tampil("Halo Kak. Tanyakan harga ganti LCD, atau kirim kode SRV untuk cek status. Jangan kirim PIN, pola, atau password.");
+get(SITE+"tickets.json").then(x=>{ shop=JSON.parse(x).shop; if(shop.phone){ wa.href="https://wa.me/"+String(shop.phone).replace(/\D/g,"").replace(/^0/,"62"); wa.hidden=false; } }).catch(()=>{});
+</script></body></html>
