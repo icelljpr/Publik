@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798131375690
+    "generatedAt": 1798131441155
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798131435",
+      "id": 164,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Vivo Y93",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 80000,
+      "partsTotal": 170000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD VIVO Y93 BLACK MEETOO TS (Y91 Y95 Y91I Y91S Y93C Y91C U1 Y1S Y93S)",
+          "qty": 1,
+          "sellPrice": 170000
+        }
+      ],
+      "createdAt": 1798131435580,
+      "updatedAt": 1798131435580,
+      "completedAt": 1798131435580
+    },
     {
       "serviceId": "SRV-1798131363",
       "id": 163,
