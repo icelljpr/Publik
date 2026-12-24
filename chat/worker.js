@@ -6,13 +6,16 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, {headers: h});
     if (req.method !== "POST" || req.headers.get("Origin") !== env.ORIGIN) return out({}, 403);
     try {
-      const pesan = String((await req.json()).pesan || "").slice(0, 300);
+      const body = await req.json();
+      const pesan = String(body.pesan || "").slice(0, 300);
+      const riwayat = (Array.isArray(body.riwayat) ? body.riwayat : []).slice(-6)
+        .map(r => ({role: r.saya ? "user" : "model", parts: [{text: String(r.teks || "").slice(0, 300) || "-"}]}));
       const faq = await (await fetch("https://raw.githubusercontent.com/upilbalmon/DataAutoResponder/main/knowledge/faq.md")).text();
       const aturan = "Kamu asisten toko servis HP. Jawab singkat dalam bahasa Indonesia, panggil Kak. Jawab hanya dari data. Jangan sebut harga, stok, atau status servis. Jika tidak ada di data, arahkan ke admin.\n\n" + faq;
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.MODEL}:generateContent`, {
         method: "POST",
         headers: {"Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY},
-        body: JSON.stringify({system_instruction: {parts: [{text: aturan}]}, contents: [{role: "user", parts: [{text: pesan}]}]})
+        body: JSON.stringify({system_instruction: {parts: [{text: aturan}]}, contents: [...riwayat, {role: "user", parts: [{text: pesan}]}]})
       });
       if (!r.ok) return out({}, 502);
       const d = await r.json();
