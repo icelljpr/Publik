@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798135535896
+    "generatedAt": 1798183716618
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1797931190",
+      "id": 157,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Poco x3",
+      "damageDescription": "Pasang batere dan ganti flx",
+      "customerMasked": "Te***",
+      "phoneLast4": "4456",
+      "technicianName": "teknisi1",
+      "serviceFee": 50000,
+      "partsTotal": 25000,
+      "totalPrice": 75000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "flexible",
+          "qty": 1,
+          "sellPrice": 25000
+        }
+      ],
+      "createdAt": 1797931190995,
+      "updatedAt": 1798183711122,
+      "completedAt": 1797931203262
+    },
     {
       "serviceId": "SRV-1798131435",
       "id": 164,
@@ -259,37 +290,6 @@
       "createdAt": 1797941112423,
       "updatedAt": 1797941117687,
       "completedAt": 1797941112423
-    },
-    {
-      "serviceId": "SRV-1797931190",
-      "id": 157,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
-      "isFailure": false,
-      "deviceModel": "Poco x3",
-      "damageDescription": "Pasang batere dan ganti flx",
-      "customerMasked": "Te***",
-      "phoneLast4": "4456",
-      "technicianName": "teknisi1",
-      "serviceFee": 50000,
-      "partsTotal": 25000,
-      "totalPrice": 75000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "flexible",
-          "qty": 1,
-          "sellPrice": 25000
-        }
-      ],
-      "createdAt": 1797931190995,
-      "updatedAt": 1797931203262,
-      "completedAt": 1797931203262
     },
     {
       "serviceId": "SRV-1797930942",
