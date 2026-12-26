@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798267662424
+    "generatedAt": 1798267751101
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798267745",
+      "id": 170,
+      "status": "ANTRI",
+      "statusLabel": "Antri",
+      "statusStep": 0,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Infinix Hot 10 play",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "adam",
+      "serviceFee": 60000,
+      "partsTotal": 190000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD INFINIX HOT 10 PLAY BLACK MEETOO TS (X688 HOT 11 PLAY POVA NEO SPARK 7",
+          "qty": 1,
+          "sellPrice": 190000
+        }
+      ],
+      "createdAt": 1798267745585,
+      "updatedAt": 1798267745585,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1798267656",
       "id": 169,
