@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798267989507
+    "generatedAt": 1798272042670
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798272034",
+      "id": 171,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Oppo A18",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "adam",
+      "serviceFee": 75000,
+      "partsTotal": 175000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD OPPO A16 2021 UNIVERSAL BLACK MEETOO TS A57 2022 A77S A78 5G A77 4G 5 A15 A15S C11 C25 C25S A53S",
+          "qty": 1,
+          "sellPrice": 175000
+        }
+      ],
+      "createdAt": 1798272034464,
+      "updatedAt": 1798272037024,
+      "completedAt": 1798272034464
+    },
     {
       "serviceId": "SRV-1798267745",
       "id": 170,
