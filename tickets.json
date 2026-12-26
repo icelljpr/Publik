@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798266905769
+    "generatedAt": 1798267013814
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798267008",
+      "id": 167,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Redmi 12C",
+      "damageDescription": "Ganti batre",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 150000,
+      "partsTotal": 100000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "batre",
+          "qty": 1,
+          "sellPrice": 100000
+        }
+      ],
+      "createdAt": 1798267008304,
+      "updatedAt": 1798267008304,
+      "completedAt": 1798267008304
+    },
     {
       "serviceId": "SRV-1798266878",
       "id": 166,
