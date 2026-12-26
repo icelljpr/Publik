@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798267988667
+    "generatedAt": 1798267989507
   },
   "tickets": [
     {
       "serviceId": "SRV-1798267745",
       "id": 170,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Infinix Hot 10 play",
       "damageDescription": "Ganti LCD",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1798267745585,
-      "updatedAt": 1798267978078,
+      "updatedAt": 1798267984104,
       "completedAt": 1798267978078
     },
     {
