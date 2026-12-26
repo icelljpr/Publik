@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798266884723
+    "generatedAt": 1798266905769
   },
   "tickets": [
     {
       "serviceId": "SRV-1798266878",
       "id": 166,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Oppo A16",
       "damageDescription": "Ganti mic",
@@ -25,15 +25,21 @@
       "phoneLast4": "",
       "technicianName": "teknisi1",
       "serviceFee": 65000,
-      "partsTotal": 0,
-      "totalPrice": 65000,
+      "partsTotal": 10000,
+      "totalPrice": 75000,
       "estimatedCost": 0,
       "downPayment": 0,
       "estimatedCompletionTime": "",
       "warrantyDays": 0,
-      "parts": [],
+      "parts": [
+        {
+          "name": "mic",
+          "qty": 1,
+          "sellPrice": 10000
+        }
+      ],
       "createdAt": 1798266878783,
-      "updatedAt": 1798266878783,
+      "updatedAt": 1798266900457,
       "completedAt": 1798266878783
     },
     {
