@@ -8,25 +8,25 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798546582278
+    "generatedAt": 1798546627898
   },
   "tickets": [
     {
       "serviceId": "SRV-1798267656",
       "id": 169,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Oppo A5S",
       "damageDescription": "Ganti LCD",
       "customerMasked": "Pelanggan Umum",
       "phoneLast4": "",
       "technicianName": "teknisi1",
-      "serviceFee": 0,
+      "serviceFee": 75000,
       "partsTotal": 175000,
-      "totalPrice": 175000,
+      "totalPrice": 250000,
       "estimatedCost": 250000,
       "downPayment": 0,
       "estimatedCompletionTime": "",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1798267656949,
-      "updatedAt": 1798546573899,
+      "updatedAt": 1798546622514,
       "completedAt": 1798537416395
     },
     {
