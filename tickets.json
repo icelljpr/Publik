@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 09.00 - 21.00 WIB\nMinggu & Tanggal Merah: 10.00 - 17.00 WIB",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798504606708
+    "generatedAt": 1798504710053
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798504704",
+      "id": 176,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Samsung J7",
+      "damageDescription": "Ganti Lcd",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 75000,
+      "partsTotal": 175000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "lcd",
+          "qty": 1,
+          "sellPrice": 175000
+        }
+      ],
+      "createdAt": 1798504704261,
+      "updatedAt": 1798504704261,
+      "completedAt": 1798504704261
+    },
     {
       "serviceId": "SRV-1798504595",
       "id": 175,
