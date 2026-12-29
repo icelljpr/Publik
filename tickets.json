@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798555112367
+    "generatedAt": 1798555122657
   },
   "tickets": [
     {
       "serviceId": "SRV-1798555106",
       "id": 181,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Oppo A12",
       "damageDescription": "Frp",
@@ -33,7 +33,7 @@
       "warrantyDays": 0,
       "parts": [],
       "createdAt": 1798555106343,
-      "updatedAt": 1798555106343,
+      "updatedAt": 1798555117110,
       "completedAt": 1798555106343
     },
     {
