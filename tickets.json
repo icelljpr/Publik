@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798557586189
+    "generatedAt": 1798557621354
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798557615",
+      "id": 182,
+      "status": "ANTRI",
+      "statusLabel": "Antri",
+      "statusStep": 0,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Realme C53",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Un****",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 0,
+      "partsTotal": 180000,
+      "totalPrice": 180000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD REALME C53 BLACK MEETOO TS (REALME C51 C60 NARZO N53 REALME NOTE 50)",
+          "qty": 1,
+          "sellPrice": 180000
+        }
+      ],
+      "createdAt": 1798557615409,
+      "updatedAt": 1798557615409,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1798555106",
       "id": 181,
