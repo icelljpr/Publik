@@ -8,7 +8,7 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798545775678
+    "generatedAt": 1798546493225
   },
   "tickets": [
     {
@@ -800,37 +800,6 @@
       "createdAt": 1797844516320,
       "updatedAt": 1797949515581,
       "completedAt": 1797844531180
-    },
-    {
-      "serviceId": "SRV-1797941112",
-      "id": 158,
-      "status": "DIAMBIL",
-      "statusLabel": "Diambil",
-      "statusStep": 5,
-      "isTerminal": true,
-      "isFailure": false,
-      "deviceModel": "Realme C25",
-      "damageDescription": "Ganti LCD",
-      "customerMasked": "Ag***",
-      "phoneLast4": "",
-      "technicianName": "teknisi1",
-      "serviceFee": 75000,
-      "partsTotal": 175000,
-      "totalPrice": 250000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "LCD OPPO A16 2021 UNIVERSAL BLACK MEETOO TS A57 2022 A77S A78 5G A77 4G 5 A15 A15S C11 C25 C25S A53S",
-          "qty": 1,
-          "sellPrice": 175000
-        }
-      ],
-      "createdAt": 1797941112423,
-      "updatedAt": 1797941117687,
-      "completedAt": 1797941112423
     },
     {
       "serviceId": "SRV-1797097410",
