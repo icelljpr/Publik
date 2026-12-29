@@ -8,15 +8,15 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798559308195
+    "generatedAt": 1798560800321
   },
   "tickets": [
     {
       "serviceId": "SRV-1798557615",
       "id": 182,
-      "status": "ANTRI",
-      "statusLabel": "Antri",
-      "statusStep": 0,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
       "isTerminal": false,
       "isFailure": false,
       "deviceModel": "Realme C53",
@@ -39,8 +39,8 @@
         }
       ],
       "createdAt": 1798557615409,
-      "updatedAt": 1798559278895,
-      "completedAt": 0
+      "updatedAt": 1798560794656,
+      "completedAt": 1798560794656
     },
     {
       "serviceId": "SRV-1798555106",
