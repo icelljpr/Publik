@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798539718751
+    "generatedAt": 1798545775697
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798267656",
+      "id": 169,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Oppo A5S",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 0,
+      "partsTotal": 175000,
+      "totalPrice": 175000,
+      "estimatedCost": 250000,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "lcd",
+          "qty": 1,
+          "sellPrice": 175000
+        }
+      ],
+      "createdAt": 1798267656949,
+      "updatedAt": 1798545770056,
+      "completedAt": 1798537416395
+    },
     {
       "serviceId": "SRV-1795530420",
       "id": 63,
@@ -116,37 +147,6 @@
       "createdAt": 1798537653982,
       "updatedAt": 1798537659053,
       "completedAt": 1798537653982
-    },
-    {
-      "serviceId": "SRV-1798267656",
-      "id": 169,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
-      "isFailure": false,
-      "deviceModel": "Oppo A5S",
-      "damageDescription": "Ganti LCD",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "teknisi1",
-      "serviceFee": 75000,
-      "partsTotal": 175000,
-      "totalPrice": 250000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "lcd",
-          "qty": 1,
-          "sellPrice": 175000
-        }
-      ],
-      "createdAt": 1798267656949,
-      "updatedAt": 1798537443548,
-      "completedAt": 1798537416395
     },
     {
       "serviceId": "SRV-1798537195",
