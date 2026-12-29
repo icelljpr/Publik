@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798552684613
+    "generatedAt": 1798555112367
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798555106",
+      "id": 181,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Oppo A12",
+      "damageDescription": "Frp",
+      "customerMasked": "Yu****",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 50000,
+      "partsTotal": 0,
+      "totalPrice": 50000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1798555106343,
+      "updatedAt": 1798555106343,
+      "completedAt": 1798555106343
+    },
     {
       "serviceId": "SRV-1798552665",
       "id": 180,
@@ -794,37 +819,6 @@
       "createdAt": 1797952282697,
       "updatedAt": 1797952292948,
       "completedAt": 1797952292948
-    },
-    {
-      "serviceId": "SRV-1797844516",
-      "id": 149,
-      "status": "DIAMBIL",
-      "statusLabel": "Diambil",
-      "statusStep": 5,
-      "isTerminal": true,
-      "isFailure": false,
-      "deviceModel": "Redmi A2",
-      "damageDescription": "Ganti LCD",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "adam",
-      "serviceFee": 65000,
-      "partsTotal": 185400,
-      "totalPrice": 250400,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "LCD XIAOMI REDMI A1 BLACK MEETOO TS (REDMI A1 PLUS REDMI A2 REDMI A2 PLUS)",
-          "qty": 1,
-          "sellPrice": 185400
-        }
-      ],
-      "createdAt": 1797844516320,
-      "updatedAt": 1797949515581,
-      "completedAt": 1797844531180
     },
     {
       "serviceId": "SRV-1797097410",
