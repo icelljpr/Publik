@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798539708075
+    "generatedAt": 1798539718751
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1795530420",
+      "id": 63,
+      "status": "DIBATALKAN",
+      "statusLabel": "Dibatalkan Pelanggan",
+      "statusStep": -1,
+      "isTerminal": true,
+      "isFailure": true,
+      "deviceModel": "redmi note 5",
+      "damageDescription": "mati total",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "Tim Teknisi",
+      "serviceFee": 0,
+      "partsTotal": 0,
+      "totalPrice": 0,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1795530420000,
+      "updatedAt": 1798539713513,
+      "completedAt": 0
+    },
     {
       "serviceId": "SRV-1796381280",
       "id": 77,
