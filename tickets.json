@@ -8,7 +8,7 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798558772624
+    "generatedAt": 1798558782886
   },
   "tickets": [
     {
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1798557615409,
-      "updatedAt": 1798557655315,
+      "updatedAt": 1798558773429,
       "completedAt": 0
     },
     {
