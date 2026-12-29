@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798548489352
+    "generatedAt": 1798552673893
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798552665",
+      "id": 180,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Redmi 13c",
+      "damageDescription": "Bms",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 50000,
+      "partsTotal": 0,
+      "totalPrice": 50000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1798552665037,
+      "updatedAt": 1798552668459,
+      "completedAt": 1798552665037
+    },
     {
       "serviceId": "SRV-1798267656",
       "id": 169,
