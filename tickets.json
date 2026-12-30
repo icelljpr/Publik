@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798624777664
+    "generatedAt": 1798634524557
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798634514",
+      "id": 185,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Realme C63",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "ahmad musai",
+      "serviceFee": 50000,
+      "partsTotal": 225000,
+      "totalPrice": 275000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "LCD REALME C63 BLACK NEW SUNSHINE TS (NARZO N63 C61 N61 C65S NOTE 60 NOTE 60X",
+          "qty": 1,
+          "sellPrice": 225000
+        }
+      ],
+      "createdAt": 1798634514082,
+      "updatedAt": 1798634514082,
+      "completedAt": 1798634514082
+    },
     {
       "serviceId": "SRV-1798623643",
       "id": 184,
