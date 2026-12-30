@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798561499060
+    "generatedAt": 1798623256970
   },
   "tickets": [
     {
       "serviceId": "SRV-1798557615",
       "id": 182,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Realme C53",
       "damageDescription": "Ganti LCD",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1798557615409,
-      "updatedAt": 1798560812823,
+      "updatedAt": 1798623251447,
       "completedAt": 1798560794656
     },
     {
@@ -800,31 +800,6 @@
       "createdAt": 1798018534838,
       "updatedAt": 1798018585284,
       "completedAt": 1798018534838
-    },
-    {
-      "serviceId": "SRV-1797952215",
-      "id": 159,
-      "status": "DIAMBIL",
-      "statusLabel": "Diambil",
-      "statusStep": 5,
-      "isTerminal": true,
-      "isFailure": false,
-      "deviceModel": "Samsung S21 fe",
-      "damageDescription": "Bootloop",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "teknisi1",
-      "serviceFee": 75000,
-      "partsTotal": 0,
-      "totalPrice": 75000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [],
-      "createdAt": 1797952215341,
-      "updatedAt": 1797991770256,
-      "completedAt": 1797952234727
     },
     {
       "serviceId": "SRV-1797952282",
