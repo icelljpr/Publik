@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798634524554
+    "generatedAt": 1798634528221
   },
   "tickets": [
     {
       "serviceId": "SRV-1798634514",
       "id": 185,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Realme C63",
       "damageDescription": "Ganti LCD",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1798634514082,
-      "updatedAt": 1798634514082,
+      "updatedAt": 1798634522910,
       "completedAt": 1798634514082
     },
     {
