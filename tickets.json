@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798623256961
+    "generatedAt": 1798623533431
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798623524",
+      "id": 183,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Samsung A02s",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 75000,
+      "partsTotal": 175000,
+      "totalPrice": 250000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "lcd",
+          "qty": 1,
+          "sellPrice": 175000
+        }
+      ],
+      "createdAt": 1798623524865,
+      "updatedAt": 1798623524865,
+      "completedAt": 1798623524865
+    },
     {
       "serviceId": "SRV-1798557615",
       "id": 182,
@@ -744,62 +775,6 @@
       "createdAt": 1797931022205,
       "updatedAt": 1798018873494,
       "completedAt": 1797952156675
-    },
-    {
-      "serviceId": "SRV-1798018639",
-      "id": 162,
-      "status": "DIAMBIL",
-      "statusLabel": "Diambil",
-      "statusStep": 5,
-      "isTerminal": true,
-      "isFailure": false,
-      "deviceModel": "Realme C11",
-      "damageDescription": "Bms",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "teknisi1",
-      "serviceFee": 50000,
-      "partsTotal": 0,
-      "totalPrice": 50000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [],
-      "createdAt": 1798018639460,
-      "updatedAt": 1798018642745,
-      "completedAt": 1798018639460
-    },
-    {
-      "serviceId": "SRV-1798018534",
-      "id": 161,
-      "status": "DIAMBIL",
-      "statusLabel": "Diambil",
-      "statusStep": 5,
-      "isTerminal": true,
-      "isFailure": false,
-      "deviceModel": "Oppo A3X",
-      "damageDescription": "Ganti LCD",
-      "customerMasked": "Pelanggan Umum",
-      "phoneLast4": "",
-      "technicianName": "adam",
-      "serviceFee": 65000,
-      "partsTotal": 205000,
-      "totalPrice": 270000,
-      "estimatedCost": 0,
-      "downPayment": 0,
-      "estimatedCompletionTime": "",
-      "warrantyDays": 0,
-      "parts": [
-        {
-          "name": "LCD REALME C65 4G UNIVERSAL MEETOO (A60 C65 5G REALME C55 C75 4G A1S 5G A2 5G OPPO A3 A3 PRO A3X 4G",
-          "qty": 1,
-          "sellPrice": 205000
-        }
-      ],
-      "createdAt": 1798018534838,
-      "updatedAt": 1798018585284,
-      "completedAt": 1798018534838
     },
     {
       "serviceId": "SRV-1797952282",
