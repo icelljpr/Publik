@@ -8,9 +8,40 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798699576288
+    "generatedAt": 1798700059744
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798700053",
+      "id": 189,
+      "status": "SELESAI",
+      "statusLabel": "Selesai",
+      "statusStep": 4,
+      "isTerminal": false,
+      "isFailure": false,
+      "deviceModel": "Realme 8",
+      "damageDescription": "Ganti LCD",
+      "customerMasked": "Ac**",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 75000,
+      "partsTotal": 725000,
+      "totalPrice": 800000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [
+        {
+          "name": "lcd amoled",
+          "qty": 1,
+          "sellPrice": 725000
+        }
+      ],
+      "createdAt": 1798700053965,
+      "updatedAt": 1798700053965,
+      "completedAt": 1798700053965
+    },
     {
       "serviceId": "SRV-1798699377",
       "id": 188,
