@@ -566,6 +566,133 @@
       border-radius: var(--radius-sm);
       overflow-x: auto;
     }
+    .cond-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      border-left-width: 6px;
+      box-shadow: var(--shadow);
+    }
+    .cond-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .cond-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .cond-label {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .cond-stats {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .cond-overload { background: var(--neg-bg); border-color: var(--neg); }
+    .cond-overload .cond-label { color: var(--neg); }
+    .cond-padat { background: var(--warn-bg); border-color: var(--warn); }
+    .cond-padat .cond-label { color: var(--warn); }
+    .cond-normal { background: var(--pos-bg); border-color: var(--pos); }
+    .cond-normal .cond-label { color: var(--pos); }
+    .cond-sepi { background: var(--surface-alt); border-color: #2563eb; }
+    .cond-sepi .cond-label { color: #2563eb; }
+    @media (prefers-color-scheme: dark) {
+      .cond-sepi { border-color: #60a5fa; }
+      .cond-sepi .cond-label { color: #93c5fd; }
+    }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 6px 2px 8px;
+    }
+    .section-heading-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .donut-svg {
+      flex: 0 0 auto;
+      width: 170px;
+      height: 170px;
+    }
+    .donut-legend {
+      flex: 1 1 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .donut-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .donut-legend-name {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .donut-legend-val {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .oldest-detail-row td {
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px 14px;
+      font-size: 12.5px;
+    }
+    .detail-item-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .detail-item-val {
+      color: var(--text);
+      overflow-wrap: anywhere;
+      margin-top: 1px;
+    }
+    .oldest-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
     .print-only-meta {
       display: none;
     }
@@ -575,6 +702,8 @@
       .store-name { font-size: 18px; }
       .kpi-grid { grid-template-columns: 1fr; }
       .kpi-value { font-size: 18px; }
+      .cond-label { font-size: 24px; }
+      .cond-banner { padding: 14px; }
     }
     @media print {
       @page { margin: 12mm; }
@@ -737,7 +866,8 @@
         customEnd: "",
         tab: "ringkasan",
         selectedChartDate: null,
-        selectedMonthKey: null
+        selectedMonthKey: null,
+        expandedOldestIdx: null
       };
 
       function fmtRp(val) {
@@ -909,6 +1039,7 @@
         customEndInput.value = state.customEnd;
         state.selectedChartDate = null;
         state.selectedMonthKey = null;
+        state.expandedOldestIdx = null;
 
         storeNameEl.textContent = payload.storeName || "Laporan Toko";
         generatedAtEl.textContent = "Terakhir diterbitkan: " + fmtDateTime(payload.generatedAt);
@@ -923,6 +1054,7 @@
         state.dayMap = Object.create(null);
         state.selectedChartDate = null;
         state.selectedMonthKey = null;
+        state.expandedOldestIdx = null;
         reportBody.textContent = "";
         printMetaEl.textContent = "";
         pwdInput.value = "";
@@ -1080,6 +1212,11 @@
           repairsIn: 0,
           repairsDone: 0,
           repairsCanceled: 0,
+          repairsWarranty: 0,
+          repairDurationSumMs: 0,
+          repairDurationCount: 0,
+          byServiceType: Object.create(null),
+          byBrand: Object.create(null),
           activeDays: []
         };
 
@@ -1135,6 +1272,19 @@
           sum.repairsIn += Number(d.repairsIn) || 0;
           sum.repairsDone += Number(d.repairsDone) || 0;
           sum.repairsCanceled += Number(d.repairsCanceled) || 0;
+          sum.repairsWarranty += Number(d.repairsWarranty) || 0;
+          sum.repairDurationSumMs += Number(d.repairDurationSumMs) || 0;
+          sum.repairDurationCount += Number(d.repairDurationCount) || 0;
+          if (d.byServiceType && typeof d.byServiceType === "object") {
+            Object.keys(d.byServiceType).forEach(function (k) {
+              sum.byServiceType[k] = (sum.byServiceType[k] || 0) + (Number(d.byServiceType[k]) || 0);
+            });
+          }
+          if (d.byBrand && typeof d.byBrand === "object") {
+            Object.keys(d.byBrand).forEach(function (k) {
+              sum.byBrand[k] = (sum.byBrand[k] || 0) + (Number(d.byBrand[k]) || 0);
+            });
+          }
 
           sum.activeDays.push({
             date: d.date,
@@ -1360,7 +1510,9 @@
             date: key,
             omzet: fin.omzet,
             netProfit: fin.netProfit,
-            trxCount: raw ? (Number(raw.trxCount) || 0) : 0
+            trxCount: raw ? (Number(raw.trxCount) || 0) : 0,
+            repairsIn: raw ? (Number(raw.repairsIn) || 0) : 0,
+            repairsDone: raw ? (Number(raw.repairsDone) || 0) : 0
           });
           cur.setDate(cur.getDate() + 1);
           guard++;
@@ -2108,20 +2260,455 @@
         return frag;
       }
 
+      function computeTrendDelta(currVal, prevVal, invertColor) {
+        if (prevVal === 0) {
+          if (currVal === 0) return { text: "0,0%", cls: "delta delta-neu" };
+          var arrowNew = currVal > 0 ? "▲ +100% (baru)" : "▼ -100%";
+          var isGoodNew = invertColor ? (currVal < 0) : (currVal > 0);
+          return { text: arrowNew, cls: isGoodNew ? "delta delta-pos" : "delta delta-neg" };
+        }
+        var pct = ((currVal - prevVal) / Math.abs(prevVal)) * 100;
+        var absPct = pctFmt.format(Math.abs(pct));
+        if (Math.abs(pct) <= 0.05) return { text: "0,0%", cls: "delta delta-neu" };
+        var up = pct > 0;
+        var arrow = up ? "▲ +" : "▼ -";
+        var isGood = invertColor ? !up : up;
+        return { text: arrow + absPct + "%", cls: isGood ? "delta delta-pos" : "delta delta-neg" };
+      }
+
+      function fmtDurationMs(ms, count) {
+        if (!count || count <= 0 || !Number.isFinite(ms)) return "-";
+        var avgMs = ms / count;
+        var mins = avgMs / 60000;
+        if (mins < 60) return numFmt.format(Math.max(1, Math.round(mins))) + " menit";
+        var hours = mins / 60;
+        if (hours < 24) return pctFmt.format(hours) + " jam";
+        return pctFmt.format(hours / 24) + " hari";
+      }
+
+      function buildRankList(mapObj, limit) {
+        var entries = [];
+        if (mapObj && typeof mapObj === "object") {
+          Object.keys(mapObj).forEach(function (k) {
+            var v = Number(mapObj[k]) || 0;
+            if (v > 0) entries.push({ name: k, count: v });
+          });
+        }
+        entries.sort(function (a, b) {
+          if (b.count !== a.count) return b.count - a.count;
+          return a.name.localeCompare(b.name, "id");
+        });
+        return limit ? entries.slice(0, limit) : entries;
+      }
+
+      function buildHorizontalBarCard(titleText, noteText, entries, emptyText, barColor) {
+        var card = el("div", "card");
+        var head = el("div", "card-title");
+        head.appendChild(el("span", null, titleText));
+        if (noteText) head.appendChild(el("span", "muted-note", noteText));
+        card.appendChild(head);
+
+        if (entries.length === 0) {
+          card.appendChild(el("p", "muted-note", emptyText));
+          return card;
+        }
+        var maxCount = 1;
+        var total = 0;
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].count > maxCount) maxCount = entries[i].count;
+          total += entries[i].count;
+        }
+        var list = el("div", "method-list");
+        entries.forEach(function (item) {
+          var wrap = el("div", "method-item");
+          var top = el("div", "method-head");
+          top.appendChild(el("span", null, item.name));
+          var pct = total > 0 ? (item.count / total) * 100 : 0;
+          top.appendChild(el("span", null, numFmt.format(item.count) + " (" + pctFmt.format(pct) + "%)"));
+          wrap.appendChild(top);
+          var track = el("div", "bar-track");
+          var fill = el("div", "bar-fill");
+          fill.style.width = Math.max(2, (item.count / maxCount) * 100).toFixed(1) + "%";
+          if (barColor) fill.style.background = barColor;
+          track.appendChild(fill);
+          wrap.appendChild(track);
+          list.appendChild(wrap);
+        });
+        card.appendChild(list);
+        return card;
+      }
+
       function renderServis(curr, prev, bounds) {
         var frag = document.createDocumentFragment();
-        var grid = el("div", "kpi-grid");
+        var sSnap = (state.data && state.data.serviceSnapshot) || {};
+        var hasSnap = !!(state.data && state.data.serviceSnapshot);
 
-        var dIn = computeDelta(curr.repairsIn, prev.repairsIn);
-        var dDone = computeDelta(curr.repairsDone, prev.repairsDone);
-        var dCancel = computeDelta(curr.repairsCanceled, prev.repairsCanceled);
+        var activeCount = Number(sSnap.activeCount) || 0;
+        var overdueCount = Number(sSnap.overdueCount) || 0;
+        var waitingParts = Number(sSnap.waitingPartsCount) || 0;
+        var waitingConfirm = Number(sSnap.waitingConfirmCount) || 0;
+        var unpickedCount = Number(sSnap.unpickedCount) || 0;
+        var queueAntri = Number(sSnap.queueAntriCount) || 0;
+        var statusCounts = sSnap.statusCounts || {};
+        var oldestActive = Array.isArray(sSnap.oldestActive) ? sSnap.oldestActive : [];
+
+        // 1. Label kondisi toko (besar, paling atas, tidak mengikuti filter)
+        var condLabel = "SEPI";
+        var condCls = "cond-banner cond-sepi";
+        var condHint = "Antrian ringan, kapasitas longgar.";
+        if (activeCount > 20 || overdueCount >= 8) {
+          condLabel = "OVERLOAD";
+          condCls = "cond-banner cond-overload";
+          condHint = "Beban sangat tinggi, prioritaskan unit overdue.";
+        } else if (activeCount > 10 || overdueCount >= 3) {
+          condLabel = "PADAT";
+          condCls = "cond-banner cond-padat";
+          condHint = "Antrian mulai padat, pantau tenggat pengerjaan.";
+        } else if (activeCount >= 5) {
+          condLabel = "NORMAL";
+          condCls = "cond-banner cond-normal";
+          condHint = "Beban kerja terkendali.";
+        }
+
+        var banner = el("div", condCls);
+        var bannerMain = el("div", "cond-main");
+        bannerMain.appendChild(el("div", "cond-kicker", "Kondisi Toko Saat Ini · Tidak Mengikuti Filter"));
+        bannerMain.appendChild(el("div", "cond-label", condLabel));
+        bannerMain.appendChild(el("div", "muted-note", hasSnap ? condHint : "Terbitkan ulang laporan untuk memuat data antrian aktif."));
+        banner.appendChild(bannerMain);
+
+        var bannerStats = el("div", "cond-stats");
+        bannerStats.textContent = "Antrian aktif: " + numFmt.format(activeCount) + " unit · Overdue (>3 hari): " + numFmt.format(overdueCount) + " unit";
+        banner.appendChild(bannerStats);
+        frag.appendChild(banner);
+
+        // 2. Kartu unit
+        var unitHead = el("div", "section-heading");
+        unitHead.appendChild(el("span", "section-heading-title", "Ringkasan Unit"));
+        unitHead.appendChild(el("span", "muted-note", "Masih Proses menunjukkan kondisi saat ini"));
+        frag.appendChild(unitHead);
+
+        var unitGrid = el("div", "kpi-grid");
+        var dIn = computeTrendDelta(curr.repairsIn, prev.repairsIn, false);
+        var dDone = computeTrendDelta(curr.repairsDone, prev.repairsDone, false);
         var doneRate = curr.repairsIn > 0 ? (curr.repairsDone / curr.repairsIn) * 100 : 0;
+        var avgText = fmtDurationMs(curr.repairDurationSumMs, curr.repairDurationCount);
 
-        grid.appendChild(buildKpiCard("Servis Masuk", numFmt.format(curr.repairsIn) + " unit", dIn, bounds.prevLabel));
-        grid.appendChild(buildKpiCard("Servis Selesai", numFmt.format(curr.repairsDone) + " unit", dDone, "Rasio selesai " + pctFmt.format(doneRate) + "%"));
-        grid.appendChild(buildKpiCard("Servis Batal / Tidak Bisa", numFmt.format(curr.repairsCanceled) + " unit", dCancel, bounds.prevLabel));
-        frag.appendChild(grid);
+        unitGrid.appendChild(buildKpiCard("Masuk", numFmt.format(curr.repairsIn) + " unit", dIn, bounds.prevLabel));
+        unitGrid.appendChild(buildKpiCard("Selesai", numFmt.format(curr.repairsDone) + " unit", dDone, "Rasio selesai " + pctFmt.format(doneRate) + "% · " + bounds.prevLabel));
+        unitGrid.appendChild(buildKpiCard("Masih Proses", numFmt.format(activeCount) + " unit", { text: "Saat ini", cls: "delta delta-neu" }, "Total antrian aktif"));
+        unitGrid.appendChild(buildKpiCard("Batal / Tidak Bisa", numFmt.format(curr.repairsCanceled) + " unit", null, bounds.label));
+        unitGrid.appendChild(buildKpiCard(
+          "Rata-rata Pengerjaan",
+          avgText,
+          null,
+          curr.repairDurationCount > 0 ? ("dari " + numFmt.format(curr.repairDurationCount) + " unit selesai") : "Belum ada data durasi"
+        ));
+        frag.appendChild(unitGrid);
 
+        // 3. Kartu masalah (▲▼ hanya untuk Garansi)
+        var probHead = el("div", "section-heading");
+        probHead.appendChild(el("span", "section-heading-title", "Pantauan Masalah"));
+        probHead.appendChild(el("span", "muted-note", "Garansi mengikuti filter · lainnya kondisi saat ini"));
+        frag.appendChild(probHead);
+
+        var probGrid = el("div", "kpi-grid");
+        var nowTag = { text: "Saat ini", cls: "delta delta-neu" };
+        var overCard = buildKpiCard("Overdue (>3 hari)", numFmt.format(overdueCount) + " unit", nowTag, "Aktif lebih dari 3 hari");
+        if (overdueCount > 0) overCard.querySelector(".kpi-value").classList.add("text-neg");
+        probGrid.appendChild(overCard);
+
+        var partCard = buildKpiCard("Menunggu Sparepart", numFmt.format(waitingParts) + " unit", nowTag, "Status Menunggu Sparepart");
+        if (waitingParts > 0) partCard.querySelector(".kpi-value").classList.add("text-warn");
+        probGrid.appendChild(partCard);
+
+        var confCard = buildKpiCard("Menunggu Konfirmasi", numFmt.format(waitingConfirm) + " unit", nowTag, "Status Konfirmasi");
+        if (waitingConfirm > 0) confCard.querySelector(".kpi-value").classList.add("text-warn");
+        probGrid.appendChild(confCard);
+
+        probGrid.appendChild(buildKpiCard("Selesai Belum Diambil", numFmt.format(unpickedCount) + " unit", nowTag, "Status Selesai"));
+        probGrid.appendChild(buildKpiCard("Antri", numFmt.format(queueAntri) + " unit", nowTag, "Status Antri"));
+
+        var warrantyRate = curr.repairsDone > 0 ? (curr.repairsWarranty / curr.repairsDone) * 100 : 0;
+        var dWarranty = computeTrendDelta(curr.repairsWarranty, prev.repairsWarranty, true);
+        probGrid.appendChild(buildKpiCard(
+          "Garansi",
+          numFmt.format(curr.repairsWarranty) + " unit",
+          dWarranty,
+          pctFmt.format(warrantyRate) + "% dari selesai · " + bounds.prevLabel
+        ));
+        frag.appendChild(probGrid);
+
+        // 4. Grafik: tren masuk vs selesai, donat status aktif, bar jenisServis, bar merk HP
+        var chartsGrid1 = el("div", "split-grid");
+
+        // 4a. Tren unit masuk vs selesai per hari
+        var trendCard = el("div", "card");
+        var trendTitle = el("div", "card-title");
+        trendTitle.appendChild(el("span", null, "Tren Masuk vs Selesai per Hari"));
+        trendTitle.appendChild(el("span", "muted-note", fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end)));
+        trendCard.appendChild(trendTitle);
+
+        var tLegend = el("div", "legend-row");
+        var tL1 = el("span");
+        var td1 = el("span", "dot");
+        td1.style.background = "var(--accent)";
+        tL1.appendChild(td1);
+        tL1.appendChild(document.createTextNode("Masuk"));
+        var tL2 = el("span");
+        var td2 = el("span", "dot");
+        td2.style.background = "var(--profit)";
+        tL2.appendChild(td2);
+        tL2.appendChild(document.createTextNode("Selesai"));
+        tLegend.appendChild(tL1);
+        tLegend.appendChild(tL2);
+        trendCard.appendChild(tLegend);
+
+        var calDays = listCalendarDays(bounds.start, bounds.end);
+        var hasTrendData = false;
+        var maxTrend = 1;
+        for (var ci = 0; ci < calDays.length; ci++) {
+          if (calDays[ci].repairsIn > 0 || calDays[ci].repairsDone > 0) hasTrendData = true;
+          if (calDays[ci].repairsIn > maxTrend) maxTrend = calDays[ci].repairsIn;
+          if (calDays[ci].repairsDone > maxTrend) maxTrend = calDays[ci].repairsDone;
+        }
+        if (!hasTrendData || calDays.length === 0) {
+          trendCard.appendChild(el("p", "muted-note", "Belum ada unit masuk atau selesai pada periode ini."));
+        } else {
+          var tW = Math.max(420, calDays.length * 38 + 64);
+          var tH = 210;
+          var pL = 36, pR = 12, pT = 14, pB = 34;
+          var plW = tW - pL - pR;
+          var plH = tH - pT - pB;
+          var tScroll = el("div", "chart-scroll");
+          var tSvg = svgEl("svg", {
+            viewBox: "0 0 " + tW + " " + tH,
+            width: "100%",
+            preserveAspectRatio: "xMidYMid meet",
+            role: "img",
+            "aria-label": "Grafik Tren Unit Masuk vs Selesai per Hari"
+          });
+          tSvg.style.display = "block";
+          if (calDays.length > 12) tSvg.style.minWidth = Math.min(1200, calDays.length * 38) + "px";
+
+          for (var tg = 0; tg <= 4; tg++) {
+            var tf = tg / 4;
+            var ty = pT + plH - tf * plH;
+            tSvg.appendChild(svgEl("line", {
+              x1: pL, y1: ty, x2: tW - pR, y2: ty,
+              stroke: "var(--border)",
+              "stroke-dasharray": tg === 0 ? "none" : "3 3",
+              "stroke-width": 1
+            }));
+            var tyLbl = svgEl("text", { x: pL - 6, y: ty + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 10 });
+            tyLbl.textContent = String(Math.round(maxTrend * tf));
+            tSvg.appendChild(tyLbl);
+          }
+
+          var tSlot = plW / calDays.length;
+          var tBarW = Math.min(16, Math.max(5, tSlot * 0.34));
+          var lblStep = Math.max(1, Math.ceil(calDays.length / 10));
+          calDays.forEach(function (day, idx) {
+            var cx = pL + idx * tSlot + tSlot / 2;
+            var baseY = pT + plH;
+            if (day.repairsIn > 0) {
+              var hi = Math.max(3, (day.repairsIn / maxTrend) * plH);
+              var ri = svgEl("rect", { x: cx - tBarW - 1, y: baseY - hi, width: tBarW, height: hi, rx: 2, fill: "var(--accent)" });
+              var tip1 = svgEl("title");
+              tip1.textContent = fmtShortDate(day.date) + ": " + day.repairsIn + " masuk";
+              ri.appendChild(tip1);
+              tSvg.appendChild(ri);
+            }
+            if (day.repairsDone > 0) {
+              var hd = Math.max(3, (day.repairsDone / maxTrend) * plH);
+              var rd = svgEl("rect", { x: cx + 1, y: baseY - hd, width: tBarW, height: hd, rx: 2, fill: "var(--profit)" });
+              var tip2 = svgEl("title");
+              tip2.textContent = fmtShortDate(day.date) + ": " + day.repairsDone + " selesai";
+              rd.appendChild(tip2);
+              tSvg.appendChild(rd);
+            }
+            if (idx % lblStep === 0 || idx === calDays.length - 1) {
+              var xl = svgEl("text", { x: cx, y: baseY + 18, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.5 });
+              xl.textContent = fmtShortDate(day.date);
+              tSvg.appendChild(xl);
+            }
+          });
+          tScroll.appendChild(tSvg);
+          trendCard.appendChild(tScroll);
+        }
+        chartsGrid1.appendChild(trendCard);
+
+        // 4b. Donat status aktif (kondisi saat ini)
+        var donutCard = el("div", "card");
+        var donutTitle = el("div", "card-title");
+        donutTitle.appendChild(el("span", null, "Status Aktif Saat Ini"));
+        donutTitle.appendChild(el("span", "muted-note", numFmt.format(activeCount) + " unit"));
+        donutCard.appendChild(donutTitle);
+
+        var statusDefs = [
+          { key: "ANTRI", label: "Antri", color: "#64748b" },
+          { key: "DIAGNOSA", label: "Diagnosa", color: "#0284c7" },
+          { key: "KONFIRMASI", label: "Konfirmasi", color: "#d97706" },
+          { key: "DISETUJUI", label: "Disetujui", color: "#7c3aed" },
+          { key: "DIKERJAKAN", label: "Dikerjakan", color: "#006D32" },
+          { key: "MENUNGGU_SPAREPART", label: "Menunggu Sparepart", color: "#dc2626" }
+        ];
+        var donutItems = [];
+        var donutTotal = 0;
+        statusDefs.forEach(function (sd) {
+          var cnt = Number(statusCounts[sd.key]) || 0;
+          if (cnt > 0) {
+            donutItems.push({ label: sd.label, color: sd.color, count: cnt });
+            donutTotal += cnt;
+          }
+        });
+
+        if (donutTotal === 0) {
+          donutCard.appendChild(el("p", "muted-note", "Tidak ada unit aktif saat ini."));
+        } else {
+          var dLayout = el("div", "donut-layout");
+          var dSvg = svgEl("svg", { viewBox: "0 0 180 180", class: "donut-svg", role: "img", "aria-label": "Donat Status Servis Aktif" });
+          var radius = 64;
+          var circ = 2 * Math.PI * radius;
+          dSvg.appendChild(svgEl("circle", { cx: 90, cy: 90, r: radius, fill: "none", stroke: "var(--border)", "stroke-width": 24 }));
+          var offsetAcc = 0;
+          donutItems.forEach(function (di) {
+            var segLen = (di.count / donutTotal) * circ;
+            var seg = svgEl("circle", {
+              cx: 90, cy: 90, r: radius, fill: "none",
+              stroke: di.color, "stroke-width": 24,
+              "stroke-dasharray": segLen.toFixed(2) + " " + circ.toFixed(2),
+              "stroke-dashoffset": (-offsetAcc).toFixed(2),
+              transform: "rotate(-90 90 90)"
+            });
+            var dTip = svgEl("title");
+            dTip.textContent = di.label + ": " + di.count + " unit";
+            seg.appendChild(dTip);
+            dSvg.appendChild(seg);
+            offsetAcc += segLen;
+          });
+          var centerNum = svgEl("text", { x: 90, y: 88, "text-anchor": "middle", fill: "var(--text)", "font-size": 24, "font-weight": "800" });
+          centerNum.textContent = numFmt.format(donutTotal);
+          var centerLbl = svgEl("text", { x: 90, y: 106, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11, "font-weight": "600" });
+          centerLbl.textContent = "unit aktif";
+          dSvg.appendChild(centerNum);
+          dSvg.appendChild(centerLbl);
+          dLayout.appendChild(dSvg);
+
+          var dLeg = el("div", "donut-legend");
+          donutItems.forEach(function (di) {
+            var row = el("div", "donut-legend-row");
+            var nameWrap = el("span", "donut-legend-name");
+            var dot = el("span", "dot");
+            dot.style.background = di.color;
+            nameWrap.appendChild(dot);
+            nameWrap.appendChild(document.createTextNode(di.label));
+            row.appendChild(nameWrap);
+            var pct = (di.count / donutTotal) * 100;
+            row.appendChild(el("span", "donut-legend-val", numFmt.format(di.count) + " (" + pctFmt.format(pct) + "%)"));
+            dLeg.appendChild(row);
+          });
+          dLayout.appendChild(dLeg);
+          donutCard.appendChild(dLayout);
+        }
+        chartsGrid1.appendChild(donutCard);
+        frag.appendChild(chartsGrid1);
+
+        // 4c & 4d. Bar jenisServis terbanyak & Bar merk HP
+        var chartsGrid2 = el("div", "split-grid");
+        chartsGrid2.appendChild(buildHorizontalBarCard(
+          "Jenis Servis Terbanyak",
+          fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end),
+          buildRankList(curr.byServiceType, 8),
+          "Belum ada data jenis servis pada periode ini.",
+          "var(--accent)"
+        ));
+        chartsGrid2.appendChild(buildHorizontalBarCard(
+          "Merk HP Terbanyak",
+          "Redmi & Poco masuk Xiaomi",
+          buildRankList(curr.byBrand, 8),
+          "Belum ada data merk HP pada periode ini.",
+          "var(--profit)"
+        ));
+        frag.appendChild(chartsGrid2);
+
+        // 5. Lima unit aktif tertua (tidak mengikuti filter periode)
+        var oldCard = el("div", "card");
+        var oldTitle = el("div", "card-title");
+        oldTitle.appendChild(el("span", null, "5 Unit Aktif Tertua"));
+        oldTitle.appendChild(el("span", "muted-note", "Ketuk baris untuk detail · saat ini"));
+        oldCard.appendChild(oldTitle);
+
+        if (oldestActive.length === 0) {
+          oldCard.appendChild(el("p", "muted-note", "Tidak ada unit servis aktif saat ini."));
+        } else {
+          var oWrap = el("div", "table-wrap");
+          var oTbl = el("table");
+          var oHead = el("thead");
+          var oHr = el("tr");
+          ["Pelanggan", "HP", "Keluhan", "Umur", "Status"].forEach(function (h, idx) {
+            oHr.appendChild(el("th", idx === 3 ? "num" : null, h));
+          });
+          oHead.appendChild(oHr);
+          oTbl.appendChild(oHead);
+
+          var oBody = el("tbody");
+          oldestActive.forEach(function (u, idx) {
+            var isExp = state.expandedOldestIdx === idx;
+            var age = Number(u.ageDays) || 0;
+            var isOver = age > 3;
+            var tr = el("tr", "clickable-row" + (isExp ? " selected-row" : ""));
+            tr.addEventListener("click", function () {
+              state.expandedOldestIdx = (state.expandedOldestIdx === idx) ? null : idx;
+              render();
+            });
+            var custTd = el("td");
+            custTd.appendChild(el("div", null, u.customerName || "-"));
+            if (u.isWarrantyClaim) {
+              custTd.appendChild(el("div", "oldest-sub", "Klaim Garansi"));
+            }
+            tr.appendChild(custTd);
+            tr.appendChild(el("td", null, u.deviceModel || "-"));
+            var dmg = String(u.damageDescription || "-");
+            tr.appendChild(el("td", null, dmg.length > 48 ? (dmg.slice(0, 48) + "...") : dmg));
+            var ageTd = el("td", "num");
+            ageTd.appendChild(el("span", isOver ? "delta delta-neg" : "delta delta-neu", numFmt.format(age) + " hari"));
+            tr.appendChild(ageTd);
+            tr.appendChild(el("td", null, u.statusLabel || u.status || "-"));
+            oBody.appendChild(tr);
+
+            if (isExp) {
+              var dTr = el("tr", "oldest-detail-row");
+              var dTd = el("td");
+              dTd.colSpan = 5;
+              var dGrid = el("div", "detail-grid");
+              [
+                { k: "Kode Tiket", v: u.serviceId || "-" },
+                { k: "Tanggal Masuk", v: fmtDateTime(u.createdAt) },
+                { k: "Status", v: u.statusLabel || u.status || "-" },
+                { k: "Jenis Servis", v: u.jenisServis || "Belum diisi" },
+                { k: "Teknisi", v: u.technicianName || "Belum ditugaskan" },
+                { k: "Garansi", v: u.isWarrantyClaim ? "Ya (Klaim Garansi)" : "Bukan" },
+                { k: "Keluhan Lengkap", v: u.damageDescription || "-" },
+                { k: "Catatan", v: u.notes || "-" }
+              ].forEach(function (info) {
+                var box = el("div");
+                box.appendChild(el("div", "detail-item-label", info.k));
+                box.appendChild(el("div", "detail-item-val", info.v));
+                dGrid.appendChild(box);
+              });
+              dTd.appendChild(dGrid);
+              dTr.appendChild(dTd);
+              oBody.appendChild(dTr);
+            }
+          });
+          oTbl.appendChild(oBody);
+          oWrap.appendChild(oTbl);
+          oldCard.appendChild(oWrap);
+        }
+        frag.appendChild(oldCard);
+
+        // 6. Pertahankan tabel "Aktivitas Servis Harian" di paling bawah
         var tblCard = el("div", "card");
         var tblTitle = el("div", "card-title");
         tblTitle.appendChild(el("span", null, "Aktivitas Servis Harian"));
