@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798693828601
+    "generatedAt": 1798693834545
   },
   "tickets": [
     {
       "serviceId": "SRV-1798693822",
       "id": 187,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Samsung M21",
       "damageDescription": "Ganti LCD",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1798693822867,
-      "updatedAt": 1798693822867,
+      "updatedAt": 1798693828711,
       "completedAt": 1798693822867
     },
     {
