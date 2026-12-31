@@ -1427,7 +1427,8 @@
     <section class="card no-print" aria-label="Filter Periode">
       <div class="filter-bar" id="periodFilterBar">
         <button type="button" class="chip-btn active" data-period="today">Hari ini</button>
-        <button type="button" class="chip-btn" data-period="7d">7 hari</button>
+        <button type="button" class="chip-btn" data-period="week">Minggu ini</button>
+        <button type="button" class="chip-btn" data-period="prev_week">Minggu lalu</button>
         <button type="button" class="chip-btn" data-period="month">Bulan ini</button>
         <button type="button" class="chip-btn" data-period="prev_month">Bulan lalu</button>
         <button type="button" class="chip-btn" data-period="custom">Kustom</button>
@@ -1562,6 +1563,28 @@
         if (!dt) return str;
         dt.setDate(dt.getDate() + delta);
         return fmtDateKey(dt);
+      }
+
+      function getWorkWeekBoundsForKey(key) {
+        var dt = parseDateKey(key) || new Date();
+        var dow = dt.getDay();
+        var backToMon = (dow === 0) ? 6 : (dow - 1);
+        var monDt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - backToMon);
+        var mondayKey = fmtDateKey(monDt);
+        var saturdayKey = addDaysToKey(mondayKey, 5);
+        var sundayKey = addDaysToKey(mondayKey, 6);
+        return {
+          weekCode: "W-" + mondayKey,
+          mondayKey: mondayKey,
+          saturdayKey: saturdayKey,
+          sundayKey: sundayKey,
+          dow: dow
+        };
+      }
+
+      function isSundayDateKey(key) {
+        var dt = parseDateKey(key);
+        return dt ? dt.getDay() === 0 : false;
       }
 
       function fmtHumanDate(key) {
@@ -1762,13 +1785,24 @@
           prevEnd = prevStart;
           label = "Hari ini";
           prevLabel = "Kemarin";
-        } else if (state.period === "7d") {
+        } else if (state.period === "week") {
+          var currWk = getWorkWeekBoundsForKey(todayKey);
+          start = currWk.mondayKey;
           end = todayKey;
-          start = addDaysToKey(todayKey, -6);
-          prevEnd = addDaysToKey(start, -1);
-          prevStart = addDaysToKey(prevEnd, -6);
-          label = "7 hari terakhir";
-          prevLabel = "7 hari sebelumnya";
+          prevStart = addDaysToKey(start, -7);
+          prevEnd = addDaysToKey(todayKey, -7);
+          label = "Minggu ini";
+          prevLabel = prevStart === prevEnd
+            ? fmtHumanDate(prevStart)
+            : (fmtShortDate(prevStart) + " - " + fmtHumanDate(prevEnd));
+        } else if (state.period === "prev_week") {
+          var thisWk = getWorkWeekBoundsForKey(todayKey);
+          start = addDaysToKey(thisWk.mondayKey, -7);
+          end = addDaysToKey(start, 6);
+          prevStart = addDaysToKey(start, -7);
+          prevEnd = addDaysToKey(end, -7);
+          label = "Minggu lalu";
+          prevLabel = fmtShortDate(prevStart) + " - " + fmtHumanDate(prevEnd);
         } else if (state.period === "month") {
           start = fmtDateKey(new Date(now.getFullYear(), now.getMonth(), 1));
           end = todayKey;
@@ -4440,6 +4474,7 @@
           if (!atItem || atItem.t !== tech.key) continue;
           var atd = atItem.d || "";
           if (atd < bounds.start || atd > bounds.end) continue;
+          if (String(atItem.s || "").toUpperCase() === "ALPHA" && isSundayDateKey(atd)) continue;
           techAttList.push(atItem);
         }
         techAttList.sort(function (a, b) {
@@ -4594,7 +4629,7 @@
             var pstUp = String(ep.status || "").toUpperCase();
             if (ep.isEstimate || pstUp === "PERKIRAAN") {
               tdPst.appendChild(el("span", "tech-pill pill-est", "Perkiraan"));
-              tdPst.appendChild(el("div", "tech-sub", "Minggu berjalan"));
+              tdPst.appendChild(el("div", "tech-sub", ep.isCurrentWeek === false ? "Belum ditutup" : "Minggu berjalan"));
             } else if (pstUp === "DIBAYAR") {
               tdPst.appendChild(el("span", "tech-pill pill-paid", "Dibayar"));
               if (ep.paidAt) tdPst.appendChild(el("div", "tech-sub", fmtShortDateFromMs(ep.paidAt)));
@@ -4658,6 +4693,8 @@
             paidWeeks: 0,
             closedWeeks: 0,
             estWeeks: 0,
+            hasCurrentEst: false,
+            hasPastEst: false,
             latestPaidAt: 0,
             latestClosedAt: 0
           };
@@ -4700,6 +4737,7 @@
           if (adKey < bounds.start || adKey > bounds.end) continue;
           var atStat = byKey[att.t];
           var stCode = String(att.s || "").toUpperCase();
+          if (stCode === "ALPHA" && isSundayDateKey(adKey)) continue;
           if (stCode === "HADIR" || stCode === "TERLAMBAT" || stCode === "PULANG_AWAL") {
             atStat.hadir += 1;
             if (att.late || stCode === "TERLAMBAT") {
@@ -4729,6 +4767,8 @@
           if (pr.isEstimate || pStatus === "PERKIRAAN") {
             pStat.estPay += pay;
             pStat.estWeeks += 1;
+            if (pr.isCurrentWeek === false) pStat.hasPastEst = true;
+            else pStat.hasCurrentEst = true;
           } else if (pStatus === "DIBAYAR") {
             pStat.closedPay += pay;
             pStat.paidWeeks += 1;
@@ -5120,7 +5160,8 @@
             stBox.appendChild(el("span", "tech-pill pill-est", "Belum ada slip"));
           } else if (row.estWeeks > 0 && row.paidWeeks === 0 && row.closedWeeks === 0) {
             stBox.appendChild(el("span", "tech-pill pill-est", "Perkiraan"));
-            stBox.appendChild(el("div", "tech-sub", "Minggu berjalan"));
+            var estSub = (row.hasPastEst && !row.hasCurrentEst) ? "Belum ditutup" : (row.hasPastEst ? "Ada perkiraan" : "Minggu berjalan");
+            stBox.appendChild(el("div", "tech-sub", estSub));
           } else if (row.paidWeeks > 0 && row.closedWeeks === 0 && row.estWeeks === 0) {
             stBox.appendChild(el("span", "tech-pill pill-paid", "Dibayar"));
             if (row.latestPaidAt) stBox.appendChild(el("div", "tech-sub", fmtShortDateFromMs(row.latestPaidAt)));
