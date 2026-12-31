@@ -1224,6 +1224,127 @@
         justify-content: flex-end;
       }
     }
+    .tech-name-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      font-weight: 700;
+      color: var(--accent-text);
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .tech-name-btn:hover,
+    .tech-name-btn:focus-visible {
+      text-decoration: underline;
+      outline: none;
+    }
+    .tech-table tbody tr.tech-clickable-row {
+      cursor: pointer;
+    }
+    .tech-table tbody tr.tech-clickable-row:hover td {
+      filter: brightness(0.97);
+    }
+    .tech-table tbody tr.tech-clickable-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .tech-detail-header {
+      border: 2px solid var(--accent);
+      scroll-margin-top: 16px;
+    }
+    .tech-detail-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tech-detail-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .tech-detail-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .tech-detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .tech-detail-table {
+      min-width: 560px;
+    }
+    .tech-detail-table.is-wide {
+      min-width: 720px;
+    }
+    .tech-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .tech-total-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .delta-text-pos { color: var(--pos); font-weight: 700; }
+    .delta-text-neg { color: var(--neg); font-weight: 700; }
+    @media (max-width: 640px) {
+      .tech-detail-name { font-size: 18px; }
+      .tech-detail-table,
+      .tech-detail-table.is-wide {
+        min-width: 0;
+        width: 100%;
+      }
+      .tech-detail-table thead { display: none; }
+      .tech-detail-table tbody,
+      .tech-detail-table tr,
+      .tech-detail-table td { display: block; width: 100%; }
+      .tech-detail-table tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        background: var(--surface-alt);
+      }
+      .tech-detail-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 3px 0;
+        border-bottom: none;
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+      .tech-detail-table td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-align: left;
+        flex: 0 0 auto;
+      }
+    }
     @media print {
       @page { margin: 12mm; }
       body {
@@ -1397,7 +1518,11 @@
         serviceDetailSavedScrollY: 0,
         selectedTicket: null,
         selectedTicketScrollPending: false,
-        serviceDetailRestoreScrollY: null
+        serviceDetailRestoreScrollY: null,
+        selectedTechKey: null,
+        techSavedScrollY: 0,
+        techDetailScrollPending: false,
+        techRestoreScrollY: null
       };
 
       function fmtRp(val) {
@@ -1578,6 +1703,10 @@
         state.selectedTicket = null;
         state.selectedTicketScrollPending = false;
         state.serviceDetailRestoreScrollY = null;
+        state.selectedTechKey = null;
+        state.techSavedScrollY = 0;
+        state.techDetailScrollPending = false;
+        state.techRestoreScrollY = null;
 
         storeNameEl.textContent = payload.storeName || "Laporan Toko";
         generatedAtEl.textContent = "Terakhir diterbitkan: " + fmtDateTime(payload.generatedAt);
@@ -1601,6 +1730,10 @@
         state.selectedTicket = null;
         state.selectedTicketScrollPending = false;
         state.serviceDetailRestoreScrollY = null;
+        state.selectedTechKey = null;
+        state.techSavedScrollY = 0;
+        state.techDetailScrollPending = false;
+        state.techRestoreScrollY = null;
         reportBody.textContent = "";
         printMetaEl.textContent = "";
         pwdInput.value = "";
@@ -4062,6 +4195,425 @@
         return years + " thn" + (remMonths > 0 ? " " + remMonths + " bln" : "");
       }
 
+      function openTechDetail(techKey) {
+        state.techSavedScrollY = window.scrollY || window.pageYOffset || 0;
+        state.selectedTechKey = techKey;
+        state.techDetailScrollPending = true;
+        state.techRestoreScrollY = null;
+        render();
+      }
+
+      function buildTechnicianDetailView(rowStat, td, bounds, generatedAt, defaultTargetPoints) {
+        var frag = document.createDocumentFragment();
+        var tech = rowStat.tech;
+        var repairs = (td && Array.isArray(td.repairs)) ? td.repairs : [];
+        var adjustments = (td && Array.isArray(td.adjustments)) ? td.adjustments : [];
+        var attendance = (td && Array.isArray(td.attendance)) ? td.attendance : [];
+        var payrolls = (td && Array.isArray(td.payrolls)) ? td.payrolls : [];
+
+        // Header + Kembali
+        var headerCard = el("div", "card tech-detail-header");
+        var titleRow = el("div", "tech-detail-title-row");
+        var nameWrap = el("div", "tech-detail-name-wrap");
+        var backBtn = el("button", "btn btn-outline", "← Kembali");
+        backBtn.type = "button";
+        backBtn.addEventListener("click", function () {
+          state.selectedTechKey = null;
+          state.techDetailScrollPending = false;
+          state.techRestoreScrollY = state.techSavedScrollY;
+          render();
+        });
+        nameWrap.appendChild(backBtn);
+        nameWrap.appendChild(el("h2", "tech-detail-name", tech.name || "-"));
+        if (rowStat.alpha >= 2) {
+          nameWrap.appendChild(el("span", "tech-pill pill-danger", "Alpha " + rowStat.alpha));
+        } else if (rowStat.telat >= 3) {
+          nameWrap.appendChild(el("span", "tech-pill pill-warn", "Telat " + rowStat.telat));
+        }
+        titleRow.appendChild(nameWrap);
+        titleRow.appendChild(el("span", "tech-pill pill-est", bounds.label + " (" + fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end) + ")"));
+        headerCard.appendChild(titleRow);
+
+        var metaRow = el("div", "tech-detail-meta");
+        metaRow.appendChild(el("span", "", "Masa kerja: " + fmtTenure(tech.joinedAt, generatedAt)));
+        metaRow.appendChild(el("span", "", "Spesialisasi: " + (rowStat.spesialisasi || "-") + (rowStat.spesialisasiIsFallback ? " (riwayat)" : "")));
+        metaRow.appendChild(el("span", "", "Dipegang saat ini: " + numFmt.format(Number(tech.heldCount) || 0) + " unit" + ((Number(tech.overdueCount) || 0) > 0 ? " (" + tech.overdueCount + " overdue)" : "")));
+        headerCard.appendChild(metaRow);
+
+        var miniGrid = el("div", "kpi-grid");
+        miniGrid.appendChild(buildKpiCard(
+          "Unit Selesai",
+          numFmt.format(rowStat.currUnits) + " unit",
+          computeTrendDelta(rowStat.currUnits, rowStat.prevUnits, false),
+          "Banding " + bounds.prevLabel + " (" + numFmt.format(rowStat.prevUnits) + ")"
+        ));
+        miniGrid.appendChild(buildKpiCard(
+          "Total Poin",
+          numFmt.format(rowStat.currPoints) + " poin",
+          computeTrendDelta(rowStat.currPoints, rowStat.prevPoints, false),
+          "Unit " + numFmt.format(rowStat.currPointsRaw) + " • Penyesuaian " + (rowStat.currAdj >= 0 ? "+" : "") + numFmt.format(rowStat.currAdj)
+        ));
+        var tgtPct = rowStat.targetPoints > 0 ? Math.round((rowStat.currPoints / rowStat.targetPoints) * 100) : 0;
+        miniGrid.appendChild(buildKpiCard(
+          "Target Poin",
+          numFmt.format(rowStat.currPoints) + " / " + numFmt.format(rowStat.targetPoints),
+          { text: tgtPct + "%", cls: tgtPct >= 100 ? "delta delta-pos" : "delta delta-neu" },
+          rowStat.weekCount > 1 ? rowStat.weekCount + " minggu" : "Target mingguan"
+        ));
+        miniGrid.appendChild(buildKpiCard(
+          "Total Gaji",
+          fmtRp(rowStat.totalPay),
+          rowStat.estPay > 0 ? { text: "Ada Perkiraan", cls: "delta delta-warn" } : null,
+          rowStat.estPay > 0 && rowStat.closedPay > 0
+            ? "Slip " + fmtCompactRp(rowStat.closedPay) + " • Est " + fmtCompactRp(rowStat.estPay)
+            : (rowStat.estPay > 0 ? "Perkiraan minggu berjalan" : (rowStat.closedPay > 0 ? "Dari slip tertutup / dibayar" : "Belum ada slip"))
+        ));
+        headerCard.appendChild(miniGrid);
+        frag.appendChild(headerCard);
+
+        if (state.techDetailScrollPending) {
+          state.techDetailScrollPending = false;
+          setTimeout(function () {
+            if (headerCard && headerCard.scrollIntoView) {
+              headerCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }, 0);
+        }
+
+        // A & B. Unit selesai periode ini & Poin per unit
+        var techUnits = [];
+        var sumUnitPts = 0;
+        for (var i = 0; i < repairs.length; i++) {
+          var r = repairs[i];
+          if (!r || r.t !== tech.key) continue;
+          var rd = r.d || "";
+          if (rd < bounds.start || rd > bounds.end) continue;
+          techUnits.push(r);
+          sumUnitPts += r.w ? 0 : (Number(r.p) || 0);
+        }
+        techUnits.sort(function (a, b) {
+          var bt = Number(b.dt) || 0;
+          var at = Number(a.dt) || 0;
+          if (bt !== at) return bt - at;
+          return String(b.d || "").localeCompare(String(a.d || ""));
+        });
+
+        var abCard = el("div", "card");
+        var abHead = el("div", "tech-section-head");
+        abHead.appendChild(el("div", "card-title", "A & B. Unit Selesai & Poin per Unit"));
+        abHead.appendChild(el("span", "tech-pill pill-paid", numFmt.format(techUnits.length) + " unit • " + numFmt.format(sumUnitPts) + " poin"));
+        abCard.appendChild(abHead);
+        if (!techUnits.length) {
+          abCard.appendChild(el("p", "muted-note", "Belum ada unit selesai pada periode ini."));
+        } else {
+          var abWrap = el("div", "table-wrap");
+          var abTbl = el("table", "tech-detail-table");
+          var abThead = el("thead");
+          var abHr = el("tr");
+          [
+            { lbl: "Kode Tiket", cls: "" },
+            { lbl: "Tanggal Selesai", cls: "" },
+            { lbl: "HP / Pelanggan", cls: "" },
+            { lbl: "Jenis Servis", cls: "" },
+            { lbl: "Poin", cls: "num" }
+          ].forEach(function (c) { abHr.appendChild(el("th", c.cls, c.lbl)); });
+          abThead.appendChild(abHr);
+          abTbl.appendChild(abThead);
+          var abTbody = el("tbody");
+          for (var ui = 0; ui < techUnits.length; ui++) {
+            var u = techUnits[ui];
+            var uTr = el("tr");
+            var uCode = el("td", "strong", u.id || "-");
+            uCode.setAttribute("data-label", "Kode Tiket");
+            uTr.appendChild(uCode);
+
+            var uDate = el("td");
+            uDate.setAttribute("data-label", "Tanggal Selesai");
+            uDate.appendChild(el("div", "", fmtHumanDate(u.d)));
+            if (u.dt) uDate.appendChild(el("div", "tech-sub", fmtTimeOnly(u.dt)));
+            uTr.appendChild(uDate);
+
+            var uDev = el("td");
+            uDev.setAttribute("data-label", "HP / Pelanggan");
+            uDev.appendChild(el("div", "", u.m || "-"));
+            if (u.c) uDev.appendChild(el("div", "tech-sub", u.c));
+            uTr.appendChild(uDev);
+
+            var uJenis = el("td");
+            uJenis.setAttribute("data-label", "Jenis Servis");
+            uJenis.appendChild(el("div", "", u.j || "-"));
+            if (u.w) uJenis.appendChild(el("span", "tech-pill pill-warn", "Klaim Garansi"));
+            uTr.appendChild(uJenis);
+
+            var ptsVal = u.w ? 0 : (Number(u.p) || 0);
+            var uPts = el("td", "num");
+            uPts.setAttribute("data-label", "Poin");
+            if (u.w) {
+              uPts.appendChild(el("span", "tech-pill pill-est", "0 poin"));
+            } else {
+              uPts.appendChild(el("span", ptsVal > 0 ? "delta-text-pos" : "strong", (ptsVal > 0 ? "+" : "") + numFmt.format(ptsVal) + " poin"));
+            }
+            uTr.appendChild(uPts);
+            abTbody.appendChild(uTr);
+          }
+          abTbl.appendChild(abTbody);
+          abWrap.appendChild(abTbl);
+          abCard.appendChild(abWrap);
+          abCard.appendChild(el("div", "tech-total-foot", "Total: " + numFmt.format(techUnits.length) + " unit selesai • " + numFmt.format(sumUnitPts) + " poin dari unit (garansi = 0 poin)."));
+        }
+        frag.appendChild(abCard);
+
+        // C. Riwayat point_adjustments
+        var techAdjs = [];
+        var sumAdj = 0;
+        for (var ai = 0; ai < adjustments.length; ai++) {
+          var adj = adjustments[ai];
+          if (!adj || adj.t !== tech.key) continue;
+          var ad = adj.d || "";
+          if (ad < bounds.start || ad > bounds.end) continue;
+          techAdjs.push(adj);
+          sumAdj += Number(adj.p) || 0;
+        }
+        techAdjs.sort(function (a, b) {
+          var bt = Number(b.ts) || 0;
+          var at = Number(a.ts) || 0;
+          if (bt !== at) return bt - at;
+          return String(b.d || "").localeCompare(String(a.d || ""));
+        });
+
+        var cCard = el("div", "card");
+        var cHead = el("div", "tech-section-head");
+        cHead.appendChild(el("div", "card-title", "C. Riwayat Penyesuaian Poin"));
+        var adjPillCls = sumAdj > 0 ? "pill-paid" : (sumAdj < 0 ? "pill-danger" : "pill-est");
+        cHead.appendChild(el("span", "tech-pill " + adjPillCls, techAdjs.length + " catatan • " + (sumAdj > 0 ? "+" : "") + numFmt.format(sumAdj) + " poin"));
+        cCard.appendChild(cHead);
+        if (!techAdjs.length) {
+          cCard.appendChild(el("p", "muted-note", "Tidak ada penyesuaian poin (point_adjustments) pada periode ini."));
+        } else {
+          var cWrap = el("div", "table-wrap");
+          var cTbl = el("table", "tech-detail-table");
+          var cThead = el("thead");
+          var cHr = el("tr");
+          [
+            { lbl: "Tanggal", cls: "" },
+            { lbl: "Selisih", cls: "num" },
+            { lbl: "Alasan", cls: "" },
+            { lbl: "Admin", cls: "" }
+          ].forEach(function (c) { cHr.appendChild(el("th", c.cls, c.lbl)); });
+          cThead.appendChild(cHr);
+          cTbl.appendChild(cThead);
+          var cTbody = el("tbody");
+          for (var aj = 0; aj < techAdjs.length; aj++) {
+            var item = techAdjs[aj];
+            var aTr = el("tr");
+            var aDt = el("td", "", item.ts ? fmtDateTime(item.ts) : fmtHumanDate(item.d));
+            aDt.setAttribute("data-label", "Tanggal");
+            aTr.appendChild(aDt);
+
+            var dp = Number(item.p) || 0;
+            var aDelta = el("td", "num");
+            aDelta.setAttribute("data-label", "Selisih");
+            aDelta.appendChild(el("span", dp > 0 ? "delta-text-pos" : (dp < 0 ? "delta-text-neg" : "strong"), (dp > 0 ? "+" : "") + numFmt.format(dp) + " poin"));
+            aTr.appendChild(aDelta);
+
+            var aReason = el("td");
+            aReason.setAttribute("data-label", "Alasan");
+            aReason.appendChild(el("div", "", item.r || "-"));
+            if (item.ref) aReason.appendChild(el("div", "tech-sub", "Tiket: " + item.ref));
+            aTr.appendChild(aReason);
+
+            var aBy = el("td", "", item.by || "-");
+            aBy.setAttribute("data-label", "Admin");
+            aTr.appendChild(aBy);
+            cTbody.appendChild(aTr);
+          }
+          cTbl.appendChild(cTbody);
+          cWrap.appendChild(cTbl);
+          cCard.appendChild(cWrap);
+        }
+        frag.appendChild(cCard);
+
+        // D. Absensi per tanggal
+        var techAttList = [];
+        for (var ati = 0; ati < attendance.length; ati++) {
+          var atItem = attendance[ati];
+          if (!atItem || atItem.t !== tech.key) continue;
+          var atd = atItem.d || "";
+          if (atd < bounds.start || atd > bounds.end) continue;
+          techAttList.push(atItem);
+        }
+        techAttList.sort(function (a, b) {
+          return String(b.d || "").localeCompare(String(a.d || ""));
+        });
+
+        var dCard = el("div", "card");
+        var dHead = el("div", "tech-section-head");
+        dHead.appendChild(el("div", "card-title", "D. Absensi per Tanggal"));
+        var dChips = el("div", "tech-att-chips");
+        dChips.appendChild(el("span", "tech-att-chip c-h", "H:" + rowStat.hadir));
+        dChips.appendChild(el("span", "tech-att-chip c-t", "T:" + rowStat.telat));
+        dChips.appendChild(el("span", "tech-att-chip", "I:" + rowStat.izin));
+        dChips.appendChild(el("span", "tech-att-chip c-a", "A:" + rowStat.alpha));
+        dHead.appendChild(dChips);
+        dCard.appendChild(dHead);
+        if (!techAttList.length) {
+          dCard.appendChild(el("p", "muted-note", "Belum ada catatan absensi pada periode ini."));
+        } else {
+          var dWrap = el("div", "table-wrap");
+          var dTbl = el("table", "tech-detail-table");
+          var dThead = el("thead");
+          var dHr = el("tr");
+          [
+            { lbl: "Tanggal", cls: "" },
+            { lbl: "Status", cls: "" },
+            { lbl: "Jam Masuk", cls: "num" },
+            { lbl: "Jam Pulang", cls: "num" }
+          ].forEach(function (c) { dHr.appendChild(el("th", c.cls, c.lbl)); });
+          dThead.appendChild(dHr);
+          dTbl.appendChild(dThead);
+          var dTbody = el("tbody");
+          for (var di = 0; di < techAttList.length; di++) {
+            var da = techAttList[di];
+            var dTr = el("tr");
+            var stCode = String(da.s || "").toUpperCase();
+            if (stCode === "ALPHA") dTr.className = "tech-row-danger";
+            else if (da.late || stCode === "TERLAMBAT") dTr.className = "tech-row-warn";
+
+            var tdD = el("td", "strong", fmtHumanDate(da.d));
+            tdD.setAttribute("data-label", "Tanggal");
+            dTr.appendChild(tdD);
+
+            var tdS = el("td");
+            tdS.setAttribute("data-label", "Status");
+            var sText = "Hadir";
+            var sCls = "pill-paid";
+            if (stCode === "ALPHA") { sText = "Alpha"; sCls = "pill-danger"; }
+            else if (stCode === "IZIN") { sText = "Izin"; sCls = "pill-est"; }
+            else if (da.late || stCode === "TERLAMBAT") {
+              sText = "Terlambat" + (Number(da.lateMin) > 0 ? " " + da.lateMin + " mnt" : "");
+              sCls = "pill-warn";
+            }
+            tdS.appendChild(el("span", "tech-pill " + sCls, sText));
+            if (da.inf) tdS.appendChild(el("div", "tech-sub", "Otomatis (tanpa absen)"));
+            dTr.appendChild(tdS);
+
+            var tdIn = el("td", "num", da.in ? fmtTimeOnly(da.in) : "-");
+            tdIn.setAttribute("data-label", "Jam Masuk");
+            dTr.appendChild(tdIn);
+
+            var tdOut = el("td", "num", da.out ? fmtTimeOnly(da.out) : "-");
+            tdOut.setAttribute("data-label", "Jam Pulang");
+            dTr.appendChild(tdOut);
+            dTbody.appendChild(dTr);
+          }
+          dTbl.appendChild(dTbody);
+          dWrap.appendChild(dTbl);
+          dCard.appendChild(dWrap);
+        }
+        frag.appendChild(dCard);
+
+        // E. Rincian gaji per minggu
+        var techPays = [];
+        for (var pi = 0; pi < payrolls.length; pi++) {
+          var pr = payrolls[pi];
+          if (!pr || pr.t !== tech.key) continue;
+          var ws = pr.weekStart || "";
+          var we = pr.weekEnd || "";
+          if (!ws || !we || we < bounds.start || ws > bounds.end) continue;
+          techPays.push(pr);
+        }
+        techPays.sort(function (a, b) {
+          return String(b.weekStart || "").localeCompare(String(a.weekStart || ""));
+        });
+
+        var eCard = el("div", "card");
+        var eHead = el("div", "tech-section-head");
+        eHead.appendChild(el("div", "card-title", "E. Rincian Gaji per Minggu"));
+        eHead.appendChild(el("span", "tech-pill pill-paid", fmtRp(rowStat.totalPay)));
+        eCard.appendChild(eHead);
+        if (!techPays.length) {
+          eCard.appendChild(el("p", "muted-note", "Belum ada data gaji yang beririsan dengan periode ini."));
+        } else {
+          var eWrap = el("div", "table-wrap");
+          var eTbl = el("table", "tech-detail-table is-wide");
+          var eThead = el("thead");
+          var eHr = el("tr");
+          [
+            { lbl: "Minggu", cls: "" },
+            { lbl: "Pokok", cls: "num" },
+            { lbl: "Bonus Poin", cls: "num" },
+            { lbl: "Bonus Target", cls: "num" },
+            { lbl: "Pot. Kasbon", cls: "num" },
+            { lbl: "Total", cls: "num" },
+            { lbl: "Status Bayar", cls: "" }
+          ].forEach(function (c) { eHr.appendChild(el("th", c.cls, c.lbl)); });
+          eThead.appendChild(eHr);
+          eTbl.appendChild(eThead);
+          var eTbody = el("tbody");
+          for (var ei = 0; ei < techPays.length; ei++) {
+            var ep = techPays[ei];
+            var eTr = el("tr");
+
+            var tdW = el("td");
+            tdW.setAttribute("data-label", "Minggu");
+            tdW.appendChild(el("div", "strong", ep.weekCode || "-"));
+            tdW.appendChild(el("div", "tech-sub", fmtShortDate(ep.weekStart) + " - " + fmtHumanDate(ep.weekEnd)));
+            eTr.appendChild(tdW);
+
+            var tdBase = el("td", "num");
+            tdBase.setAttribute("data-label", "Gaji Pokok");
+            tdBase.appendChild(el("div", "", fmtRp(ep.baseSalary || 0)));
+            var baseSub = (Number(ep.presentDays) || 0) + " hr hadir" + ((Number(ep.paidLeaveDays) || 0) > 0 ? " + " + ep.paidLeaveDays + " izin" : "");
+            tdBase.appendChild(el("div", "tech-sub", baseSub));
+            eTr.appendChild(tdBase);
+
+            var tdBP = el("td", "num");
+            tdBP.setAttribute("data-label", "Bonus Poin");
+            tdBP.appendChild(el("div", "", fmtRp(ep.pointBonus || 0)));
+            tdBP.appendChild(el("div", "tech-sub", numFmt.format(ep.totalPoints || 0) + " poin"));
+            eTr.appendChild(tdBP);
+
+            var tdBT = el("td", "num");
+            tdBT.setAttribute("data-label", "Bonus Target");
+            tdBT.appendChild(el("div", "", fmtRp(ep.targetBonus || 0)));
+            var tgtVal = Number(ep.targetPoints) > 0 ? Number(ep.targetPoints) : defaultTargetPoints;
+            tdBT.appendChild(el("div", "tech-sub", "Target " + numFmt.format(tgtVal)));
+            eTr.appendChild(tdBT);
+
+            var kasbonVal = Number(ep.kasbonDeduction) || 0;
+            var tdK = el("td", "num", kasbonVal > 0 ? "-" + fmtRp(kasbonVal) : "Rp 0");
+            tdK.setAttribute("data-label", "Potongan Kasbon");
+            eTr.appendChild(tdK);
+
+            var tdTot = el("td", "num strong", fmtRp(ep.totalPay || 0));
+            tdTot.setAttribute("data-label", "Total");
+            eTr.appendChild(tdTot);
+
+            var tdPst = el("td");
+            tdPst.setAttribute("data-label", "Status Bayar");
+            var pstUp = String(ep.status || "").toUpperCase();
+            if (ep.isEstimate || pstUp === "PERKIRAAN") {
+              tdPst.appendChild(el("span", "tech-pill pill-est", "Perkiraan"));
+              tdPst.appendChild(el("div", "tech-sub", "Minggu berjalan"));
+            } else if (pstUp === "DIBAYAR") {
+              tdPst.appendChild(el("span", "tech-pill pill-paid", "Dibayar"));
+              if (ep.paidAt) tdPst.appendChild(el("div", "tech-sub", fmtShortDateFromMs(ep.paidAt)));
+            } else {
+              tdPst.appendChild(el("span", "tech-pill pill-closed", "Tertutup"));
+              if (ep.closedAt) tdPst.appendChild(el("div", "tech-sub", fmtShortDateFromMs(ep.closedAt)));
+            }
+            eTr.appendChild(tdPst);
+            eTbody.appendChild(eTr);
+          }
+          eTbl.appendChild(eTbody);
+          eWrap.appendChild(eTbl);
+          eCard.appendChild(eWrap);
+          eCard.appendChild(el("div", "tech-total-foot", "Rincian menggunakan slip mingguan yang sudah ditutup dan EmployeePayrollCalculator untuk perkiraan minggu berjalan."));
+        }
+        frag.appendChild(eCard);
+        return frag;
+      }
+
       function renderTeknisi(bounds) {
         var frag = document.createDocumentFragment();
         var td = (state.data && state.data.techData) || null;
@@ -4229,6 +4781,20 @@
           if (b.currPoints !== a.currPoints) return b.currPoints - a.currPoints;
           return String(a.tech.name || "").localeCompare(String(b.tech.name || ""), "id");
         });
+
+        if (state.selectedTechKey && byKey[state.selectedTechKey]) {
+          return buildTechnicianDetailView(byKey[state.selectedTechKey], td, bounds, generatedAt, defaultTargetPoints);
+        }
+        if (state.selectedTechKey && !byKey[state.selectedTechKey]) {
+          state.selectedTechKey = null;
+        }
+        if (state.techRestoreScrollY !== null && state.techRestoreScrollY !== undefined) {
+          var backY = state.techRestoreScrollY;
+          state.techRestoreScrollY = null;
+          setTimeout(function () {
+            window.scrollTo(0, backY);
+          }, 0);
+        }
 
         // 1. KARTU RINGKASAN
         var avgPerTech = techs.length > 0 ? (totalCurrUnits / techs.length) : 0;
@@ -4429,7 +4995,21 @@
           var trCls = "";
           if (row.alpha >= 2) trCls = "tech-row-danger";
           else if (row.telat >= 3) trCls = "tech-row-warn";
-          var tr = el("tr", trCls);
+          var tr = el("tr", (trCls ? trCls + " " : "") + "tech-clickable-row");
+          tr.setAttribute("tabindex", "0");
+          tr.setAttribute("role", "button");
+          tr.setAttribute("aria-label", "Buka detail teknisi " + (row.tech.name || ""));
+          (function (tKey) {
+            tr.addEventListener("click", function () {
+              openTechDetail(tKey);
+            });
+            tr.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                openTechDetail(tKey);
+              }
+            });
+          })(row.tech.key);
 
           var tdRank = el("td", "", "#" + (ri + 1));
           tdRank.setAttribute("data-label", "Peringkat");
@@ -4438,7 +5018,15 @@
           var tdName = el("td", "tech-name-cell");
           tdName.setAttribute("data-label", "Teknisi");
           var nameBox = el("div");
-          nameBox.appendChild(el("div", "", row.tech.name || "-"));
+          var nameBtn = el("button", "tech-name-btn", row.tech.name || "-");
+          nameBtn.type = "button";
+          (function (tKey) {
+            nameBtn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              openTechDetail(tKey);
+            });
+          })(row.tech.key);
+          nameBox.appendChild(nameBtn);
           nameBox.appendChild(el("div", "tech-sub", "Masa kerja: " + fmtTenure(row.tech.joinedAt, generatedAt)));
           if (row.alpha >= 2 || row.telat >= 3) {
             var flags = el("div", "tech-flag-row");
@@ -4724,6 +5312,11 @@
           state.expandedOldestIdx = null;
           state.oldestScrollPending = false;
           state.oldestRestoreScrollY = null;
+        }
+        if (state.tab !== "teknisi") {
+          state.selectedTechKey = null;
+          state.techDetailScrollPending = false;
+          state.techRestoreScrollY = null;
         }
         var all = tabBar.querySelectorAll("button[data-tab]");
         for (var i = 0; i < all.length; i++) {
