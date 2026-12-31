@@ -1524,6 +1524,325 @@
       }
       .slip-modal-card { padding: 15px; }
       .slip-total-val { font-size: 18px; }
+      .inv-table {
+        min-width: 0;
+        width: 100%;
+      }
+      .inv-table thead { display: none; }
+      .inv-table tbody,
+      .inv-table tr,
+      .inv-table td { display: block; width: 100%; }
+      .inv-table tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: var(--surface-alt);
+      }
+      .inv-table tbody tr.inv-row-warn {
+        background: var(--warn-bg);
+        border-color: var(--warn);
+        border-left: 4px solid var(--warn);
+      }
+      .inv-table tbody tr.inv-row-danger {
+        background: var(--neg-bg);
+        border-color: var(--neg);
+        border-left: 4px solid var(--neg);
+      }
+      .inv-table tbody tr.inv-row-warn td,
+      .inv-table tbody tr.inv-row-danger td {
+        background: transparent;
+        box-shadow: none;
+      }
+      .inv-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        padding: 4px 0;
+        border-bottom: none;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .inv-table td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-align: left;
+        flex: 0 0 auto;
+      }
+      .inv-rank-table,
+      .inv-dead-table,
+      .inv-hist-table {
+        min-width: 0;
+        width: 100%;
+      }
+      .inv-rank-table thead,
+      .inv-dead-table thead,
+      .inv-hist-table thead { display: none; }
+      .inv-rank-table tbody,
+      .inv-rank-table tr,
+      .inv-rank-table td,
+      .inv-dead-table tbody,
+      .inv-dead-table tr,
+      .inv-dead-table td,
+      .inv-hist-table tbody,
+      .inv-hist-table tr,
+      .inv-hist-table td { display: block; width: 100%; }
+      .inv-rank-table tr,
+      .inv-dead-table tr,
+      .inv-hist-table tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: var(--surface-alt);
+      }
+      .inv-rank-table td,
+      .inv-dead-table td,
+      .inv-hist-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        padding: 3px 0;
+        border-bottom: none;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .inv-rank-table td::before,
+      .inv-dead-table td::before,
+      .inv-hist-table td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-align: left;
+        flex: 0 0 auto;
+      }
+      .inv-detail-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .inv-badge-inactive {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      white-space: nowrap;
+    }
+    .inv-inactive-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .inv-inactive-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .inv-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .inv-search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .inv-filter-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+    }
+    .inv-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .inv-filter-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .chip-btn.is-warn-active {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #ffffff;
+    }
+    .chip-btn.is-danger-active {
+      background: var(--neg);
+      border-color: var(--neg);
+      color: #ffffff;
+    }
+    .chip-btn.is-inactive {
+      opacity: 0.72;
+      cursor: not-allowed;
+      border-style: dashed;
+      color: var(--muted);
+    }
+    .inv-table {
+      min-width: 1040px;
+    }
+    .inv-table tbody tr.inv-row-warn td {
+      background: var(--warn-bg);
+    }
+    .inv-table tbody tr.inv-row-warn td:first-child {
+      box-shadow: inset 4px 0 0 var(--warn);
+    }
+    .inv-table tbody tr.inv-row-danger td {
+      background: var(--neg-bg);
+    }
+    .inv-table tbody tr.inv-row-danger td:first-child {
+      box-shadow: inset 4px 0 0 var(--neg);
+    }
+    .inv-name-main {
+      font-weight: 700;
+      color: var(--text);
+      white-space: normal;
+      min-width: 150px;
+    }
+    .inv-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+      white-space: normal;
+    }
+    .inv-cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .inv-cap-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12.5px;
+    }
+    .inv-cap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .inv-rank-table {
+      min-width: 660px;
+    }
+    .inv-dead-table {
+      min-width: 560px;
+    }
+    .inv-hist-table {
+      min-width: 480px;
+    }
+    .inv-table tbody tr.inv-clickable-row,
+    .inv-rank-table tbody tr.inv-clickable-row,
+    .inv-dead-table tbody tr.inv-clickable-row {
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .inv-table tbody tr.inv-clickable-row:hover td,
+    .inv-table tbody tr.inv-clickable-row:focus-visible td,
+    .inv-rank-table tbody tr.inv-clickable-row:hover td,
+    .inv-rank-table tbody tr.inv-clickable-row:focus-visible td,
+    .inv-dead-table tbody tr.inv-clickable-row:hover td,
+    .inv-dead-table tbody tr.inv-clickable-row:focus-visible td {
+      background: var(--accent-soft);
+    }
+    .inv-table tbody tr.inv-clickable-row:focus-visible,
+    .inv-rank-table tbody tr.inv-clickable-row:focus-visible,
+    .inv-dead-table tbody tr.inv-clickable-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .inv-badge-est {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .inv-rank-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .inv-showall-wrap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .inv-detail-header {
+      border: 2px solid var(--accent);
+      scroll-margin-top: 16px;
+    }
+    .inv-detail-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .inv-meta-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .inv-meta-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .inv-meta-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .inv-rank-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .inv-rank-stack .card {
+      margin-bottom: 0;
     }
     @media print {
       @page { margin: 12mm; }
@@ -1632,6 +1951,7 @@
       <button type="button" class="tab-btn" data-tab="servis">Servis</button>
       <button type="button" class="tab-btn" data-tab="teknisi">Teknisi</button>
       <button type="button" class="tab-btn" data-tab="stok">Stok &amp; Piutang</button>
+      <button type="button" class="tab-btn" data-tab="inventory">Inventory</button>
     </nav>
 
     <main id="reportBody"></main>
@@ -1703,7 +2023,15 @@
         selectedTechKey: null,
         techSavedScrollY: 0,
         techDetailScrollPending: false,
-        techRestoreScrollY: null
+        techRestoreScrollY: null,
+        invSearch: "",
+        invCondFilter: "all",
+        selectedInvPartId: null,
+        invSavedScrollY: 0,
+        invDetailScrollPending: false,
+        invRestoreScrollY: null,
+        invRetailShowAll: false,
+        invServiceShowAll: false
       };
 
       function fmtRp(val) {
@@ -1910,6 +2238,14 @@
         state.techSavedScrollY = 0;
         state.techDetailScrollPending = false;
         state.techRestoreScrollY = null;
+        state.invSearch = "";
+        state.invCondFilter = "all";
+        state.selectedInvPartId = null;
+        state.invSavedScrollY = 0;
+        state.invDetailScrollPending = false;
+        state.invRestoreScrollY = null;
+        state.invRetailShowAll = false;
+        state.invServiceShowAll = false;
 
         storeNameEl.textContent = payload.storeName || "Laporan Toko";
         generatedAtEl.textContent = "Terakhir diterbitkan: " + fmtDateTime(payload.generatedAt);
@@ -1937,6 +2273,14 @@
         state.techSavedScrollY = 0;
         state.techDetailScrollPending = false;
         state.techRestoreScrollY = null;
+        state.invSearch = "";
+        state.invCondFilter = "all";
+        state.selectedInvPartId = null;
+        state.invSavedScrollY = 0;
+        state.invDetailScrollPending = false;
+        state.invRestoreScrollY = null;
+        state.invRetailShowAll = false;
+        state.invServiceShowAll = false;
         if (typeof closeSlipGajiModal === "function") closeSlipGajiModal();
         reportBody.textContent = "";
         printMetaEl.textContent = "";
@@ -5869,6 +6213,1252 @@
         return frag;
       }
 
+      function sumPartDaysInRange(dayMapObj, startKey, endKey) {
+        if (!dayMapObj || typeof dayMapObj !== "object") return 0;
+        var total = 0;
+        var keys = Object.keys(dayMapObj);
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          if (k >= startKey && k <= endKey) {
+            total += Number(dayMapObj[k]) || 0;
+          }
+        }
+        return total;
+      }
+
+      function sumPartFinInRange(dayQtyMap, dayFinMap, startKey, endKey) {
+        var qty = sumPartDaysInRange(dayQtyMap, startKey, endKey);
+        var rev = 0;
+        var cost = 0;
+        var est = false;
+        if (dayFinMap && typeof dayFinMap === "object") {
+          var fKeys = Object.keys(dayFinMap);
+          for (var i = 0; i < fKeys.length; i++) {
+            var dk = fKeys[i];
+            if (dk >= startKey && dk <= endKey) {
+              var dObj = dayFinMap[dk];
+              if (dObj && typeof dObj === "object") {
+                rev += Number(dObj.r) || 0;
+                cost += Number(dObj.c) || 0;
+                if (dObj.e) est = true;
+              }
+            }
+          }
+        }
+        return { qty: qty, rev: rev, cost: cost, profit: rev - cost, est: est };
+      }
+
+      function buildInventoryInactiveBadge(reasonText) {
+        var b = el("span", "inv-badge-inactive", "Belum aktif");
+        if (reasonText) b.title = reasonText;
+        return b;
+      }
+
+      function openInvDetail(partId) {
+        state.invSavedScrollY = window.scrollY || window.pageYOffset || 0;
+        state.selectedInvPartId = partId;
+        state.invDetailScrollPending = true;
+        render();
+      }
+
+      function makeInvRowInteractive(tr, partId, nameText) {
+        tr.classList.add("inv-clickable-row");
+        tr.setAttribute("tabindex", "0");
+        tr.setAttribute("role", "button");
+        tr.setAttribute("aria-label", "Lihat detail barang " + (nameText || ""));
+        tr.addEventListener("click", function () {
+          openInvDetail(partId);
+        });
+        tr.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openInvDetail(partId);
+          }
+        });
+      }
+
+      function fmtDaysAgoText(tsMs, refMs) {
+        if (!tsMs) return "Belum pernah keluar";
+        var diffDays = Math.max(0, Math.floor((refMs - tsMs) / 86400000));
+        var dStr = fmtShortDateFromMs(tsMs);
+        if (diffDays === 0) return "Hari ini (" + dStr + ")";
+        return numFmt.format(diffDays) + " hari lalu (" + dStr + ")";
+      }
+
+      function buildInvChannelRanking(items, channel, bounds) {
+        var qtyProp = channel === "retail" ? "retailDays" : "serviceDays";
+        var finProp = channel === "retail" ? "retailFinDays" : "serviceFinDays";
+
+        function sortRows(arr) {
+          arr.sort(function (a, b) {
+            if (b.qty !== a.qty) return b.qty - a.qty;
+            if (b.rev !== a.rev) return b.rev - a.rev;
+            return String(a.item.name || "").localeCompare(String(b.item.name || ""), "id", { sensitivity: "base" });
+          });
+        }
+
+        var prevRows = [];
+        var currRows = [];
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var prevStat = sumPartFinInRange(it[qtyProp], it[finProp], bounds.prevStart, bounds.prevEnd);
+          if (prevStat.qty > 0) {
+            prevRows.push({ item: it, qty: prevStat.qty, rev: prevStat.rev });
+          }
+          var currStat = sumPartFinInRange(it[qtyProp], it[finProp], bounds.start, bounds.end);
+          if (currStat.qty > 0) {
+            currRows.push({
+              item: it,
+              qty: currStat.qty,
+              rev: currStat.rev,
+              cost: currStat.cost,
+              profit: currStat.profit,
+              est: currStat.est
+            });
+          }
+        }
+        sortRows(prevRows);
+        sortRows(currRows);
+
+        var prevRankById = Object.create(null);
+        for (var p = 0; p < prevRows.length; p++) {
+          prevRankById[String(prevRows[p].item.id)] = p + 1;
+        }
+        var hasPrev = prevRows.length > 0;
+
+        for (var c = 0; c < currRows.length; c++) {
+          var rank = c + 1;
+          var prevRank = prevRankById[String(currRows[c].item.id)];
+          var rDelta;
+          if (!hasPrev) {
+            rDelta = { text: "-", cls: "delta delta-neu" };
+          } else if (!prevRank) {
+            rDelta = { text: "Baru", cls: "delta delta-pos" };
+          } else if (prevRank > rank) {
+            rDelta = { text: "▲ " + numFmt.format(prevRank - rank), cls: "delta delta-pos" };
+          } else if (prevRank < rank) {
+            rDelta = { text: "▼ " + numFmt.format(rank - prevRank), cls: "delta delta-neg" };
+          } else {
+            rDelta = { text: "= Tetap", cls: "delta delta-neu" };
+          }
+          currRows[c].rank = rank;
+          currRows[c].rankDelta = rDelta;
+        }
+        return currRows;
+      }
+
+      function buildInvRankingCard(titleText, subNoteText, rows, showAllFlag, onToggleShowAll) {
+        var card = el("div", "card");
+        var head = el("div", "inv-rank-card-head");
+        head.appendChild(el("div", "card-title", titleText));
+        head.appendChild(el("span", "tech-pill pill-est", numFmt.format(rows.length) + " item"));
+        card.appendChild(head);
+        card.appendChild(el("p", "muted-note", subNoteText));
+
+        if (!rows.length) {
+          card.appendChild(el("p", "muted-note", "Belum ada item yang tercatat pada periode ini."));
+          return card;
+        }
+
+        var visibleRows = (!showAllFlag && rows.length > 10) ? rows.slice(0, 10) : rows;
+        var wrap = el("div", "table-wrap");
+        var tbl = el("table", "inv-rank-table");
+        var thead = el("thead");
+        var hr = el("tr");
+        [
+          { lbl: "Peringkat", cls: "" },
+          { lbl: "Nama", cls: "" },
+          { lbl: "▲▼ Peringkat", cls: "" },
+          { lbl: "Jumlah", cls: "num" },
+          { lbl: "Omzet", cls: "num" },
+          { lbl: "Keuntungan", cls: "num" }
+        ].forEach(function (h) {
+          hr.appendChild(el("th", h.cls, h.lbl));
+        });
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+
+        var tbody = el("tbody");
+        var totQty = 0;
+        var totRev = 0;
+        var totProfit = 0;
+        var anyEst = false;
+
+        for (var i = 0; i < visibleRows.length; i++) {
+          var row = visibleRows[i];
+          var it = row.item;
+          totQty += row.qty;
+          totRev += row.rev;
+          totProfit += row.profit;
+          if (row.est) anyEst = true;
+
+          var tr = el("tr");
+          makeInvRowInteractive(tr, it.id, it.name);
+
+          var tdRank = el("td", "strong", "#" + row.rank);
+          tdRank.setAttribute("data-label", "Peringkat");
+          tr.appendChild(tdRank);
+
+          var tdName = el("td");
+          tdName.setAttribute("data-label", "Nama");
+          var nBox = el("div");
+          nBox.appendChild(el("div", "inv-name-main", it.name || "-"));
+          var metaSub = [];
+          if (it.sku) metaSub.push("SKU: " + it.sku);
+          if (it.location) metaSub.push("Rak: " + it.location);
+          if (metaSub.length) nBox.appendChild(el("div", "inv-sub", metaSub.join(" • ")));
+          tdName.appendChild(nBox);
+          tr.appendChild(tdName);
+
+          var tdDelta = el("td");
+          tdDelta.setAttribute("data-label", "▲▼ Peringkat");
+          tdDelta.appendChild(el("span", row.rankDelta.cls, row.rankDelta.text));
+          tr.appendChild(tdDelta);
+
+          var tdQty = el("td", "num strong", numFmt.format(row.qty) + " pcs");
+          tdQty.setAttribute("data-label", "Jumlah");
+          tr.appendChild(tdQty);
+
+          var tdRev = el("td", "num", fmtRp(row.rev));
+          tdRev.setAttribute("data-label", "Omzet");
+          tr.appendChild(tdRev);
+
+          var tdProfit = el("td", "num");
+          tdProfit.setAttribute("data-label", "Keuntungan");
+          var pWrap = el("div");
+          var pValEl = el("span", row.profit >= 0 ? "text-pos strong" : "text-neg strong", fmtRp(row.profit));
+          pWrap.appendChild(pValEl);
+          if (row.est) {
+            var estBadge = el("span", "inv-badge-est", "estimasi");
+            estBadge.title = "Modal saat transaksi tidak tersimpan pada sebagian/seluruh transaksi, dihitung memakai modal sekarang.";
+            pWrap.appendChild(estBadge);
+          }
+          tdProfit.appendChild(pWrap);
+          tr.appendChild(tdProfit);
+
+          tbody.appendChild(tr);
+        }
+
+        if (rows.length > 0) {
+          var totTr = el("tr", "total-row");
+          var totLbl = el("td", null, visibleRows.length < rows.length ? ("Top " + visibleRows.length) : "Total");
+          totLbl.setAttribute("data-label", "Ringkasan");
+          totTr.appendChild(totLbl);
+          var totSub = el("td", null, numFmt.format(visibleRows.length) + " item tampil");
+          totSub.setAttribute("data-label", "Item");
+          totTr.appendChild(totSub);
+          var totD = el("td", null, "-");
+          totD.setAttribute("data-label", "▲▼ Peringkat");
+          totTr.appendChild(totD);
+          var totQ = el("td", "num", numFmt.format(totQty) + " pcs");
+          totQ.setAttribute("data-label", "Jumlah");
+          totTr.appendChild(totQ);
+          var totR = el("td", "num", fmtRp(totRev));
+          totR.setAttribute("data-label", "Omzet");
+          totTr.appendChild(totR);
+          var totP = el("td", "num");
+          totP.setAttribute("data-label", "Keuntungan");
+          totP.appendChild(el("span", null, fmtRp(totProfit)));
+          if (anyEst) totP.appendChild(el("span", "inv-badge-est", "estimasi"));
+          totTr.appendChild(totP);
+          tbody.appendChild(totTr);
+        }
+
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        card.appendChild(wrap);
+
+        if (rows.length > 10) {
+          var btnWrap = el("div", "inv-showall-wrap");
+          var toggleBtn = el("button", "btn btn-outline",
+            showAllFlag ? "Tampilkan Top 10" : ("Lihat Semua (" + numFmt.format(rows.length) + ")"));
+          toggleBtn.type = "button";
+          toggleBtn.addEventListener("click", onToggleShowAll);
+          btnWrap.appendChild(toggleBtn);
+          card.appendChild(btnWrap);
+        }
+
+        return card;
+      }
+
+      function buildInventoryDetailView(item, caps, summary, generatedAt) {
+        var frag = document.createDocumentFragment();
+
+        var headerCard = el("div", "card inv-detail-header");
+        var topRow = el("div", "tech-detail-title-row");
+        var leftWrap = el("div", "tech-detail-name-wrap");
+        var backBtn = el("button", "btn btn-outline", "← Kembali");
+        backBtn.type = "button";
+        backBtn.addEventListener("click", function () {
+          state.selectedInvPartId = null;
+          state.invDetailScrollPending = false;
+          state.invRestoreScrollY = state.invSavedScrollY;
+          render();
+        });
+        leftWrap.appendChild(backBtn);
+        leftWrap.appendChild(el("h2", "tech-detail-name", item.name || "-"));
+        if (item.condition === "empty") {
+          leftWrap.appendChild(el("span", "tech-pill pill-danger", "Stok Kosong"));
+        } else if (item.condition === "low") {
+          leftWrap.appendChild(el("span", "tech-pill pill-warn", "Stok Menipis"));
+        } else {
+          leftWrap.appendChild(el("span", "tech-pill pill-paid", "Stok Aman"));
+        }
+        if (item.isDeadStock) {
+          leftWrap.appendChild(el("span", "tech-pill pill-warn", "Dead Stock >= 90h"));
+        }
+        topRow.appendChild(leftWrap);
+        headerCard.appendChild(topRow);
+
+        if (state.invDetailScrollPending) {
+          state.invDetailScrollPending = false;
+          setTimeout(function () {
+            if (headerCard && headerCard.scrollIntoView) {
+              headerCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }, 0);
+        }
+
+        // Info Rak, SKU, Supplier Utama
+        var metaGrid = el("div", "inv-detail-meta-grid");
+        var rakBox = el("div", "inv-meta-box");
+        rakBox.appendChild(el("div", "inv-meta-lbl", "Rak / Lokasi"));
+        rakBox.appendChild(el("div", "inv-meta-val", item.location || "-"));
+        metaGrid.appendChild(rakBox);
+
+        var skuBox = el("div", "inv-meta-box");
+        skuBox.appendChild(el("div", "inv-meta-lbl", "SKU"));
+        skuBox.appendChild(el("div", "inv-meta-val", item.sku || "-"));
+        metaGrid.appendChild(skuBox);
+
+        var supBox = el("div", "inv-meta-box");
+        supBox.appendChild(el("div", "inv-meta-lbl", "Supplier Utama"));
+        var supVal = el("div", "inv-meta-val");
+        supVal.appendChild(buildInventoryInactiveBadge(caps.supplierReason));
+        supBox.appendChild(supVal);
+        supBox.appendChild(el("div", "inv-sub", caps.supplierReason || "Data supplier utama belum dicatat di database."));
+        metaGrid.appendChild(supBox);
+        headerCard.appendChild(metaGrid);
+
+        var stockNum = Number(item.stock) || 0;
+        var minNum = Number(item.minStock) || 0;
+        var out30d = Number(item.out30d) || 0;
+        var predText = "-";
+        var predSub = "Keluar 30h: " + numFmt.format(out30d) + " pcs (min. 5 pcs)";
+        if (out30d >= 5) {
+          var avg30 = out30d / 30;
+          predText = stockNum <= 0 ? "Sudah habis" : ((stockNum / avg30) < 1 ? "< 1 hari" : ("~" + numFmt.format(Math.round(stockNum / avg30)) + " hari"));
+          predSub = "Rata-rata keluar " + pctFmt.format(avg30) + " pcs/hari";
+        } else {
+          predText = "Belum cukup data";
+        }
+
+        var kpiMini = el("div", "kpi-grid");
+        kpiMini.appendChild(buildKpiCard("Stok Tersedia", numFmt.format(stockNum) + " pcs", null, "Stok minimum: " + numFmt.format(minNum) + " pcs"));
+        kpiMini.appendChild(buildKpiCard("Modal Sekarang", fmtRp(item.costPrice || 0), null, "Harga beli per pcs"));
+        kpiMini.appendChild(buildKpiCard("Harga Jual", fmtRp(item.sellPrice || 0), null, "Harga jual katalog"));
+        kpiMini.appendChild(buildKpiCard("Modal Tertahan", fmtRp(item.stockValue || (stockNum * (Number(item.costPrice) || 0))), null, "Stok x modal sekarang"));
+        kpiMini.appendChild(buildKpiCard("Terakhir Keluar", item.lastOutAt ? fmtShortDateFromMs(item.lastOutAt) : "Belum pernah", null, fmtDaysAgoText(item.lastOutAt, generatedAt)));
+        kpiMini.appendChild(buildKpiCard("Prediksi Habis", predText, null, predSub));
+        headerCard.appendChild(kpiMini);
+
+        var limitNote = summary.historyCutoffMillis
+          ? ("Riwayat dibatasi 6 bulan terakhir (sejak " + fmtShortDateFromMs(summary.historyCutoffMillis) + "). Transaksi void tidak dihitung.")
+          : "Riwayat dibatasi 6 bulan terakhir. Transaksi void tidak dihitung.";
+        headerCard.appendChild(el("p", "muted-note", limitNote));
+        frag.appendChild(headerCard);
+
+        // 1. Riwayat Masuk (tanggal, jumlah, supplier) -> Belum aktif
+        var inCard = el("div", "card");
+        var inHead = el("div", "card-title");
+        inHead.appendChild(el("span", null, "Riwayat Masuk (6 Bulan Terakhir)"));
+        inHead.appendChild(buildInventoryInactiveBadge(caps.stockInReason));
+        inCard.appendChild(inHead);
+        var inBox = el("div", "inv-inactive-box");
+        var inBxTitle = el("div", "inv-inactive-title");
+        inBxTitle.appendChild(buildInventoryInactiveBadge());
+        inBxTitle.appendChild(el("span", null, "Riwayat Stok Masuk & Supplier Belum Aktif"));
+        inBox.appendChild(inBxTitle);
+        inBox.appendChild(el("p", "muted-note",
+          (caps.stockInReason || "Riwayat stok masuk dan tanggal restock belum dicatat di database.") +
+          " Kolom target: Tanggal, Jumlah, Supplier."
+        ));
+        inCard.appendChild(inBox);
+        frag.appendChild(inCard);
+
+        // 2. Riwayat Terpakai Servis (tanggal, jumlah, unit/pelanggan)
+        var svcHist = Array.isArray(item.serviceHistory) ? item.serviceHistory : [];
+        var svcCard = el("div", "card");
+        var svcHead = el("div", "card-title");
+        svcHead.appendChild(el("span", null, "Riwayat Terpakai Servis (6 Bulan Terakhir)"));
+        svcHead.appendChild(el("span", "tech-pill pill-est", numFmt.format(svcHist.length) + " catatan"));
+        svcCard.appendChild(svcHead);
+        if (!svcHist.length) {
+          svcCard.appendChild(el("p", "muted-note", "Belum ada pemakaian barang ini pada servis non-void dalam 6 bulan terakhir."));
+        } else {
+          var svcWrap = el("div", "table-wrap");
+          var svcTbl = el("table", "inv-hist-table");
+          var svcThead = el("thead");
+          var svcHr = el("tr");
+          [
+            { lbl: "Tanggal", cls: "" },
+            { lbl: "Jumlah", cls: "num" },
+            { lbl: "Unit / Pelanggan", cls: "" }
+          ].forEach(function (c) { svcHr.appendChild(el("th", c.cls, c.lbl)); });
+          svcThead.appendChild(svcHr);
+          svcTbl.appendChild(svcThead);
+          var svcTbody = el("tbody");
+          var sumSvcQty = 0;
+          svcHist.forEach(function (sh) {
+            var q = Number(sh.qty) || 0;
+            sumSvcQty += q;
+            var tr = el("tr");
+            var tdDt = el("td", "strong", fmtDateTime(sh.ts));
+            tdDt.setAttribute("data-label", "Tanggal");
+            tr.appendChild(tdDt);
+
+            var tdQty = el("td", "num strong", numFmt.format(q) + " pcs");
+            tdQty.setAttribute("data-label", "Jumlah");
+            tr.appendChild(tdQty);
+
+            var tdUnit = el("td");
+            tdUnit.setAttribute("data-label", "Unit / Pelanggan");
+            var unitLabel = [sh.unit, sh.cust].filter(function (s) { return s && String(s).trim() !== ""; }).join(" • ") || "-";
+            tdUnit.appendChild(el("div", "inv-name-main", unitLabel));
+            if (sh.code) tdUnit.appendChild(el("div", "inv-sub", "Tiket: " + sh.code));
+            tr.appendChild(tdUnit);
+            svcTbody.appendChild(tr);
+          });
+          var svcTot = el("tr", "total-row");
+          var stLbl = el("td", null, "Total 6 Bulan");
+          stLbl.setAttribute("data-label", "Total");
+          svcTot.appendChild(stLbl);
+          var stQ = el("td", "num", numFmt.format(sumSvcQty) + " pcs");
+          stQ.setAttribute("data-label", "Jumlah");
+          svcTot.appendChild(stQ);
+          var stC = el("td", null, numFmt.format(svcHist.length) + " servis");
+          stC.setAttribute("data-label", "Catatan");
+          svcTot.appendChild(stC);
+          svcTbody.appendChild(svcTot);
+
+          svcTbl.appendChild(svcTbody);
+          svcWrap.appendChild(svcTbl);
+          svcCard.appendChild(svcWrap);
+        }
+        frag.appendChild(svcCard);
+
+        // 3. Riwayat Terjual (tanggal, jumlah, harga)
+        var retHist = Array.isArray(item.retailHistory) ? item.retailHistory : [];
+        var retCard = el("div", "card");
+        var retHead = el("div", "card-title");
+        retHead.appendChild(el("span", null, "Riwayat Terjual Kasir (6 Bulan Terakhir)"));
+        retHead.appendChild(el("span", "tech-pill pill-est", numFmt.format(retHist.length) + " catatan"));
+        retCard.appendChild(retHead);
+        if (!retHist.length) {
+          retCard.appendChild(el("p", "muted-note", "Belum ada penjualan langsung barang ini pada transaksi non-void dalam 6 bulan terakhir."));
+        } else {
+          var retWrap = el("div", "table-wrap");
+          var retTbl = el("table", "inv-hist-table");
+          var retThead = el("thead");
+          var retHr = el("tr");
+          [
+            { lbl: "Tanggal", cls: "" },
+            { lbl: "Jumlah", cls: "num" },
+            { lbl: "Harga", cls: "num" }
+          ].forEach(function (c) { retHr.appendChild(el("th", c.cls, c.lbl)); });
+          retThead.appendChild(retHr);
+          retTbl.appendChild(retThead);
+          var retTbody = el("tbody");
+          var sumRetQty = 0;
+          var sumRetVal = 0;
+          retHist.forEach(function (rh) {
+            var q = Number(rh.qty) || 0;
+            var price = Number(rh.price) || 0;
+            sumRetQty += q;
+            sumRetVal += (q * price);
+            var tr = el("tr");
+            var tdDt = el("td", "strong", fmtDateTime(rh.ts));
+            tdDt.setAttribute("data-label", "Tanggal");
+            tr.appendChild(tdDt);
+
+            var tdQty = el("td", "num strong", numFmt.format(q) + " pcs");
+            tdQty.setAttribute("data-label", "Jumlah");
+            tr.appendChild(tdQty);
+
+            var tdPrice = el("td", "num");
+            tdPrice.setAttribute("data-label", "Harga");
+            tdPrice.appendChild(el("div", "strong", fmtRp(price) + " / pcs"));
+            if (q > 1) {
+              tdPrice.appendChild(el("div", "inv-sub", "Subtotal: " + fmtRp(q * price)));
+            }
+            tr.appendChild(tdPrice);
+            retTbody.appendChild(tr);
+          });
+          var retTot = el("tr", "total-row");
+          var rtLbl = el("td", null, "Total 6 Bulan");
+          rtLbl.setAttribute("data-label", "Total");
+          retTot.appendChild(rtLbl);
+          var rtQ = el("td", "num", numFmt.format(sumRetQty) + " pcs");
+          rtQ.setAttribute("data-label", "Jumlah");
+          retTot.appendChild(rtQ);
+          var rtP = el("td", "num", fmtRp(sumRetVal));
+          rtP.setAttribute("data-label", "Omzet");
+          retTot.appendChild(rtP);
+          retTbody.appendChild(retTot);
+
+          retTbl.appendChild(retTbody);
+          retWrap.appendChild(retTbl);
+          retCard.appendChild(retWrap);
+        }
+        frag.appendChild(retCard);
+
+        return frag;
+      }
+
+      function renderInventory(bounds) {
+        var frag = document.createDocumentFragment();
+        var inv = state.data && state.data.inventoryData;
+
+        if (!inv || !Array.isArray(inv.items)) {
+          var missCard = el("div", "card");
+          missCard.appendChild(el("div", "card-title", "Inventory"));
+          missCard.appendChild(el("p", "muted-note", "Data Inventory belum tersedia pada file laporan ini. Terbitkan ulang laporan dari aplikasi."));
+          frag.appendChild(missCard);
+          return frag;
+        }
+
+        var caps = inv.capabilities || {};
+        var summary = inv.summary || {};
+        var items = inv.items || [];
+        var generatedAt = (state.data && state.data.generatedAt) || Date.now();
+
+        if (state.selectedInvPartId !== null && state.selectedInvPartId !== undefined) {
+          var foundItem = null;
+          for (var fi = 0; fi < items.length; fi++) {
+            if (items[fi] && items[fi].id === state.selectedInvPartId) {
+              foundItem = items[fi];
+              break;
+            }
+          }
+          if (foundItem) {
+            return buildInventoryDetailView(foundItem, caps, summary, generatedAt);
+          }
+          state.selectedInvPartId = null;
+        }
+        if (state.invRestoreScrollY !== null && state.invRestoreScrollY !== undefined) {
+          var backY = state.invRestoreScrollY;
+          state.invRestoreScrollY = null;
+          setTimeout(function () {
+            window.scrollTo(0, backY);
+          }, 0);
+        }
+
+        var infoCard = el("div", "card");
+        var infoHead = el("div", "card-title");
+        infoHead.appendChild(el("span", null, "Ringkasan Inventory (Hanya Baca)"));
+        infoHead.appendChild(el("span", "muted-note", "Terbit: " + fmtDateTime(generatedAt)));
+        infoCard.appendChild(infoHead);
+        infoCard.appendChild(el("p", "muted-note",
+          "Posisi stok & nilai stok merupakan snapshot saat laporan diterbitkan. Bar keluar, ranking & kolom Terpakai Servis / Terjual mengikuti filter periode (" +
+          bounds.label + ": " + fmtHumanDate(bounds.start) + " - " + fmtHumanDate(bounds.end) +
+          ") dan transaksi void tidak dihitung. Klik barang mana saja untuk membuka detail & riwayat 6 bulan. Fitur tanpa data di aplikasi berlabel \"Belum aktif\"."
+        ));
+        frag.appendChild(infoCard);
+
+        var totalItems = Number(summary.totalItems) || 0;
+        var totalPcs = Number(summary.totalPcs) || 0;
+        var lowCount = Number(summary.lowCount) || 0;
+        var emptyCount = Number(summary.emptyCount) || 0;
+        var safeCount = Number(summary.safeCount) || 0;
+        var totalStockValue = Number(summary.totalStockValue) || 0;
+        var prevReason = caps.prevPeriodSnapshotReason || "Riwayat snapshot stok & stok masuk belum tercatat di database.";
+
+        function buildPrevInactiveMeta(extraNote) {
+          var list = [
+            { label: "▲▼ vs periode lalu", value: "Belum aktif", valCls: "muted-note" },
+            { note: prevReason }
+          ];
+          if (extraNote) list.unshift({ note: extraNote });
+          return list;
+        }
+
+        // 1. 5 Kartu KPI
+        var grid = el("div", "kpi-grid");
+        grid.appendChild(buildKpiCard(
+          "Jenis Barang",
+          numFmt.format(totalItems) + " item",
+          { text: "▲▼ Belum aktif", cls: "delta delta-neu" },
+          "Total item terdaftar",
+          buildPrevInactiveMeta(null)
+        ));
+        grid.appendChild(buildKpiCard(
+          "Total Pcs",
+          numFmt.format(totalPcs) + " pcs",
+          { text: "▲▼ Belum aktif", cls: "delta delta-neu" },
+          "Akumulasi seluruh unit stok",
+          buildPrevInactiveMeta(null)
+        ));
+        var lowCard = buildKpiCard(
+          "Stok Menipis",
+          numFmt.format(lowCount) + " item",
+          { text: lowCount > 0 ? "Perlu restock" : "Aman", cls: lowCount > 0 ? "delta delta-warn" : "delta delta-pos" },
+          "0 < stok <= stok minimum",
+          buildPrevInactiveMeta(null)
+        );
+        grid.appendChild(makeCardClickable(
+          lowCard,
+          state.invCondFilter === "low",
+          function () {
+            state.invCondFilter = state.invCondFilter === "low" ? "all" : "low";
+            render();
+          }
+        ));
+        var emptyCard = buildKpiCard(
+          "Stok Kosong",
+          numFmt.format(emptyCount) + " item",
+          { text: emptyCount > 0 ? "Stok 0" : "Aman", cls: emptyCount > 0 ? "delta delta-neg" : "delta delta-pos" },
+          "Stok <= 0",
+          buildPrevInactiveMeta(null)
+        );
+        grid.appendChild(makeCardClickable(
+          emptyCard,
+          state.invCondFilter === "empty",
+          function () {
+            state.invCondFilter = state.invCondFilter === "empty" ? "all" : "empty";
+            render();
+          }
+        ));
+        grid.appendChild(buildKpiCard(
+          "Nilai Stok (Stok x Modal)",
+          fmtRp(totalStockValue),
+          { text: "▲▼ Belum aktif", cls: "delta delta-neu" },
+          "Modal seluruh stok tersedia",
+          buildPrevInactiveMeta(null)
+        ));
+        frag.appendChild(grid);
+
+        // 2. Grafik: Donat Aman/Menipis/Kosong + Bar Nilai Stok Sparepart vs Aksesoris
+        var chartsGrid = el("div", "split-grid");
+
+        // 2a. Donat Aman / Menipis / Kosong
+        var donutCard = el("div", "card");
+        var donutHead = el("div", "card-title");
+        donutHead.appendChild(el("span", null, "Kondisi Stok Barang"));
+        donutHead.appendChild(el("span", "muted-note", numFmt.format(totalItems) + " jenis"));
+        donutCard.appendChild(donutHead);
+
+        var condSlices = [
+          { key: "safe", label: "Aman", color: "#006D32", count: safeCount },
+          { key: "low", label: "Menipis", color: "#d97706", count: lowCount },
+          { key: "empty", label: "Kosong", color: "#dc2626", count: emptyCount }
+        ];
+        if (totalItems === 0) {
+          donutCard.appendChild(el("p", "muted-note", "Belum ada data barang di Inventory."));
+        } else {
+          var dLayout = el("div", "donut-layout");
+          var dSvg = svgEl("svg", { viewBox: "0 0 180 180", class: "donut-svg", role: "img", "aria-label": "Donat Kondisi Stok Aman Menipis Kosong" });
+          var radius = 64;
+          var circ = 2 * Math.PI * radius;
+          dSvg.appendChild(svgEl("circle", { cx: 90, cy: 90, r: radius, fill: "none", stroke: "var(--border)", "stroke-width": 24 }));
+          var offsetAcc = 0;
+          condSlices.forEach(function (sl) {
+            if (sl.count <= 0) return;
+            var segLen = (sl.count / totalItems) * circ;
+            var seg = svgEl("circle", {
+              cx: 90, cy: 90, r: radius, fill: "none",
+              stroke: sl.color, "stroke-width": 24,
+              "stroke-dasharray": segLen.toFixed(2) + " " + circ.toFixed(2),
+              "stroke-dashoffset": (-offsetAcc).toFixed(2),
+              transform: "rotate(-90 90 90)"
+            });
+            seg.style.cursor = "pointer";
+            var tip = svgEl("title");
+            tip.textContent = sl.label + ": " + numFmt.format(sl.count) + " barang";
+            seg.appendChild(tip);
+            seg.addEventListener("click", function () {
+              state.invCondFilter = state.invCondFilter === sl.key ? "all" : sl.key;
+              render();
+            });
+            dSvg.appendChild(seg);
+            offsetAcc += segLen;
+          });
+          var centerNum = svgEl("text", { x: 90, y: 88, "text-anchor": "middle", fill: "var(--text)", "font-size": 24, "font-weight": "800" });
+          centerNum.textContent = numFmt.format(totalItems);
+          var centerLbl = svgEl("text", { x: 90, y: 106, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11, "font-weight": "600" });
+          centerLbl.textContent = "jenis barang";
+          dSvg.appendChild(centerNum);
+          dSvg.appendChild(centerLbl);
+          dLayout.appendChild(dSvg);
+
+          var dLeg = el("div", "donut-legend");
+          condSlices.forEach(function (sl) {
+            var row = el("div", "donut-legend-row is-clickable");
+            row.style.padding = "4px 6px";
+            row.style.borderRadius = "6px";
+            if (state.invCondFilter === sl.key) row.style.background = "var(--accent-soft)";
+            row.addEventListener("click", function () {
+              state.invCondFilter = state.invCondFilter === sl.key ? "all" : sl.key;
+              render();
+            });
+            var nameWrap = el("span", "donut-legend-name");
+            var dot = el("span", "dot");
+            dot.style.background = sl.color;
+            nameWrap.appendChild(dot);
+            nameWrap.appendChild(document.createTextNode(sl.label));
+            row.appendChild(nameWrap);
+            var pct = totalItems > 0 ? (sl.count / totalItems) * 100 : 0;
+            row.appendChild(el("span", "donut-legend-val", numFmt.format(sl.count) + " (" + pctFmt.format(pct) + "%)"));
+            dLeg.appendChild(row);
+          });
+          dLayout.appendChild(dLeg);
+          donutCard.appendChild(dLayout);
+        }
+        chartsGrid.appendChild(donutCard);
+
+        // 2b. Bar Nilai Stok Sparepart vs Aksesoris (Belum aktif)
+        var catCard = el("div", "card");
+        var catHead = el("div", "card-title");
+        catHead.appendChild(el("span", null, "Nilai Stok: Sparepart vs Aksesoris"));
+        if (caps.categoryAvailable) {
+          catHead.appendChild(el("span", "muted-note", "Modal stok"));
+        } else {
+          catHead.appendChild(buildInventoryInactiveBadge(caps.categoryReason));
+        }
+        catCard.appendChild(catHead);
+
+        if (!caps.categoryAvailable) {
+          var box = el("div", "inv-inactive-box");
+          var bxHead = el("div", "inv-inactive-title");
+          bxHead.appendChild(buildInventoryInactiveBadge());
+          bxHead.appendChild(el("span", null, "Grafik Bar Sparepart vs Aksesoris Belum Aktif"));
+          box.appendChild(bxHead);
+          box.appendChild(el("p", "muted-note", caps.categoryReason || "Data barang di aplikasi belum memiliki kolom kategori (Sparepart vs Aksesoris)."));
+          box.appendChild(el("p", "muted-note",
+            "Nilai stok gabungan seluruh barang saat ini: " + fmtRp(totalStockValue) + " (" + numFmt.format(totalItems) + " jenis barang)."
+          ));
+          catCard.appendChild(box);
+        }
+        chartsGrid.appendChild(catCard);
+        frag.appendChild(chartsGrid);
+
+        // 3. Bar Barang Paling Banyak Keluar / Terpakai (Periode Terpilih)
+        var topOutItems = [];
+        for (var oi = 0; oi < items.length; oi++) {
+          var oItem = items[oi];
+          var oSvc = sumPartDaysInRange(oItem.serviceDays, bounds.start, bounds.end);
+          var oRet = sumPartDaysInRange(oItem.retailDays, bounds.start, bounds.end);
+          var oTot = oSvc + oRet;
+          if (oTot > 0) {
+            topOutItems.push({ item: oItem, total: oTot, svc: oSvc, ret: oRet });
+          }
+        }
+        topOutItems.sort(function (a, b) {
+          if (b.total !== a.total) return b.total - a.total;
+          return String(a.item.name || "").localeCompare(String(b.item.name || ""), "id", { sensitivity: "base" });
+        });
+
+        var topBarCard = el("div", "card");
+        var topBarHead = el("div", "card-title");
+        topBarHead.appendChild(el("span", null, "Barang Paling Banyak Keluar / Terpakai"));
+        topBarHead.appendChild(el("span", "muted-note", bounds.label + " • klik batang untuk detail"));
+        topBarCard.appendChild(topBarHead);
+        if (!topOutItems.length) {
+          topBarCard.appendChild(el("p", "muted-note", "Belum ada barang keluar atau terpakai servis pada periode ini."));
+        } else {
+          var topSlice = topOutItems.slice(0, 10);
+          var maxOut = topSlice[0].total || 1;
+          var barList = el("div", "bar-list");
+          topSlice.forEach(function (entry, idx) {
+            var btn = el("button", "bar-btn");
+            btn.type = "button";
+            btn.addEventListener("click", function () {
+              openInvDetail(entry.item.id);
+            });
+            var rowEl = el("div", "bar-row");
+            var labelLine = el("div", "bar-row-head");
+            labelLine.appendChild(el("span", null, (idx + 1) + ". " + (entry.item.name || "-")));
+            var partsNote = [];
+            if (entry.svc > 0) partsNote.push("Servis " + numFmt.format(entry.svc));
+            if (entry.ret > 0) partsNote.push("Terjual " + numFmt.format(entry.ret));
+            labelLine.appendChild(el("span", "strong", numFmt.format(entry.total) + " pcs (" + partsNote.join(" • ") + ")"));
+            rowEl.appendChild(labelLine);
+            var track = el("div", "bar-track");
+            var fill = el("div", "bar-fill");
+            fill.style.width = Math.max(4, Math.round((entry.total / maxOut) * 100)) + "%";
+            track.appendChild(fill);
+            rowEl.appendChild(track);
+            btn.appendChild(rowEl);
+            barList.appendChild(btn);
+          });
+          topBarCard.appendChild(barList);
+        }
+        frag.appendChild(topBarCard);
+
+        // 4. Ranking Aksesoris Terjual & Sparepart Terpakai Servis (Top 10 + Lihat Semua, urut pcs)
+        var retailRankRows = buildInvChannelRanking(items, "retail", bounds);
+        var serviceRankRows = buildInvChannelRanking(items, "service", bounds);
+        var rankStack = el("div", "inv-rank-stack");
+        rankStack.appendChild(buildInvRankingCard(
+          "Ranking Aksesoris Terjual",
+          "Periode: " + bounds.label + " (" + fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end) +
+            ") vs " + bounds.prevLabel + " • Urut pcs terbanyak. Filter kategori khusus Aksesoris belum aktif di database, sehingga menampilkan seluruh penjualan kasir non-void.",
+          retailRankRows,
+          !!state.invRetailShowAll,
+          function () {
+            state.invRetailShowAll = !state.invRetailShowAll;
+            render();
+          }
+        ));
+        rankStack.appendChild(buildInvRankingCard(
+          "Ranking Sparepart Terpakai Servis",
+          "Periode: " + bounds.label + " (" + fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end) +
+            ") vs " + bounds.prevLabel + " • Urut pcs terbanyak dari pemakaian part servis non-void.",
+          serviceRankRows,
+          !!state.invServiceShowAll,
+          function () {
+            state.invServiceShowAll = !state.invServiceShowAll;
+            render();
+          }
+        ));
+        frag.appendChild(rankStack);
+
+        // 5. Dead Stock (stok > 0, tidak keluar >= 90 hari)
+        var deadItems = [];
+        var deadStockTotalValue = 0;
+        for (var di = 0; di < items.length; di++) {
+          var dIt = items[di];
+          if (dIt && dIt.isDeadStock) {
+            var trapped = (Number(dIt.stock) || 0) * (Number(dIt.costPrice) || 0);
+            deadStockTotalValue += trapped;
+            deadItems.push({ item: dIt, trapped: trapped });
+          }
+        }
+        deadItems.sort(function (a, b) {
+          if (b.trapped !== a.trapped) return b.trapped - a.trapped;
+          return String(a.item.name || "").localeCompare(String(b.item.name || ""), "id", { sensitivity: "base" });
+        });
+
+        var deadCard = el("div", "card");
+        var deadHead = el("div", "inv-rank-card-head");
+        deadHead.appendChild(el("div", "card-title", "Dead Stock (Stok > 0, Tidak Keluar " + DEAD_STOCK_DAYS + " Hari)"));
+        deadHead.appendChild(el("span", deadItems.length > 0 ? "tech-pill pill-warn" : "tech-pill pill-paid",
+          numFmt.format(deadItems.length) + " item • Modal tertahan " + fmtRp(deadStockTotalValue)));
+        deadCard.appendChild(deadHead);
+        deadCard.appendChild(el("p", "muted-note", "Barang dengan stok > 0 yang tidak memiliki transaksi keluar non-void dalam " + DEAD_STOCK_DAYS + " hari terakhir. Klik baris untuk detail."));
+
+        if (!deadItems.length) {
+          deadCard.appendChild(el("p", "muted-note", "Tidak ada dead stock saat ini. Semua barang berstok bergerak dalam " + DEAD_STOCK_DAYS + " hari terakhir."));
+        } else {
+          var dWrap = el("div", "table-wrap");
+          var dTbl = el("table", "inv-dead-table");
+          var dThead = el("thead");
+          var dHr = el("tr");
+          [
+            { lbl: "Nama", cls: "" },
+            { lbl: "Stok", cls: "num" },
+            { lbl: "Terakhir Keluar", cls: "" },
+            { lbl: "Modal Tertahan", cls: "num" }
+          ].forEach(function (c) { dHr.appendChild(el("th", c.cls, c.lbl)); });
+          dThead.appendChild(dHr);
+          dTbl.appendChild(dThead);
+          var dTbody = el("tbody");
+          deadItems.forEach(function (entry) {
+            var it = entry.item;
+            var tr = el("tr");
+            makeInvRowInteractive(tr, it.id, it.name);
+
+            var tdN = el("td");
+            tdN.setAttribute("data-label", "Nama");
+            tdN.appendChild(el("div", "inv-name-main", it.name || "-"));
+            var subD = [];
+            if (it.sku) subD.push("SKU: " + it.sku);
+            if (it.location) subD.push("Rak: " + it.location);
+            if (subD.length) tdN.appendChild(el("div", "inv-sub", subD.join(" • ")));
+            tr.appendChild(tdN);
+
+            var tdS = el("td", "num strong", numFmt.format(it.stock || 0) + " pcs");
+            tdS.setAttribute("data-label", "Stok");
+            tr.appendChild(tdS);
+
+            var tdLast = el("td", "", fmtDaysAgoText(it.lastOutAt, generatedAt));
+            tdLast.setAttribute("data-label", "Terakhir Keluar");
+            tr.appendChild(tdLast);
+
+            var tdTrap = el("td", "num strong text-warn", fmtRp(entry.trapped));
+            tdTrap.setAttribute("data-label", "Modal Tertahan");
+            tr.appendChild(tdTrap);
+            dTbody.appendChild(tr);
+          });
+          var dTot = el("tr", "total-row");
+          var dtLbl = el("td", null, "Total Dead Stock (" + numFmt.format(deadItems.length) + " item)");
+          dtLbl.setAttribute("data-label", "Total");
+          dTot.appendChild(dtLbl);
+          var deadPcs = deadItems.reduce(function (acc, e) { return acc + (Number(e.item.stock) || 0); }, 0);
+          var dtPcs = el("td", "num", numFmt.format(deadPcs) + " pcs");
+          dtPcs.setAttribute("data-label", "Total Stok");
+          dTot.appendChild(dtPcs);
+          var dtBlank = el("td", null, "-");
+          dtBlank.setAttribute("data-label", "Terakhir Keluar");
+          dTot.appendChild(dtBlank);
+          var dtVal = el("td", "num", fmtRp(deadStockTotalValue));
+          dtVal.setAttribute("data-label", "Total Modal Tertahan");
+          dTot.appendChild(dtVal);
+          dTbody.appendChild(dTot);
+
+          dTbl.appendChild(dTbody);
+          dWrap.appendChild(dTbl);
+          deadCard.appendChild(dWrap);
+        }
+        frag.appendChild(deadCard);
+
+        // 6. Daftar Barang Inventory
+        var listCard = el("div", "card");
+        var listHead = el("div", "card-title");
+        listHead.appendChild(el("span", null, "Daftar Barang Inventory"));
+        var listCountEl = el("span", "muted-note", numFmt.format(items.length) + " barang");
+        listHead.appendChild(listCountEl);
+        listCard.appendChild(listHead);
+
+        listCard.appendChild(el("p", "muted-note",
+          "Urut abjad A-Z • Kuning = stok menipis, Merah = stok kosong • Klik baris untuk detail & riwayat 6 bulan • Periode keluar: " +
+          bounds.label + " (" + fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end) + ")"
+        ));
+
+        var toolbar = el("div", "inv-toolbar");
+        var searchRow = el("div", "inv-search-row");
+        var searchInput = el("input", "svc-detail-search");
+        searchInput.type = "search";
+        searchInput.placeholder = "Cari nama barang, SKU, atau lokasi rak...";
+        searchInput.value = state.invSearch || "";
+        searchInput.setAttribute("aria-label", "Cari barang inventory");
+        searchRow.appendChild(searchInput);
+        toolbar.appendChild(searchRow);
+
+        var filterGroups = el("div", "inv-filter-groups");
+
+        // Filter Kondisi
+        var condGrp = el("div", "inv-filter-group");
+        condGrp.appendChild(el("span", "inv-filter-lbl", "Kondisi:"));
+        [
+          { key: "all", label: "Semua (" + numFmt.format(totalItems) + ")", activeCls: "active" },
+          { key: "safe", label: "Aman (" + numFmt.format(safeCount) + ")", activeCls: "active" },
+          { key: "low", label: "Menipis (" + numFmt.format(lowCount) + ")", activeCls: "is-warn-active" },
+          { key: "empty", label: "Kosong (" + numFmt.format(emptyCount) + ")", activeCls: "is-danger-active" }
+        ].forEach(function (cf) {
+          var isAct = state.invCondFilter === cf.key;
+          var btn = el("button", "chip-btn" + (isAct ? " " + cf.activeCls : ""), cf.label);
+          btn.type = "button";
+          btn.addEventListener("click", function () {
+            state.invCondFilter = cf.key;
+            render();
+          });
+          condGrp.appendChild(btn);
+        });
+        filterGroups.appendChild(condGrp);
+
+        // Filter Sparepart / Aksesoris (Belum aktif karena tidak ada kolom kategori di DB)
+        var catGrp = el("div", "inv-filter-group");
+        catGrp.appendChild(el("span", "inv-filter-lbl", "Kategori:"));
+        var catAllBtn = el("button", "chip-btn active", "Semua");
+        catAllBtn.type = "button";
+        catGrp.appendChild(catAllBtn);
+        ["Sparepart", "Aksesoris"].forEach(function (catLbl) {
+          var disBtn = el("button", "chip-btn is-inactive", catLbl + " (Belum aktif)");
+          disBtn.type = "button";
+          disBtn.disabled = true;
+          disBtn.setAttribute("aria-disabled", "true");
+          disBtn.title = caps.categoryReason || "Kolom kategori belum tersedia di database";
+          catGrp.appendChild(disBtn);
+        });
+        filterGroups.appendChild(catGrp);
+
+        toolbar.appendChild(filterGroups);
+        if (!caps.categoryAvailable) {
+          toolbar.appendChild(el("div", "muted-note",
+            "Filter kategori & kolom Kategori, Masuk, serta Umur Stok berstatus Belum aktif karena data kategori dan riwayat masuk barang belum disimpan di database."
+          ));
+        }
+        listCard.appendChild(toolbar);
+
+        var wrap = el("div", "table-wrap");
+        var tbl = el("table", "inv-table");
+        var thead = el("thead");
+        var hr = el("tr");
+        var headers = [
+          { lbl: "Nama", num: false },
+          { lbl: "Kategori", num: false },
+          { lbl: "Stok", num: true },
+          { lbl: "Stok Min", num: true },
+          { lbl: "Masuk", num: false },
+          { lbl: "Terpakai Servis", num: true },
+          { lbl: "Terjual", num: true },
+          { lbl: "Modal", num: true },
+          { lbl: "Harga Jual", num: true },
+          { lbl: "Umur Stok", num: false },
+          { lbl: "Prediksi Habis", num: false }
+        ];
+        headers.forEach(function (h) {
+          hr.appendChild(el("th", h.num ? "num" : null, h.lbl));
+        });
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        var tbody = el("tbody");
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        listCard.appendChild(wrap);
+
+        var emptyMsg = el("p", "muted-note hidden", "");
+        emptyMsg.style.marginTop = "10px";
+        listCard.appendChild(emptyMsg);
+
+        function paintInventoryRows() {
+          var q = String(state.invSearch || "").trim().toLowerCase();
+          var cond = state.invCondFilter || "all";
+
+          var filtered = items.filter(function (it) {
+            if (cond !== "all" && it.condition !== cond) return false;
+            if (!q) return true;
+            var hay = [it.name, it.sku, it.location].join(" ").toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+
+          filtered.sort(function (a, b) {
+            return String(a.name || "").localeCompare(String(b.name || ""), "id", { sensitivity: "base" });
+          });
+
+          listCountEl.textContent = (filtered.length !== items.length)
+            ? (numFmt.format(filtered.length) + " dari " + numFmt.format(items.length) + " barang")
+            : (numFmt.format(items.length) + " barang");
+
+          tbody.textContent = "";
+          if (filtered.length === 0) {
+            wrap.classList.add("hidden");
+            emptyMsg.classList.remove("hidden");
+            emptyMsg.textContent = items.length === 0
+              ? "Belum ada data barang di Inventory."
+              : "Tidak ada barang yang cocok dengan filter atau pencarian.";
+            return;
+          }
+          wrap.classList.remove("hidden");
+          emptyMsg.classList.add("hidden");
+
+          var sumStock = 0;
+          var sumSvcOut = 0;
+          var sumRetOut = 0;
+          var sumVal = 0;
+
+          filtered.forEach(function (it) {
+            var stockNum = Number(it.stock) || 0;
+            var minNum = Number(it.minStock) || 0;
+            var costNum = Number(it.costPrice) || 0;
+            var sellNum = Number(it.sellPrice) || 0;
+            var svcOut = sumPartDaysInRange(it.serviceDays, bounds.start, bounds.end);
+            var retOut = sumPartDaysInRange(it.retailDays, bounds.start, bounds.end);
+            var out30d = Number(it.out30d) || 0;
+
+            sumStock += stockNum;
+            sumSvcOut += svcOut;
+            sumRetOut += retOut;
+            sumVal += (Number(it.stockValue) || (stockNum * costNum));
+
+            var rowCls = it.condition === "empty"
+              ? "inv-row-danger"
+              : (it.condition === "low" ? "inv-row-warn" : "");
+            var tr = el("tr", rowCls);
+            makeInvRowInteractive(tr, it.id, it.name);
+
+            // 1. Nama
+            var tdName = el("td");
+            tdName.setAttribute("data-label", "Nama");
+            var nameBox = el("div");
+            nameBox.appendChild(el("div", "inv-name-main", it.name || "-"));
+            var subParts = [];
+            if (it.sku) subParts.push("SKU: " + it.sku);
+            if (it.location) subParts.push("Rak: " + it.location);
+            if (subParts.length > 0) {
+              nameBox.appendChild(el("div", "inv-sub", subParts.join(" • ")));
+            }
+            tdName.appendChild(nameBox);
+            tr.appendChild(tdName);
+
+            // 2. Kategori (Belum aktif)
+            var tdCat = el("td");
+            tdCat.setAttribute("data-label", "Kategori");
+            tdCat.appendChild(buildInventoryInactiveBadge(caps.categoryReason));
+            tr.appendChild(tdCat);
+
+            // 3. Stok
+            var tdStock = el("td", "num");
+            tdStock.setAttribute("data-label", "Stok");
+            var stSpan = el("span",
+              it.condition === "empty" ? "text-neg" : (it.condition === "low" ? "text-warn" : ""),
+              numFmt.format(stockNum) + " pcs"
+            );
+            tdStock.appendChild(stSpan);
+            tr.appendChild(tdStock);
+
+            // 4. Stok minimum
+            var tdMin = el("td", "num", numFmt.format(minNum) + " pcs");
+            tdMin.setAttribute("data-label", "Stok Minimum");
+            tr.appendChild(tdMin);
+
+            // 5. Masuk (Belum aktif)
+            var tdIn = el("td");
+            tdIn.setAttribute("data-label", "Masuk");
+            tdIn.appendChild(buildInventoryInactiveBadge(caps.stockInReason));
+            tr.appendChild(tdIn);
+
+            // 6. Terpakai servis
+            var tdSvc = el("td", "num", numFmt.format(svcOut) + " pcs");
+            tdSvc.setAttribute("data-label", "Terpakai Servis");
+            tr.appendChild(tdSvc);
+
+            // 7. Terjual
+            var tdRet = el("td", "num", numFmt.format(retOut) + " pcs");
+            tdRet.setAttribute("data-label", "Terjual");
+            tr.appendChild(tdRet);
+
+            // 8. Modal
+            var tdCost = el("td", "num", fmtRp(costNum));
+            tdCost.setAttribute("data-label", "Modal");
+            tr.appendChild(tdCost);
+
+            // 9. Harga jual
+            var tdSell = el("td", "num", fmtRp(sellNum));
+            tdSell.setAttribute("data-label", "Harga Jual");
+            tr.appendChild(tdSell);
+
+            // 10. Umur stok (Belum aktif)
+            var tdAge = el("td");
+            tdAge.setAttribute("data-label", "Umur Stok");
+            tdAge.appendChild(buildInventoryInactiveBadge(caps.stockAgeReason));
+            tr.appendChild(tdAge);
+
+            // 11. Prediksi habis (hanya jika keluar 30 hari >= 5 pcs)
+            var tdPred = el("td");
+            tdPred.setAttribute("data-label", "Prediksi Habis");
+            var predBox = el("div");
+            if (out30d >= 5) {
+              var avg30 = out30d / 30;
+              if (stockNum <= 0) {
+                predBox.appendChild(el("span", "delta delta-neg", "Sudah habis"));
+              } else {
+                var estDays = stockNum / avg30;
+                var estText = estDays < 1 ? "< 1 hari" : ("~" + numFmt.format(Math.round(estDays)) + " hari");
+                var estCls = estDays <= 7 ? "delta delta-neg" : (estDays <= 14 ? "delta delta-warn" : "delta delta-pos");
+                predBox.appendChild(el("span", estCls, estText));
+              }
+              predBox.appendChild(el("div", "inv-sub", "Keluar 30h: " + numFmt.format(out30d) + " pcs (" + pctFmt.format(avg30) + "/hr)"));
+            } else {
+              predBox.appendChild(el("span", "muted-note", "Keluar 30h < 5 pcs"));
+              predBox.appendChild(el("div", "inv-sub", "Keluar 30h: " + numFmt.format(out30d) + " pcs (min. 5 pcs)"));
+            }
+            tdPred.appendChild(predBox);
+            tr.appendChild(tdPred);
+
+            tbody.appendChild(tr);
+          });
+
+          // Total row untuk item tampil
+          var totTr = el("tr", "total-row");
+          var totLbl = el("td", null, "Total (" + numFmt.format(filtered.length) + " item)");
+          totLbl.setAttribute("data-label", "Total");
+          totTr.appendChild(totLbl);
+
+          var totCat = el("td", null, "-");
+          totCat.setAttribute("data-label", "Kategori");
+          totTr.appendChild(totCat);
+
+          var totSt = el("td", "num", numFmt.format(sumStock) + " pcs");
+          totSt.setAttribute("data-label", "Total Stok");
+          totTr.appendChild(totSt);
+
+          var totMin = el("td", "num", "-");
+          totMin.setAttribute("data-label", "Stok Min");
+          totTr.appendChild(totMin);
+
+          var totIn = el("td", null, "-");
+          totIn.setAttribute("data-label", "Masuk");
+          totTr.appendChild(totIn);
+
+          var totSvc = el("td", "num", numFmt.format(sumSvcOut) + " pcs");
+          totSvc.setAttribute("data-label", "Terpakai Servis");
+          totTr.appendChild(totSvc);
+
+          var totRet = el("td", "num", numFmt.format(sumRetOut) + " pcs");
+          totRet.setAttribute("data-label", "Terjual");
+          totTr.appendChild(totRet);
+
+          var totVal = el("td", "num", fmtRp(sumVal));
+          totVal.setAttribute("data-label", "Nilai Stok");
+          totTr.appendChild(totVal);
+
+          var totSell = el("td", "num", "-");
+          totSell.setAttribute("data-label", "Harga Jual");
+          totTr.appendChild(totSell);
+
+          var totAge = el("td", null, "-");
+          totAge.setAttribute("data-label", "Umur Stok");
+          totTr.appendChild(totAge);
+
+          var totPred = el("td", null, "-");
+          totPred.setAttribute("data-label", "Prediksi Habis");
+          totTr.appendChild(totPred);
+
+          tbody.appendChild(totTr);
+        }
+
+        paintInventoryRows();
+        searchInput.addEventListener("input", function () {
+          state.invSearch = searchInput.value;
+          paintInventoryRows();
+        });
+
+        frag.appendChild(listCard);
+
+        // 7. Ringkasan Ketersediaan Data Fitur Inventory
+        var capCard = el("div", "card");
+        capCard.appendChild(el("div", "card-title", "Status Ketersediaan Fitur Inventory"));
+        var capGrid = el("div", "inv-cap-grid");
+        var capRows = [
+          {
+            title: "Stok, Nilai Stok, Kondisi, Rak & SKU",
+            active: true,
+            desc: "Aktif dari tabel spare_parts saat laporan diterbitkan."
+          },
+          {
+            title: "Bar Keluar, Ranking (▲▼/Omzet/Laba), Dead Stock 90h & Prediksi Habis",
+            active: true,
+            desc: "Aktif dari transaksi non-void & pemakaian part servis (riwayat detail 6 bulan)."
+          },
+          {
+            title: "Kategori Sparepart vs Aksesoris & Grafik Bar Kategori",
+            active: !!caps.categoryAvailable,
+            desc: caps.categoryReason || "Kolom kategori belum tersedia di database."
+          },
+          {
+            title: "Stok Masuk, Supplier Utama, Umur Stok & ▲▼ Snapshot Stok",
+            active: !!(caps.stockInAvailable && caps.supplierAvailable && caps.stockAgeAvailable && caps.prevPeriodSnapshotAvailable),
+            desc: "Riwayat stok masuk, data supplier, tanggal restock terakhir, dan snapshot stok historis belum dicatat di database."
+          }
+        ];
+        capRows.forEach(function (cr) {
+          var item = el("div", "inv-cap-item");
+          var head = el("div", "inv-cap-head");
+          head.appendChild(el("span", null, cr.title));
+          head.appendChild(cr.active
+            ? el("span", "delta delta-pos", "Aktif")
+            : buildInventoryInactiveBadge(cr.desc));
+          item.appendChild(head);
+          item.appendChild(el("div", "muted-note", cr.desc));
+          capGrid.appendChild(item);
+        });
+        capCard.appendChild(capGrid);
+        frag.appendChild(capCard);
+
+        return frag;
+      }
+
       function renderStokPiutang() {
         var frag = document.createDocumentFragment();
         var snap = (state.data && state.data.snapshot) || {};
@@ -5935,7 +7525,8 @@
           kas: "Kas",
           servis: "Servis",
           teknisi: "Teknisi",
-          stok: "Stok & Piutang"
+          stok: "Stok & Piutang",
+          inventory: "Inventory"
         };
         printMetaEl.textContent = (state.data.storeName || "Laporan Toko") +
           " | Tab: " + (tabLabelMap[state.tab] || state.tab) +
@@ -5953,6 +7544,8 @@
           reportBody.appendChild(renderServis(curr, prev, bounds));
         } else if (state.tab === "teknisi") {
           reportBody.appendChild(renderTeknisi(bounds));
+        } else if (state.tab === "inventory") {
+          reportBody.appendChild(renderInventory(bounds));
         } else {
           reportBody.appendChild(renderStokPiutang());
         }
@@ -6037,6 +7630,11 @@
           state.selectedTechKey = null;
           state.techDetailScrollPending = false;
           state.techRestoreScrollY = null;
+        }
+        if (state.tab !== "inventory") {
+          state.selectedInvPartId = null;
+          state.invDetailScrollPending = false;
+          state.invRestoreScrollY = null;
         }
         var all = tabBar.querySelectorAll("button[data-tab]");
         for (var i = 0; i < all.length; i++) {
