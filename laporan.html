@@ -1308,6 +1308,177 @@
     }
     .delta-text-pos { color: var(--pos); font-weight: 700; }
     .delta-text-neg { color: var(--neg); font-weight: 700; }
+    .tech-detail-table tbody tr.tech-clickable-row {
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .tech-detail-table tbody tr.tech-clickable-row:hover td {
+      background: var(--accent-soft);
+    }
+    .tech-detail-table tbody tr.tech-clickable-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .tech-slip-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-top: 3px;
+    }
+    .slip-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .slip-modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+      padding: 18px;
+    }
+    .slip-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .slip-store {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .slip-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--accent-text);
+      margin: 2px 0 6px;
+    }
+    .slip-tech {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .slip-week {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .slip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slip-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .slip-row-left {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .slip-row-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .slip-row-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+      overflow-wrap: anywhere;
+    }
+    .slip-row-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .slip-section-kasbon {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slip-kasbon-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--neg);
+    }
+    .slip-total-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .slip-total-label {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--accent-text);
+    }
+    .slip-total-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+    .slip-status-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .slip-status-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .slip-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .slip-actions .btn {
+      width: auto;
+      flex: 1 1 140px;
+      min-height: 48px;
+    }
     @media (max-width: 640px) {
       .tech-detail-name { font-size: 18px; }
       .tech-detail-table,
@@ -1325,6 +1496,13 @@
         padding: 8px 12px;
         margin-bottom: 8px;
         background: var(--surface-alt);
+      }
+      .tech-detail-table tbody tr.tech-clickable-row:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .tech-detail-table tbody tr.tech-clickable-row:hover td {
+        background: transparent;
       }
       .tech-detail-table td {
         display: flex;
@@ -1344,6 +1522,8 @@
         text-align: left;
         flex: 0 0 auto;
       }
+      .slip-modal-card { padding: 15px; }
+      .slip-total-val { font-size: 18px; }
     }
     @media print {
       @page { margin: 12mm; }
@@ -1757,6 +1937,7 @@
         state.techSavedScrollY = 0;
         state.techDetailScrollPending = false;
         state.techRestoreScrollY = null;
+        if (typeof closeSlipGajiModal === "function") closeSlipGajiModal();
         reportBody.textContent = "";
         printMetaEl.textContent = "";
         pwdInput.value = "";
@@ -4229,6 +4410,487 @@
         return years + " thn" + (remMonths > 0 ? " " + remMonths + " bln" : "");
       }
 
+      function fmtLateDuration(min, shortUnit) {
+        var m = Math.round(Number(min) || 0);
+        if (m <= 0) return "";
+        if (m >= 60) {
+          var h = Math.floor(m / 60);
+          var rem = m % 60;
+          return h + "j" + (rem > 0 ? " " + rem + "m" : "");
+        }
+        return m + (shortUnit ? "m" : " mnt");
+      }
+
+      var activeSlipModal = null;
+      var activeSlipEscHandler = null;
+
+      function closeSlipGajiModal() {
+        if (activeSlipEscHandler) {
+          document.removeEventListener("keydown", activeSlipEscHandler);
+          activeSlipEscHandler = null;
+        }
+        if (activeSlipModal && activeSlipModal.parentNode) {
+          activeSlipModal.parentNode.removeChild(activeSlipModal);
+        }
+        activeSlipModal = null;
+      }
+
+      function buildSlipModel(tech, ep, defaultTargetPoints) {
+        var storeName = (state.data && state.data.storeName) ? String(state.data.storeName) : "Laporan Toko";
+        var techName = (tech && tech.name) ? String(tech.name) : "-";
+        var weekCode = String(ep.weekCode || "-");
+        var weekRange = fmtShortDate(ep.weekStart) + " - " + fmtHumanDate(ep.weekEnd);
+        var presentDays = Number(ep.presentDays) || 0;
+        var paidLeaveDays = Number(ep.paidLeaveDays) || 0;
+        var dailyRate = Number(ep.dailyRate) || 0;
+        var baseSalary = Number(ep.baseSalary) || 0;
+        var paidLeavePay = (paidLeaveDays > 0 && dailyRate > 0) ? Math.min(baseSalary, paidLeaveDays * dailyRate) : 0;
+        var presentPay = (paidLeaveDays > 0 && dailyRate > 0) ? Math.max(0, baseSalary - paidLeavePay) : baseSalary;
+        var presentFormula = dailyRate > 0
+          ? (fmtRp(dailyRate) + " x " + numFmt.format(presentDays) + " hr hadir")
+          : (numFmt.format(presentDays) + " hr hadir");
+        var paidLeaveFormula = paidLeaveDays > 0
+          ? (dailyRate > 0
+              ? (numFmt.format(paidLeaveDays) + " hr x " + fmtRp(dailyRate))
+              : (numFmt.format(paidLeaveDays) + " hr izin dibayar"))
+          : "";
+
+        var totalPoints = Number(ep.totalPoints) || 0;
+        var pointValue = Number(ep.pointValue) || 0;
+        var pointBonus = Number(ep.pointBonus) || 0;
+        var pointFormula = pointValue > 0
+          ? (numFmt.format(totalPoints) + " poin x " + fmtRp(pointValue))
+          : (numFmt.format(totalPoints) + " poin");
+
+        var targetPoints = Number(ep.targetPoints) > 0 ? Number(ep.targetPoints) : defaultTargetPoints;
+        var targetBonus = Number(ep.targetBonus) || 0;
+        var targetFormula = "Capaian " + numFmt.format(totalPoints) + " / " + numFmt.format(targetPoints) + " poin";
+
+        var kasbonDeduction = Number(ep.kasbonDeduction) || 0;
+        var rawItems = Array.isArray(ep.kasbonItems) ? ep.kasbonItems : [];
+        var kasbonItems = [];
+        for (var i = 0; i < rawItems.length; i++) {
+          var ki = rawItems[i];
+          if (!ki || !(Number(ki.amount) > 0)) continue;
+          kasbonItems.push({
+            label: String(ki.label || "Kasbon"),
+            amount: Number(ki.amount) || 0
+          });
+        }
+        if (kasbonDeduction > 0 && kasbonItems.length === 0) {
+          kasbonItems.push({ label: "Potongan Kasbon", amount: kasbonDeduction });
+        }
+
+        var pstUp = String(ep.status || "").toUpperCase();
+        var statusLabel = "Belum dibayar";
+        var statusDateText = ep.closedAt ? ("Ditutup " + fmtShortDateFromMs(ep.closedAt)) : "";
+        var statusPillCls = "pill-closed";
+        var statusKind = "unpaid";
+        if (ep.isEstimate || pstUp === "PERKIRAAN") {
+          statusLabel = "Perkiraan";
+          statusDateText = ep.isCurrentWeek === false ? "Belum ditutup" : "Minggu berjalan";
+          statusPillCls = "pill-est";
+          statusKind = "estimate";
+        } else if (pstUp === "DIBAYAR") {
+          statusLabel = "Sudah dibayar";
+          statusDateText = ep.paidAt ? fmtShortDateFromMs(ep.paidAt) : (ep.closedAt ? "Ditutup " + fmtShortDateFromMs(ep.closedAt) : "");
+          statusPillCls = "pill-paid";
+          statusKind = "paid";
+        }
+
+        return {
+          storeName: storeName,
+          techName: techName,
+          weekCode: weekCode,
+          weekRange: weekRange,
+          presentFormula: presentFormula,
+          presentPay: presentPay,
+          hasPaidLeave: paidLeaveDays > 0 || paidLeavePay > 0,
+          paidLeaveFormula: paidLeaveFormula,
+          paidLeavePay: paidLeavePay,
+          pointFormula: pointFormula,
+          pointBonus: pointBonus,
+          hasTargetBonus: targetBonus > 0,
+          targetFormula: targetFormula,
+          targetBonus: targetBonus,
+          hasKasbon: kasbonDeduction > 0 || kasbonItems.length > 0,
+          kasbonDeduction: kasbonDeduction,
+          kasbonItems: kasbonItems,
+          totalPay: Number(ep.totalPay) || 0,
+          statusLabel: statusLabel,
+          statusDateText: statusDateText,
+          statusPillCls: statusPillCls,
+          statusKind: statusKind
+        };
+      }
+
+      function wrapCanvasText(ctx, text, maxW) {
+        var s = String(text || "");
+        if (!s) return [""];
+        var words = s.split(/\s+/);
+        var lines = [];
+        var line = "";
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i];
+          var cand = line ? (line + " " + w) : w;
+          if (ctx.measureText(cand).width <= maxW) {
+            line = cand;
+          } else {
+            if (line) lines.push(line);
+            if (ctx.measureText(w).width <= maxW) {
+              line = w;
+            } else {
+              var part = "";
+              for (var c = 0; c < w.length; c++) {
+                var ch = w.charAt(c);
+                if (ctx.measureText(part + ch).width > maxW && part) {
+                  lines.push(part);
+                  part = ch;
+                } else {
+                  part += ch;
+                }
+              }
+              line = part;
+            }
+          }
+        }
+        if (line) lines.push(line);
+        return lines.length ? lines : [""];
+      }
+
+      function downloadSlipImage(m) {
+        var canvas = document.createElement("canvas");
+        var W = 720;
+        var P = 36;
+        var contentW = W - P * 2;
+        var maxLeftW = contentW - 190;
+        var scale = 2;
+        var ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        var fontBase = "system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+        var earningRows = [
+          { label: "Gaji Pokok", sub: m.presentFormula, val: fmtRp(m.presentPay), neg: false }
+        ];
+        if (m.hasPaidLeave) {
+          earningRows.push({ label: "Izin Dibayar", sub: m.paidLeaveFormula, val: fmtRp(m.paidLeavePay), neg: false });
+        }
+        earningRows.push({ label: "Bonus Poin", sub: m.pointFormula, val: fmtRp(m.pointBonus), neg: false });
+        if (m.hasTargetBonus) {
+          earningRows.push({ label: "Bonus Target", sub: m.targetFormula, val: fmtRp(m.targetBonus), neg: false });
+        }
+
+        ctx.font = "700 14px " + fontBase;
+        var storeLines = wrapCanvasText(ctx, m.storeName.toUpperCase(), contentW);
+        ctx.font = "700 22px " + fontBase;
+        var techLines = wrapCanvasText(ctx, m.techName, contentW);
+        ctx.font = "500 14px " + fontBase;
+        var weekLines = wrapCanvasText(ctx, m.weekCode + " • " + m.weekRange, contentW);
+
+        ctx.font = "500 14px " + fontBase;
+        for (var er = 0; er < earningRows.length; er++) {
+          earningRows[er].subLines = wrapCanvasText(ctx, earningRows[er].sub, maxLeftW);
+        }
+        var kasbonRows = [];
+        if (m.hasKasbon) {
+          ctx.font = "600 15px " + fontBase;
+          for (var kr = 0; kr < m.kasbonItems.length; kr++) {
+            var item = m.kasbonItems[kr];
+            kasbonRows.push({
+              lines: wrapCanvasText(ctx, item.label, maxLeftW),
+              val: "-" + fmtRp(item.amount)
+            });
+          }
+        }
+
+        var y = 34;
+        y += storeLines.length * 18 + 6;
+        y += 34;
+        y += techLines.length * 26 + 4;
+        y += weekLines.length * 20 + 18;
+        y += 18;
+        for (var ei = 0; ei < earningRows.length; ei++) {
+          y += 22 + earningRows[ei].subLines.length * 18 + 12;
+        }
+        if (m.hasKasbon) {
+          y += 16 + 24;
+          for (var ki = 0; ki < kasbonRows.length; ki++) {
+            y += Math.max(1, kasbonRows[ki].lines.length) * 20 + 10;
+          }
+        }
+        y += 12 + 62 + 18;
+        var statusLineText = m.statusLabel + (m.statusDateText ? " • " + m.statusDateText : "");
+        ctx.font = "700 14px " + fontBase;
+        var statusLines = wrapCanvasText(ctx, statusLineText, contentW - 90);
+        y += Math.max(1, statusLines.length) * 20 + 20;
+        y += 26;
+        var H = Math.max(420, y);
+
+        canvas.width = W * scale;
+        canvas.height = H * scale;
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#006D32";
+        ctx.fillRect(0, 0, W, 10);
+
+        var curY = 34;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = "#64748b";
+        ctx.font = "700 14px " + fontBase;
+        storeLines.forEach(function (ln) {
+          ctx.fillText(ln, P, curY);
+          curY += 18;
+        });
+        curY += 4;
+        ctx.fillStyle = "#006D32";
+        ctx.font = "800 26px " + fontBase;
+        ctx.fillText("SLIP GAJI", P, curY);
+        curY += 34;
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 22px " + fontBase;
+        techLines.forEach(function (ln) {
+          ctx.fillText(ln, P, curY);
+          curY += 26;
+        });
+        curY += 2;
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "500 14px " + fontBase;
+        weekLines.forEach(function (ln) {
+          ctx.fillText(ln, P, curY);
+          curY += 20;
+        });
+        curY += 12;
+
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(P, curY);
+        ctx.lineTo(W - P, curY);
+        ctx.stroke();
+        curY += 18;
+
+        earningRows.forEach(function (row) {
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "700 16px " + fontBase;
+          ctx.fillText(row.label, P, curY);
+
+          ctx.textAlign = "right";
+          ctx.font = "700 16px " + fontBase;
+          ctx.fillText(row.val, W - P, curY);
+          curY += 22;
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#64748b";
+          ctx.font = "500 14px " + fontBase;
+          row.subLines.forEach(function (sl) {
+            ctx.fillText(sl, P, curY);
+            curY += 18;
+          });
+          curY += 12;
+        });
+
+        if (m.hasKasbon) {
+          ctx.save();
+          ctx.setLineDash([6, 5]);
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.beginPath();
+          ctx.moveTo(P, curY);
+          ctx.lineTo(W - P, curY);
+          ctx.stroke();
+          ctx.restore();
+          curY += 14;
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#b91c1c";
+          ctx.font = "700 13px " + fontBase;
+          ctx.fillText("POTONGAN BON / KASBON", P, curY);
+          curY += 22;
+
+          kasbonRows.forEach(function (kr) {
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#b91c1c";
+            ctx.font = "700 15px " + fontBase;
+            ctx.fillText(kr.val, W - P, curY);
+
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "600 15px " + fontBase;
+            kr.lines.forEach(function (kl) {
+              ctx.fillText(kl, P, curY);
+              curY += 20;
+            });
+            curY += 10;
+          });
+        }
+
+        curY += 8;
+        ctx.fillStyle = "#ecfdf5";
+        ctx.strokeStyle = "#86efac";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(P, curY, contentW, 58, 10);
+        } else {
+          ctx.rect(P, curY, contentW, 58);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#065f46";
+        ctx.font = "800 18px " + fontBase;
+        ctx.fillText("TOTAL", P + 16, curY + 29);
+
+        ctx.textAlign = "right";
+        ctx.font = "800 24px " + fontBase;
+        ctx.fillText(fmtRp(m.totalPay), W - P - 16, curY + 29);
+        curY += 74;
+
+        ctx.textBaseline = "top";
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#475569";
+        ctx.font = "700 14px " + fontBase;
+        ctx.fillText("Status", P, curY);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = m.statusKind === "paid" ? "#006D32" : (m.statusKind === "estimate" ? "#b45309" : "#1e293b");
+        ctx.font = "700 14px " + fontBase;
+        statusLines.forEach(function (sl) {
+          ctx.fillText(sl, W - P, curY);
+          curY += 20;
+        });
+
+        curY += 12;
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 12px " + fontBase;
+        ctx.fillText("Diterbitkan dari Laporan Web", P, curY);
+
+        var slug = (m.techName + "-" + m.weekCode)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "") || "teknisi";
+        var filename = "slip-gaji-" + slug + ".png";
+
+        function triggerHref(href, revokeAfter) {
+          var a = document.createElement("a");
+          a.href = href;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          if (revokeAfter) {
+            setTimeout(function () { URL.revokeObjectURL(href); }, 3000);
+          }
+        }
+
+        if (canvas.toBlob) {
+          canvas.toBlob(function (blob) {
+            if (blob) {
+              triggerHref(URL.createObjectURL(blob), true);
+            } else {
+              triggerHref(canvas.toDataURL("image/png"), false);
+            }
+          }, "image/png");
+        } else {
+          triggerHref(canvas.toDataURL("image/png"), false);
+        }
+      }
+
+      function openSlipGajiModal(tech, ep, defaultTargetPoints) {
+        closeSlipGajiModal();
+        var m = buildSlipModel(tech, ep, defaultTargetPoints);
+
+        var backdrop = el("div", "slip-modal-backdrop no-print");
+        backdrop.setAttribute("role", "dialog");
+        backdrop.setAttribute("aria-modal", "true");
+        backdrop.setAttribute("aria-label", "Slip Gaji " + m.techName + " " + m.weekCode);
+
+        var card = el("div", "slip-modal-card");
+        var header = el("div", "slip-header");
+        header.appendChild(el("div", "slip-store", m.storeName));
+        header.appendChild(el("div", "slip-title", "SLIP GAJI"));
+        header.appendChild(el("div", "slip-tech", m.techName));
+        header.appendChild(el("div", "slip-week", m.weekCode + " • " + m.weekRange));
+        card.appendChild(header);
+
+        function addSlipRow(label, sub, valStr, isNeg) {
+          var row = el("div", "slip-row");
+          var left = el("div", "slip-row-left");
+          left.appendChild(el("div", "slip-row-label", label));
+          if (sub) left.appendChild(el("div", "slip-row-sub", sub));
+          row.appendChild(left);
+          row.appendChild(el("div", "slip-row-val" + (isNeg ? " delta-text-neg" : ""), valStr));
+          return row;
+        }
+
+        var list = el("div", "slip-list");
+        list.appendChild(addSlipRow("Gaji Pokok", m.presentFormula, fmtRp(m.presentPay), false));
+        if (m.hasPaidLeave) {
+          list.appendChild(addSlipRow("Izin Dibayar", m.paidLeaveFormula, fmtRp(m.paidLeavePay), false));
+        }
+        list.appendChild(addSlipRow("Bonus Poin", m.pointFormula, fmtRp(m.pointBonus), false));
+        if (m.hasTargetBonus) {
+          list.appendChild(addSlipRow("Bonus Target", m.targetFormula, fmtRp(m.targetBonus), false));
+        }
+        card.appendChild(list);
+
+        if (m.hasKasbon) {
+          var kSec = el("div", "slip-section-kasbon");
+          kSec.appendChild(el("div", "slip-kasbon-title", "Potongan Bon / Kasbon"));
+          for (var ki = 0; ki < m.kasbonItems.length; ki++) {
+            var item = m.kasbonItems[ki];
+            kSec.appendChild(addSlipRow(item.label, "", "-" + fmtRp(item.amount), true));
+          }
+          card.appendChild(kSec);
+        }
+
+        var totalBox = el("div", "slip-total-box");
+        totalBox.appendChild(el("div", "slip-total-label", "TOTAL"));
+        totalBox.appendChild(el("div", "slip-total-val", fmtRp(m.totalPay)));
+        card.appendChild(totalBox);
+
+        var stRow = el("div", "slip-status-row");
+        stRow.appendChild(el("span", "strong", "Status"));
+        var stRight = el("div", "slip-status-right");
+        stRight.appendChild(el("span", "tech-pill " + m.statusPillCls, m.statusLabel));
+        if (m.statusDateText) stRight.appendChild(el("span", "tech-sub", m.statusDateText));
+        stRow.appendChild(stRight);
+        card.appendChild(stRow);
+
+        var actions = el("div", "slip-actions");
+        var dlBtn = el("button", "btn btn-primary", "Unduh Gambar");
+        dlBtn.type = "button";
+        dlBtn.addEventListener("click", function () {
+          downloadSlipImage(m);
+        });
+        var closeBtn = el("button", "btn btn-outline", "Tutup");
+        closeBtn.type = "button";
+        closeBtn.addEventListener("click", closeSlipGajiModal);
+        actions.appendChild(dlBtn);
+        actions.appendChild(closeBtn);
+        card.appendChild(actions);
+
+        backdrop.appendChild(card);
+        backdrop.addEventListener("click", function (ev) {
+          if (ev.target === backdrop) closeSlipGajiModal();
+        });
+        activeSlipEscHandler = function (ev) {
+          if (ev.key === "Escape") closeSlipGajiModal();
+        };
+        document.addEventListener("keydown", activeSlipEscHandler);
+        document.body.appendChild(backdrop);
+        activeSlipModal = backdrop;
+        closeBtn.focus();
+      }
+
       function openTechDetail(techKey) {
         state.techSavedScrollY = window.scrollY || window.pageYOffset || 0;
         state.selectedTechKey = techKey;
@@ -4525,7 +5187,8 @@
             if (stCode === "ALPHA") { sText = "Alpha"; sCls = "pill-danger"; }
             else if (stCode === "IZIN") { sText = "Izin"; sCls = "pill-est"; }
             else if (da.late || stCode === "TERLAMBAT") {
-              sText = "Terlambat" + (Number(da.lateMin) > 0 ? " " + da.lateMin + " mnt" : "");
+              var lateDur = fmtLateDuration(da.lateMin, false);
+              sText = "Terlambat" + (lateDur ? " " + lateDur : "");
               sCls = "pill-warn";
             }
             tdS.appendChild(el("span", "tech-pill " + sCls, sText));
@@ -4587,12 +5250,27 @@
           var eTbody = el("tbody");
           for (var ei = 0; ei < techPays.length; ei++) {
             var ep = techPays[ei];
-            var eTr = el("tr");
+            var eTr = el("tr", "tech-clickable-row");
+            eTr.setAttribute("tabindex", "0");
+            eTr.setAttribute("role", "button");
+            eTr.setAttribute("aria-label", "Buka slip gaji minggu " + (ep.weekCode || ""));
+            (function (slipItem) {
+              eTr.addEventListener("click", function () {
+                openSlipGajiModal(tech, slipItem, defaultTargetPoints);
+              });
+              eTr.addEventListener("keydown", function (ev) {
+                if (ev.key === "Enter" || ev.key === " ") {
+                  ev.preventDefault();
+                  openSlipGajiModal(tech, slipItem, defaultTargetPoints);
+                }
+              });
+            })(ep);
 
             var tdW = el("td");
             tdW.setAttribute("data-label", "Minggu");
             tdW.appendChild(el("div", "strong", ep.weekCode || "-"));
             tdW.appendChild(el("div", "tech-sub", fmtShortDate(ep.weekStart) + " - " + fmtHumanDate(ep.weekEnd)));
+            tdW.appendChild(el("div", "tech-slip-hint", "Lihat slip →"));
             eTr.appendChild(tdW);
 
             var tdBase = el("td", "num");
@@ -4920,7 +5598,8 @@
             if (mode === "masuk") {
               var mText = it.todayCheckInAt ? fmtTimeOnly(it.todayCheckInAt) : "Masuk";
               if (it.todayIsLate) {
-                var lateText = mText + " • Telat" + (it.todayLateMin > 0 ? " " + it.todayLateMin + "m" : "");
+                var todayLateDur = fmtLateDuration(it.todayLateMin, true);
+                var lateText = mText + " • Telat" + (todayLateDur ? " " + todayLateDur : "");
                 rowEl.appendChild(el("span", "tech-pill pill-warn", lateText));
               } else {
                 rowEl.appendChild(el("span", "today-item-meta", mText));
