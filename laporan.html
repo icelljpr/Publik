@@ -838,6 +838,94 @@
         text-align: left;
         flex: 0 0 auto;
       }
+      .svc-ticket-table tr.clickable-row:hover,
+      .svc-ticket-table tr.clickable-row:focus-visible {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .svc-ticket-table tr.selected-row {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .ticket-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .svc-ticket-table tbody tr.clickable-row {
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .svc-ticket-table tbody tr.clickable-row:hover td,
+    .svc-ticket-table tbody tr.clickable-row:focus-visible td {
+      background: var(--accent-soft);
+    }
+    .svc-ticket-table tbody tr.clickable-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .svc-ticket-table tbody tr.selected-row td {
+      background: var(--accent-soft);
+    }
+    .ticket-detail-box {
+      margin-bottom: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--accent);
+      background: var(--surface-alt);
+      scroll-margin-top: 16px;
+    }
+    .ticket-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ticket-detail-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .ticket-detail-code {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+    .ticket-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px 14px;
+    }
+    .ticket-detail-full {
+      grid-column: 1 / -1;
+    }
+    .ticket-parts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .ticket-part-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .ticket-part-price {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     @media print {
       @page { margin: 12mm; }
@@ -1002,9 +1090,16 @@
         selectedChartDate: null,
         selectedMonthKey: null,
         expandedOldestIdx: null,
+        oldestSavedScrollY: 0,
+        oldestScrollPending: false,
+        oldestRestoreScrollY: null,
         serviceDetail: null,
         serviceDetailSearch: "",
-        serviceDetailScrollPending: false
+        serviceDetailScrollPending: false,
+        serviceDetailSavedScrollY: 0,
+        selectedTicket: null,
+        selectedTicketScrollPending: false,
+        serviceDetailRestoreScrollY: null
       };
 
       function fmtRp(val) {
@@ -1177,9 +1272,14 @@
         state.selectedChartDate = null;
         state.selectedMonthKey = null;
         state.expandedOldestIdx = null;
+        state.oldestScrollPending = false;
+        state.oldestRestoreScrollY = null;
         state.serviceDetail = null;
         state.serviceDetailSearch = "";
         state.serviceDetailScrollPending = false;
+        state.selectedTicket = null;
+        state.selectedTicketScrollPending = false;
+        state.serviceDetailRestoreScrollY = null;
 
         storeNameEl.textContent = payload.storeName || "Laporan Toko";
         generatedAtEl.textContent = "Terakhir diterbitkan: " + fmtDateTime(payload.generatedAt);
@@ -1195,9 +1295,14 @@
         state.selectedChartDate = null;
         state.selectedMonthKey = null;
         state.expandedOldestIdx = null;
+        state.oldestScrollPending = false;
+        state.oldestRestoreScrollY = null;
         state.serviceDetail = null;
         state.serviceDetailSearch = "";
         state.serviceDetailScrollPending = false;
+        state.selectedTicket = null;
+        state.selectedTicketScrollPending = false;
+        state.serviceDetailRestoreScrollY = null;
         reportBody.textContent = "";
         printMetaEl.textContent = "";
         pwdInput.value = "";
@@ -2420,13 +2525,163 @@
       }
 
       function fmtDurationMs(ms, count) {
-        if (!count || count <= 0 || !Number.isFinite(ms)) return "-";
+        if (!count || count <= 0 || !Number.isFinite(ms)) return "Belum ada data";
         var avgMs = ms / count;
         var mins = avgMs / 60000;
         if (mins < 60) return numFmt.format(Math.max(1, Math.round(mins))) + " menit";
         var hours = mins / 60;
         if (hours < 24) return pctFmt.format(hours) + " jam";
         return pctFmt.format(hours / 24) + " hari";
+      }
+
+      function endOfDayMillis(dateKey) {
+        var dt = parseDateKey(dateKey);
+        if (!dt) return 0;
+        dt.setHours(23, 59, 59, 999);
+        return dt.getTime();
+      }
+
+      function computePreviousEndIssueCounts(prevEndDateKey) {
+        var all = Array.isArray(state.data && state.data.serviceTickets) ? state.data.serviceTickets : [];
+        if (!prevEndDateKey || all.length === 0) return { hasData: false };
+        var cutoffTs = endOfDayMillis(prevEndDateKey);
+        if (!cutoffTs) return { hasData: false };
+
+        var minHistoryTs = 0;
+        var existedAtCutoff = 0;
+        var withHistoryAtCutoff = 0;
+        var overdue = 0, waitingParts = 0, waitingConfirm = 0, unpicked = 0, antri = 0;
+        var overdueMs = 3 * 86400000;
+        var nonActive = { SELESAI: true, DIAMBIL: true, DIBATALKAN: true, TIDAK_BISA: true };
+
+        for (var i = 0; i < all.length; i++) {
+          var t = all[i];
+          var hist = Array.isArray(t.history) ? t.history : [];
+          var statusAtCutoff = null;
+          for (var j = 0; j < hist.length; j++) {
+            var ht = Number(hist[j].t) || 0;
+            if (ht > 0 && (minHistoryTs === 0 || ht < minHistoryTs)) minHistoryTs = ht;
+            if (ht > 0 && ht <= cutoffTs) {
+              statusAtCutoff = String(hist[j].s || "");
+            }
+          }
+          var createdAt = Number(t.createdAt) || 0;
+          if (createdAt > 0 && createdAt <= cutoffTs) {
+            existedAtCutoff += 1;
+            if (statusAtCutoff) {
+              withHistoryAtCutoff += 1;
+              var isAct = !nonActive[statusAtCutoff];
+              if (isAct && (cutoffTs - createdAt) > overdueMs) overdue += 1;
+              if (isAct && statusAtCutoff === "MENUNGGU_SPAREPART") waitingParts += 1;
+              if (isAct && statusAtCutoff === "KONFIRMASI") waitingConfirm += 1;
+              if (statusAtCutoff === "SELESAI") unpicked += 1;
+              if (isAct && statusAtCutoff === "ANTRI") antri += 1;
+            }
+          }
+        }
+
+        if (minHistoryTs === 0 || cutoffTs < minHistoryTs) return { hasData: false };
+        if (existedAtCutoff > 0 && withHistoryAtCutoff === 0) return { hasData: false };
+        if (existedAtCutoff > 0 && (withHistoryAtCutoff / existedAtCutoff) < 0.5) return { hasData: false };
+        return {
+          hasData: true,
+          overdue: overdue,
+          waitingParts: waitingParts,
+          waitingConfirm: waitingConfirm,
+          unpicked: unpicked,
+          antri: antri
+        };
+      }
+
+      function buildWaitingPartList() {
+        var all = Array.isArray(state.data && state.data.serviceTickets) ? state.data.serviceTickets : [];
+        var map = Object.create(null);
+        var order = [];
+        all.forEach(function (t) {
+          if (!(t.isActive === true && t.status === "MENUNGGU_SPAREPART")) return;
+          var raw = String(t.waitingPartName || "").trim();
+          var key = raw.toLowerCase();
+          var disp = raw || "(Nama belum diisi)";
+          if (!map[key]) {
+            map[key] = { key: key, name: disp, count: 0 };
+            order.push(key);
+          }
+          map[key].count += 1;
+        });
+        var list = order.map(function (k) { return map[k]; });
+        list.sort(function (a, b) {
+          if (b.count !== a.count) return b.count - a.count;
+          return a.name.localeCompare(b.name, "id");
+        });
+        return list;
+      }
+
+      function buildStageBottleneckCard(stageStats) {
+        var card = el("div", "card");
+        var defs = [
+          { key: "antri_check", label: "Antri Pengecekan", sub: "ANTRI, DIAGNOSA" },
+          { key: "process", label: "Proses Servis", sub: "DISETUJUI, DIKERJAKAN" },
+          { key: "waiting_parts", label: "Menunggu Sparepart", sub: "MENUNGGU_SPAREPART" },
+          { key: "waiting_confirm", label: "Menunggu Konfirmasi", sub: "KONFIRMASI" },
+          { key: "ready_pickup", label: "Siap Diambil", sub: "SELESAI → Diambil" }
+        ];
+        var stats = stageStats && typeof stageStats === "object" ? stageStats : {};
+        var maxAvgMs = 0;
+        var slowestLabel = "";
+        var anyData = false;
+        var rows = defs.map(function (d) {
+          var s = stats[d.key] || {};
+          var sumMs = Number(s.sumMs) || 0;
+          var cnt = Number(s.count) || 0;
+          var avgMs = (cnt > 0 && sumMs > 0) ? (sumMs / cnt) : 0;
+          if (cnt > 0) {
+            anyData = true;
+            if (avgMs > maxAvgMs) {
+              maxAvgMs = avgMs;
+              slowestLabel = d.label;
+            }
+          }
+          return { key: d.key, label: d.label, sub: d.sub, sumMs: sumMs, count: cnt, avgMs: avgMs };
+        });
+
+        var head = el("div", "card-title");
+        head.appendChild(el("span", null, "Macetnya di Tahap Mana"));
+        head.appendChild(el("span", "muted-note", anyData && slowestLabel ? ("Terlama: " + slowestLabel) : "Belum ada data"));
+        card.appendChild(head);
+
+        if (!anyData) {
+          card.appendChild(el("p", "muted-note", "Belum ada data riwayat status yang cukup."));
+          return card;
+        }
+
+        var list = el("div", "method-list");
+        rows.forEach(function (r) {
+          var wrap = el("div", "method-item");
+          var top = el("div", "method-head");
+          var nameWrap = el("span");
+          nameWrap.appendChild(el("span", null, r.label));
+          nameWrap.appendChild(el("span", "muted-note", " · " + r.sub));
+          top.appendChild(nameWrap);
+          if (r.count > 0) {
+            top.appendChild(el("span", null, fmtDurationMs(r.sumMs, r.count) + " (" + numFmt.format(r.count) + " unit)"));
+          } else {
+            top.appendChild(el("span", "muted-note", "Belum ada data"));
+          }
+          wrap.appendChild(top);
+          var track = el("div", "bar-track");
+          var fill = el("div", "bar-fill");
+          if (r.count > 0 && maxAvgMs > 0) {
+            fill.style.width = Math.max(3, (r.avgMs / maxAvgMs) * 100).toFixed(1) + "%";
+            fill.style.background = (r.avgMs === maxAvgMs) ? "var(--neg)" : "var(--accent)";
+          } else {
+            fill.style.width = "0%";
+          }
+          track.appendChild(fill);
+          wrap.appendChild(track);
+          list.appendChild(wrap);
+        });
+        card.appendChild(list);
+        return card;
       }
 
       function buildRankList(mapObj, limit) {
@@ -2463,14 +2718,15 @@
         }
         var list = el("div", "method-list");
         entries.forEach(function (item) {
-          var isSel = onItemClick && selectedName && selectedName === item.name;
+          var itemKey = (item.key !== undefined && item.key !== null) ? item.key : item.name;
+          var isSel = onItemClick && selectedName !== null && selectedName !== undefined && selectedName === itemKey;
           var wrap = onItemClick
             ? el("button", "bar-btn" + (isSel ? " is-selected" : ""))
             : el("div", "method-item");
           if (onItemClick) {
             wrap.type = "button";
             wrap.setAttribute("aria-pressed", isSel ? "true" : "false");
-            wrap.addEventListener("click", function () { onItemClick(item.name); });
+            wrap.addEventListener("click", function () { onItemClick(itemKey); });
           }
           var top = el("div", "method-head");
           top.appendChild(el("span", null, item.name));
@@ -2514,12 +2770,125 @@
           state.serviceDetail = null;
           state.serviceDetailSearch = "";
           state.serviceDetailScrollPending = false;
+          state.selectedTicket = null;
+          state.selectedTicketScrollPending = false;
+          state.serviceDetailRestoreScrollY = null;
         } else {
           state.serviceDetail = { type: type, key: key };
           state.serviceDetailSearch = "";
           state.serviceDetailScrollPending = true;
+          state.selectedTicket = null;
+          state.selectedTicketScrollPending = false;
+          state.serviceDetailRestoreScrollY = null;
         }
         render();
+      }
+
+      function hasNonEmptyText(v) {
+        return v !== null && v !== undefined && String(v).trim().length > 0;
+      }
+
+      function buildTicketDetailView(ticket, onBack, shouldScroll) {
+        var box = el("div", "ticket-detail-box");
+        var head = el("div", "ticket-detail-head");
+        var left = el("div", "ticket-detail-head-left");
+
+        var backBtn = el("button", "btn btn-outline", "← Kembali");
+        backBtn.type = "button";
+        backBtn.style.minHeight = "36px";
+        backBtn.style.padding = "6px 12px";
+        backBtn.style.fontSize = "12.5px";
+        backBtn.addEventListener("click", onBack);
+        left.appendChild(backBtn);
+
+        if (hasNonEmptyText(ticket.serviceId)) {
+          left.appendChild(el("span", "ticket-detail-code", String(ticket.serviceId).trim()));
+        } else {
+          left.appendChild(el("span", "ticket-detail-code", "Detail Tiket"));
+        }
+        if (ticket.isWarrantyClaim === true) {
+          left.appendChild(el("span", "delta delta-neu", "Klaim Garansi"));
+        }
+        head.appendChild(left);
+
+        var stLabel = hasNonEmptyText(ticket.statusLabel) ? ticket.statusLabel : (ticket.status || "");
+        if (hasNonEmptyText(stLabel)) {
+          head.appendChild(el("span", "delta delta-neu", String(stLabel).trim()));
+        }
+        box.appendChild(head);
+
+        var grid = el("div", "ticket-detail-grid");
+        function addField(label, value, fullWidth) {
+          if (!hasNonEmptyText(value)) return;
+          var item = el("div", fullWidth ? "ticket-detail-full" : null);
+          item.appendChild(el("div", "detail-item-label", label));
+          item.appendChild(el("div", "detail-item-val", String(value).trim()));
+          grid.appendChild(item);
+        }
+
+        var statusDisplay = stLabel;
+        if (ticket.status === "MENUNGGU_SPAREPART" && hasNonEmptyText(ticket.waitingPartName)) {
+          statusDisplay = statusDisplay + " (Part: " + String(ticket.waitingPartName).trim() + ")";
+        }
+        var createdMs = Number(ticket.createdAt) || 0;
+        var completedMs = Number(ticket.completedAt) || 0;
+        var pickedUpMs = Number(ticket.pickedUpAt) || 0;
+        var serviceFeeVal = Number(ticket.serviceFee) || 0;
+        var totalPriceVal = Number(ticket.totalPrice) || 0;
+        var dpVal = Number(ticket.downPayment) || 0;
+        var ageDaysVal = ticket.ageDays;
+
+        addField("Kode Tiket", ticket.serviceId, false);
+        addField("Nama", ticket.customerName, false);
+        addField("HP", ticket.deviceModel, false);
+        addField("IMEI", ticket.imei, false);
+        addField("Keluhan", ticket.damageDescription, true);
+        addField("Jenis Servis", ticket.jenisServis, false);
+        addField("Teknisi", ticket.technicianName, false);
+        addField("Status", statusDisplay, false);
+        addField("Tanggal Masuk", createdMs > 0 ? fmtDateTime(createdMs) : "", false);
+        addField("Selesai", completedMs > 0 ? fmtDateTime(completedMs) : "", false);
+        addField("Diambil", pickedUpMs > 0 ? fmtDateTime(pickedUpMs) : "", false);
+        if (createdMs > 0 && ageDaysVal !== null && ageDaysVal !== undefined && Number.isFinite(Number(ageDaysVal))) {
+          addField("Umur", numFmt.format(Number(ageDaysVal)) + " hari", false);
+        }
+
+        var parts = Array.isArray(ticket.parts) ? ticket.parts : [];
+        if (parts.length > 0) {
+          var partWrap = el("div", "ticket-detail-full");
+          partWrap.appendChild(el("div", "detail-item-label", "Sparepart"));
+          var pList = el("div", "ticket-parts-list");
+          parts.forEach(function (p) {
+            var pName = hasNonEmptyText(p && p.name) ? String(p.name).trim() : "";
+            var pQty = Number(p && p.qty) || 1;
+            var pSell = Number(p && p.sellPrice) || 0;
+            if (!pName) return;
+            var row = el("div", "ticket-part-row");
+            row.appendChild(el("span", null, pName + " × " + numFmt.format(pQty)));
+            if (pSell > 0) {
+              row.appendChild(el("span", "ticket-part-price", fmtRp(pSell * pQty)));
+            }
+            pList.appendChild(row);
+          });
+          if (pList.children.length > 0) {
+            partWrap.appendChild(pList);
+            grid.appendChild(partWrap);
+          }
+        }
+
+        if (serviceFeeVal > 0) addField("Jasa", fmtRp(serviceFeeVal), false);
+        if (totalPriceVal > 0) addField("Total", fmtRp(totalPriceVal), false);
+        if (dpVal > 0) addField("DP", fmtRp(dpVal), false);
+        addField("Catatan", ticket.notes, true);
+
+        box.appendChild(grid);
+
+        if (shouldScroll) {
+          setTimeout(function () {
+            if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 0);
+        }
+        return box;
       }
 
       function getServiceDetailSpec(detail, bounds) {
@@ -2528,12 +2897,28 @@
         var note = "";
         var predicate = function () { return false; };
         var isBrand = detail.type === "brand";
+        var isWaitingPart = detail.type === "waiting_part";
 
         if (isBrand) {
           title = "Merk HP: " + detail.key;
           note = fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end);
           predicate = function (t) {
             return t.createdDate && t.createdDate >= bounds.start && t.createdDate <= bounds.end && t.brand === detail.key;
+          };
+        } else if (isWaitingPart) {
+          var partKey = String(detail.key || "").trim().toLowerCase();
+          var partLabel = partKey ? detail.key : "(Nama belum diisi)";
+          all.forEach(function (t) {
+            if (t.isActive === true && t.status === "MENUNGGU_SPAREPART") {
+              var raw = String(t.waitingPartName || "").trim();
+              if (raw.toLowerCase() === partKey && raw) partLabel = raw;
+            }
+          });
+          title = "Menunggu Part: " + partLabel;
+          note = "Saat ini · tidak mengikuti filter";
+          predicate = function (t) {
+            return t.isActive === true && t.status === "MENUNGGU_SPAREPART" &&
+              String(t.waitingPartName || "").trim().toLowerCase() === partKey;
           };
         } else {
           switch (detail.key) {
@@ -2636,6 +3021,9 @@
           state.serviceDetail = null;
           state.serviceDetailSearch = "";
           state.serviceDetailScrollPending = false;
+          state.selectedTicket = null;
+          state.selectedTicketScrollPending = false;
+          state.serviceDetailRestoreScrollY = null;
           render();
         });
         head.appendChild(closeBtn);
@@ -2644,6 +3032,21 @@
         if (!hasTickets) {
           panel.appendChild(el("p", "muted-note", "Terbitkan ulang laporan dari aplikasi agar daftar unit detail tersedia."));
           return panel;
+        }
+
+        if (state.selectedTicket) {
+          var scrollDet = state.selectedTicketScrollPending;
+          state.selectedTicketScrollPending = false;
+          panel.appendChild(buildTicketDetailView(
+            state.selectedTicket,
+            function () {
+              state.selectedTicket = null;
+              state.selectedTicketScrollPending = false;
+              state.serviceDetailRestoreScrollY = state.serviceDetailSavedScrollY;
+              render();
+            },
+            scrollDet
+          ));
         }
 
         // 5. Detail merk HP juga menampilkan jumlah per tipe
@@ -2730,12 +3133,35 @@
           emptyNote.classList.add("hidden");
 
           filtered.forEach(function (t) {
-            var tr = el("tr");
+            var isSelRow = state.selectedTicket &&
+              state.selectedTicket.serviceId === t.serviceId &&
+              state.selectedTicket.createdAt === t.createdAt;
+            var tr = el("tr", "clickable-row" + (isSelRow ? " selected-row" : ""));
+            tr.setAttribute("tabindex", "0");
+            tr.setAttribute("role", "button");
+            function openRow() {
+              state.serviceDetailSavedScrollY = window.scrollY || window.pageYOffset || 0;
+              state.selectedTicket = t;
+              state.selectedTicketScrollPending = true;
+              state.serviceDetailRestoreScrollY = null;
+              render();
+            }
+            tr.addEventListener("click", openRow);
+            tr.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openRow();
+              }
+            });
+            var dmgVal = t.damageDescription || "-";
+            if (t.waitingPartName && t.status === "MENUNGGU_SPAREPART") {
+              dmgVal = dmgVal + " (Part: " + t.waitingPartName + ")";
+            }
             var cells = [
               { label: "Kode Tiket", val: t.serviceId || "-" },
               { label: "Nama", val: t.customerName || "-" },
               { label: "HP", val: t.deviceModel || "-" },
-              { label: "Keluhan", val: t.damageDescription || "-" },
+              { label: "Keluhan", val: dmgVal },
               { label: "Teknisi", val: t.technicianName || "-" },
               { label: "Status", val: t.statusLabel || t.status || "-" },
               { label: "Tgl Masuk", val: t.createdAt ? fmtDateTime(t.createdAt) : "-" }
@@ -2760,7 +3186,13 @@
           paintRows();
         });
 
-        if (state.serviceDetailScrollPending) {
+        if (state.serviceDetailRestoreScrollY !== null && state.serviceDetailRestoreScrollY !== undefined) {
+          var restoreY = state.serviceDetailRestoreScrollY;
+          state.serviceDetailRestoreScrollY = null;
+          setTimeout(function () {
+            window.scrollTo(0, restoreY);
+          }, 0);
+        } else if (state.serviceDetailScrollPending) {
           state.serviceDetailScrollPending = false;
           setTimeout(function () {
             if (panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2822,7 +3254,31 @@
         var unitGrid = el("div", "kpi-grid");
         var dIn = computeTrendDelta(curr.repairsIn, prev.repairsIn, false);
         var dDone = computeTrendDelta(curr.repairsDone, prev.repairsDone, false);
-        var doneRate = curr.repairsIn > 0 ? (curr.repairsDone / curr.repairsIn) * 100 : 0;
+        var allTicketsForDone = Array.isArray(state.data && state.data.serviceTickets) ? state.data.serviceTickets : null;
+        var doneFromCurr = 0;
+        var doneFromPrev = 0;
+        if (allTicketsForDone) {
+          for (var di = 0; di < allTicketsForDone.length; di++) {
+            var tk = allTicketsForDone[di];
+            if (tk.doneDate && tk.doneDate >= bounds.start && tk.doneDate <= bounds.end) {
+              if (tk.createdDate && tk.createdDate >= bounds.start && tk.createdDate <= bounds.end) {
+                doneFromCurr += 1;
+              } else {
+                doneFromPrev += 1;
+              }
+            }
+          }
+        }
+        var missingDoneCount = Number(sSnap.missingDoneDateCount) || 0;
+        var doneRate = curr.repairsIn > 0
+          ? Math.min(100, ((allTicketsForDone ? doneFromCurr : 0) / curr.repairsIn) * 100)
+          : 0;
+        var doneBreakdown = allTicketsForDone
+          ? (numFmt.format(doneFromCurr) + " dari unit masuk periode ini, " + numFmt.format(doneFromPrev) + " dari periode sebelumnya")
+          : "";
+        var doneSub = allTicketsForDone
+          ? ("Rasio selesai " + pctFmt.format(doneRate) + "% · " + bounds.prevLabel)
+          : ("Rasio selesai — · " + bounds.prevLabel);
         var avgText = fmtDurationMs(curr.repairDurationSumMs, curr.repairDurationCount);
 
         unitGrid.appendChild(makeCardClickable(
@@ -2830,8 +3286,21 @@
           isServiceDetailSelected("card", "in"),
           function () { toggleServiceDetail("card", "in"); }
         ));
+        var doneCard = buildKpiCard("Selesai", numFmt.format(curr.repairsDone) + " unit", dDone, doneSub);
+        if (doneBreakdown) {
+          var doneMeta = el("div", "kpi-meta");
+          doneMeta.appendChild(el("div", "kpi-meta-note", doneBreakdown));
+          if (missingDoneCount > 0) {
+            doneMeta.appendChild(el("div", "kpi-meta-note text-warn", numFmt.format(missingDoneCount) + " unit tanpa tanggal selesai"));
+          }
+          doneCard.appendChild(doneMeta);
+        } else if (missingDoneCount > 0) {
+          var doneMetaOnly = el("div", "kpi-meta");
+          doneMetaOnly.appendChild(el("div", "kpi-meta-note text-warn", numFmt.format(missingDoneCount) + " unit tanpa tanggal selesai"));
+          doneCard.appendChild(doneMetaOnly);
+        }
         unitGrid.appendChild(makeCardClickable(
-          buildKpiCard("Selesai", numFmt.format(curr.repairsDone) + " unit", dDone, "Rasio selesai " + pctFmt.format(doneRate) + "% · " + bounds.prevLabel),
+          doneCard,
           isServiceDetailSelected("card", "done"),
           function () { toggleServiceDetail("card", "done"); }
         ));
@@ -2857,33 +3326,41 @@
         ));
         frag.appendChild(unitGrid);
 
-        // 3. Kartu masalah (▲▼ hanya untuk Garansi, semua bisa diketuk)
+        // 3. Kartu masalah (▲▼ dari riwayat di akhir periode sebelumnya; Garansi ikut filter)
         var probHead = el("div", "section-heading");
         probHead.appendChild(el("span", "section-heading-title", "Pantauan Masalah"));
-        probHead.appendChild(el("span", "muted-note", "Ketuk kartu untuk rincian · Garansi ikut filter"));
+        probHead.appendChild(el("span", "muted-note", "Ketuk kartu untuk rincian · ▲▼ vs akhir " + fmtShortDate(bounds.prevEnd)));
         frag.appendChild(probHead);
 
+        var prevIssues = computePreviousEndIssueCounts(bounds.prevEnd);
+        function issueDelta(currCount, prevCount) {
+          if (!prevIssues.hasData) return { text: "Belum ada data", cls: "delta delta-neu" };
+          return computeTrendDelta(currCount, prevCount, true);
+        }
+        var issueCmpNote = prevIssues.hasData
+          ? ("vs akhir " + fmtShortDate(bounds.prevEnd))
+          : "Riwayat periode sebelumnya belum cukup";
+
         var probGrid = el("div", "kpi-grid");
-        var nowTag = { text: "Saat ini", cls: "delta delta-neu" };
-        var overCard = buildKpiCard("Overdue (>3 hari)", numFmt.format(overdueCount) + " unit", nowTag, "Aktif lebih dari 3 hari");
+        var overCard = buildKpiCard("Overdue (>3 hari)", numFmt.format(overdueCount) + " unit", issueDelta(overdueCount, prevIssues.overdue), "Aktif >3 hari · " + issueCmpNote);
         if (overdueCount > 0) overCard.querySelector(".kpi-value").classList.add("text-neg");
         probGrid.appendChild(makeCardClickable(overCard, isServiceDetailSelected("card", "overdue"), function () { toggleServiceDetail("card", "overdue"); }));
 
-        var partCard = buildKpiCard("Menunggu Sparepart", numFmt.format(waitingParts) + " unit", nowTag, "Status Menunggu Sparepart");
+        var partCard = buildKpiCard("Menunggu Sparepart", numFmt.format(waitingParts) + " unit", issueDelta(waitingParts, prevIssues.waitingParts), "Status Menunggu Sparepart · " + issueCmpNote);
         if (waitingParts > 0) partCard.querySelector(".kpi-value").classList.add("text-warn");
         probGrid.appendChild(makeCardClickable(partCard, isServiceDetailSelected("card", "waiting_parts"), function () { toggleServiceDetail("card", "waiting_parts"); }));
 
-        var confCard = buildKpiCard("Menunggu Konfirmasi", numFmt.format(waitingConfirm) + " unit", nowTag, "Status Konfirmasi");
+        var confCard = buildKpiCard("Menunggu Konfirmasi", numFmt.format(waitingConfirm) + " unit", issueDelta(waitingConfirm, prevIssues.waitingConfirm), "Status Konfirmasi · " + issueCmpNote);
         if (waitingConfirm > 0) confCard.querySelector(".kpi-value").classList.add("text-warn");
         probGrid.appendChild(makeCardClickable(confCard, isServiceDetailSelected("card", "waiting_confirm"), function () { toggleServiceDetail("card", "waiting_confirm"); }));
 
         probGrid.appendChild(makeCardClickable(
-          buildKpiCard("Selesai Belum Diambil", numFmt.format(unpickedCount) + " unit", nowTag, "Status Selesai"),
+          buildKpiCard("Selesai Belum Diambil", numFmt.format(unpickedCount) + " unit", issueDelta(unpickedCount, prevIssues.unpicked), "Status Selesai · " + issueCmpNote),
           isServiceDetailSelected("card", "unpicked"),
           function () { toggleServiceDetail("card", "unpicked"); }
         ));
         probGrid.appendChild(makeCardClickable(
-          buildKpiCard("Antri", numFmt.format(queueAntri) + " unit", nowTag, "Status Antri"),
+          buildKpiCard("Antri", numFmt.format(queueAntri) + " unit", issueDelta(queueAntri, prevIssues.antri), "Status Antri · " + issueCmpNote),
           isServiceDetailSelected("card", "antri"),
           function () { toggleServiceDetail("card", "antri"); }
         ));
@@ -2903,6 +3380,26 @@
         frag.appendChild(probGrid);
 
         if (state.serviceDetail && state.serviceDetail.type === "card") {
+          frag.appendChild(buildServiceDetailPanel(state.serviceDetail, bounds));
+        }
+
+        // 3b. Macetnya di Tahap Mana & Sparepart Penyebab Macet
+        var bottleneckGrid = el("div", "split-grid");
+        bottleneckGrid.appendChild(buildStageBottleneckCard(sSnap.stageStats));
+        var waitingPartList = buildWaitingPartList();
+        var hasTicketsForParts = Array.isArray(state.data && state.data.serviceTickets);
+        bottleneckGrid.appendChild(buildHorizontalBarCard(
+          "Sparepart Penyebab Macet",
+          "Ketuk sparepart untuk rincian unit menunggu",
+          waitingPartList,
+          hasTicketsForParts ? "Tidak ada unit menunggu sparepart saat ini." : "Belum ada data.",
+          "var(--warn)",
+          function (partKey) { toggleServiceDetail("waiting_part", partKey); },
+          state.serviceDetail && state.serviceDetail.type === "waiting_part" ? state.serviceDetail.key : null
+        ));
+        frag.appendChild(bottleneckGrid);
+
+        if (state.serviceDetail && state.serviceDetail.type === "waiting_part") {
           frag.appendChild(buildServiceDetailPanel(state.serviceDetail, bounds));
         }
 
@@ -3115,8 +3612,22 @@
         if (oldestActive.length === 0) {
           oldCard.appendChild(el("p", "muted-note", "Tidak ada unit servis aktif saat ini."));
         } else {
+          if (state.expandedOldestIdx !== null && oldestActive[state.expandedOldestIdx]) {
+            var scrollOld = state.oldestScrollPending;
+            state.oldestScrollPending = false;
+            oldCard.appendChild(buildTicketDetailView(
+              oldestActive[state.expandedOldestIdx],
+              function () {
+                state.expandedOldestIdx = null;
+                state.oldestScrollPending = false;
+                state.oldestRestoreScrollY = state.oldestSavedScrollY;
+                render();
+              },
+              scrollOld
+            ));
+          }
           var oWrap = el("div", "table-wrap");
-          var oTbl = el("table");
+          var oTbl = el("table", "svc-ticket-table");
           var oHead = el("thead");
           var oHr = el("tr");
           ["Pelanggan", "HP", "Keluhan", "Umur", "Status"].forEach(function (h, idx) {
@@ -3131,53 +3642,56 @@
             var age = Number(u.ageDays) || 0;
             var isOver = age > 3;
             var tr = el("tr", "clickable-row" + (isExp ? " selected-row" : ""));
-            tr.addEventListener("click", function () {
-              state.expandedOldestIdx = (state.expandedOldestIdx === idx) ? null : idx;
+            tr.setAttribute("tabindex", "0");
+            tr.setAttribute("role", "button");
+            function openOldest() {
+              state.oldestSavedScrollY = window.scrollY || window.pageYOffset || 0;
+              state.expandedOldestIdx = idx;
+              state.oldestScrollPending = true;
+              state.oldestRestoreScrollY = null;
               render();
+            }
+            tr.addEventListener("click", openOldest);
+            tr.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openOldest();
+              }
             });
             var custTd = el("td");
+            custTd.setAttribute("data-label", "Pelanggan");
             custTd.appendChild(el("div", null, u.customerName || "-"));
             if (u.isWarrantyClaim) {
               custTd.appendChild(el("div", "oldest-sub", "Klaim Garansi"));
             }
             tr.appendChild(custTd);
-            tr.appendChild(el("td", null, u.deviceModel || "-"));
+            var hpTd = el("td", null, u.deviceModel || "-");
+            hpTd.setAttribute("data-label", "HP");
+            tr.appendChild(hpTd);
             var dmg = String(u.damageDescription || "-");
-            tr.appendChild(el("td", null, dmg.length > 48 ? (dmg.slice(0, 48) + "...") : dmg));
+            var dmgTd = el("td", null, dmg.length > 48 ? (dmg.slice(0, 48) + "...") : dmg);
+            dmgTd.setAttribute("data-label", "Keluhan");
+            tr.appendChild(dmgTd);
             var ageTd = el("td", "num");
+            ageTd.setAttribute("data-label", "Umur");
             ageTd.appendChild(el("span", isOver ? "delta delta-neg" : "delta delta-neu", numFmt.format(age) + " hari"));
             tr.appendChild(ageTd);
-            tr.appendChild(el("td", null, u.statusLabel || u.status || "-"));
+            var stTd = el("td", null, u.statusLabel || u.status || "-");
+            stTd.setAttribute("data-label", "Status");
+            tr.appendChild(stTd);
             oBody.appendChild(tr);
-
-            if (isExp) {
-              var dTr = el("tr", "oldest-detail-row");
-              var dTd = el("td");
-              dTd.colSpan = 5;
-              var dGrid = el("div", "detail-grid");
-              [
-                { k: "Kode Tiket", v: u.serviceId || "-" },
-                { k: "Tanggal Masuk", v: fmtDateTime(u.createdAt) },
-                { k: "Status", v: u.statusLabel || u.status || "-" },
-                { k: "Jenis Servis", v: u.jenisServis || "Belum diisi" },
-                { k: "Teknisi", v: u.technicianName || "Belum ditugaskan" },
-                { k: "Garansi", v: u.isWarrantyClaim ? "Ya (Klaim Garansi)" : "Bukan" },
-                { k: "Keluhan Lengkap", v: u.damageDescription || "-" },
-                { k: "Catatan", v: u.notes || "-" }
-              ].forEach(function (info) {
-                var box = el("div");
-                box.appendChild(el("div", "detail-item-label", info.k));
-                box.appendChild(el("div", "detail-item-val", info.v));
-                dGrid.appendChild(box);
-              });
-              dTd.appendChild(dGrid);
-              dTr.appendChild(dTd);
-              oBody.appendChild(dTr);
-            }
           });
           oTbl.appendChild(oBody);
           oWrap.appendChild(oTbl);
           oldCard.appendChild(oWrap);
+
+          if (state.oldestRestoreScrollY !== null && state.oldestRestoreScrollY !== undefined) {
+            var oldRestoreY = state.oldestRestoreScrollY;
+            state.oldestRestoreScrollY = null;
+            setTimeout(function () {
+              window.scrollTo(0, oldRestoreY);
+            }, 0);
+          }
         }
         frag.appendChild(oldCard);
 
@@ -3377,6 +3891,12 @@
           state.serviceDetail = null;
           state.serviceDetailSearch = "";
           state.serviceDetailScrollPending = false;
+          state.selectedTicket = null;
+          state.selectedTicketScrollPending = false;
+          state.serviceDetailRestoreScrollY = null;
+          state.expandedOldestIdx = null;
+          state.oldestScrollPending = false;
+          state.oldestRestoreScrollY = null;
         }
         var all = tabBar.querySelectorAll("button[data-tab]");
         for (var i = 0; i < all.length; i++) {
