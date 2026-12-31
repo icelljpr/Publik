@@ -693,6 +693,107 @@
       color: var(--muted);
       margin-top: 2px;
     }
+    .is-clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .is-clickable:hover,
+    .is-clickable:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+      outline: none;
+    }
+    .kpi-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+    }
+    .bar-btn {
+      display: block;
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      padding: 6px 8px;
+      margin: 0;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .bar-btn:hover,
+    .bar-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      outline: none;
+    }
+    .bar-btn.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .svc-detail-panel {
+      border: 2px solid var(--accent);
+      scroll-margin-top: 16px;
+    }
+    .svc-detail-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .svc-detail-search {
+      flex: 1 1 220px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .svc-detail-search:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .brand-models-box {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .brand-models-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .brand-models-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .brand-model-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--text);
+    }
+    .brand-model-chip strong {
+      color: var(--accent-text);
+    }
+    .svc-ticket-table {
+      min-width: 760px;
+    }
     .print-only-meta {
       display: none;
     }
@@ -704,6 +805,39 @@
       .kpi-value { font-size: 18px; }
       .cond-label { font-size: 24px; }
       .cond-banner { padding: 14px; }
+      .svc-ticket-table {
+        min-width: 0;
+        width: 100%;
+      }
+      .svc-ticket-table thead { display: none; }
+      .svc-ticket-table tbody,
+      .svc-ticket-table tr,
+      .svc-ticket-table td { display: block; width: 100%; }
+      .svc-ticket-table tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        background: var(--surface-alt);
+      }
+      .svc-ticket-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        padding: 3px 0;
+        border-bottom: none;
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+      .svc-ticket-table td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-align: left;
+        flex: 0 0 auto;
+      }
     }
     @media print {
       @page { margin: 12mm; }
@@ -867,7 +1001,10 @@
         tab: "ringkasan",
         selectedChartDate: null,
         selectedMonthKey: null,
-        expandedOldestIdx: null
+        expandedOldestIdx: null,
+        serviceDetail: null,
+        serviceDetailSearch: "",
+        serviceDetailScrollPending: false
       };
 
       function fmtRp(val) {
@@ -1040,6 +1177,9 @@
         state.selectedChartDate = null;
         state.selectedMonthKey = null;
         state.expandedOldestIdx = null;
+        state.serviceDetail = null;
+        state.serviceDetailSearch = "";
+        state.serviceDetailScrollPending = false;
 
         storeNameEl.textContent = payload.storeName || "Laporan Toko";
         generatedAtEl.textContent = "Terakhir diterbitkan: " + fmtDateTime(payload.generatedAt);
@@ -1055,6 +1195,9 @@
         state.selectedChartDate = null;
         state.selectedMonthKey = null;
         state.expandedOldestIdx = null;
+        state.serviceDetail = null;
+        state.serviceDetailSearch = "";
+        state.serviceDetailScrollPending = false;
         reportBody.textContent = "";
         printMetaEl.textContent = "";
         pwdInput.value = "";
@@ -2301,7 +2444,7 @@
         return limit ? entries.slice(0, limit) : entries;
       }
 
-      function buildHorizontalBarCard(titleText, noteText, entries, emptyText, barColor) {
+      function buildHorizontalBarCard(titleText, noteText, entries, emptyText, barColor, onItemClick, selectedName) {
         var card = el("div", "card");
         var head = el("div", "card-title");
         head.appendChild(el("span", null, titleText));
@@ -2320,7 +2463,15 @@
         }
         var list = el("div", "method-list");
         entries.forEach(function (item) {
-          var wrap = el("div", "method-item");
+          var isSel = onItemClick && selectedName && selectedName === item.name;
+          var wrap = onItemClick
+            ? el("button", "bar-btn" + (isSel ? " is-selected" : ""))
+            : el("div", "method-item");
+          if (onItemClick) {
+            wrap.type = "button";
+            wrap.setAttribute("aria-pressed", isSel ? "true" : "false");
+            wrap.addEventListener("click", function () { onItemClick(item.name); });
+          }
           var top = el("div", "method-head");
           top.appendChild(el("span", null, item.name));
           var pct = total > 0 ? (item.count / total) * 100 : 0;
@@ -2336,6 +2487,286 @@
         });
         card.appendChild(list);
         return card;
+      }
+
+      function makeCardClickable(card, isSelected, onToggle) {
+        card.classList.add("is-clickable");
+        if (isSelected) card.classList.add("is-selected");
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        card.addEventListener("click", onToggle);
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onToggle();
+          }
+        });
+        return card;
+      }
+
+      function isServiceDetailSelected(type, key) {
+        return !!(state.serviceDetail && state.serviceDetail.type === type && state.serviceDetail.key === key);
+      }
+
+      function toggleServiceDetail(type, key) {
+        if (isServiceDetailSelected(type, key)) {
+          state.serviceDetail = null;
+          state.serviceDetailSearch = "";
+          state.serviceDetailScrollPending = false;
+        } else {
+          state.serviceDetail = { type: type, key: key };
+          state.serviceDetailSearch = "";
+          state.serviceDetailScrollPending = true;
+        }
+        render();
+      }
+
+      function getServiceDetailSpec(detail, bounds) {
+        var all = Array.isArray(state.data && state.data.serviceTickets) ? state.data.serviceTickets : [];
+        var title = "Detail Unit";
+        var note = "";
+        var predicate = function () { return false; };
+        var isBrand = detail.type === "brand";
+
+        if (isBrand) {
+          title = "Merk HP: " + detail.key;
+          note = fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end);
+          predicate = function (t) {
+            return t.createdDate && t.createdDate >= bounds.start && t.createdDate <= bounds.end && t.brand === detail.key;
+          };
+        } else {
+          switch (detail.key) {
+            case "in":
+              title = "Unit Masuk";
+              note = fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end);
+              predicate = function (t) { return t.createdDate && t.createdDate >= bounds.start && t.createdDate <= bounds.end; };
+              break;
+            case "done":
+              title = "Unit Selesai";
+              note = fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end);
+              predicate = function (t) { return t.doneDate && t.doneDate >= bounds.start && t.doneDate <= bounds.end; };
+              break;
+            case "active":
+              title = "Masih Proses (Antrian Aktif)";
+              note = "Saat ini · tidak mengikuti filter";
+              predicate = function (t) { return t.isActive === true; };
+              break;
+            case "canceled":
+              title = "Batal / Tidak Bisa";
+              note = fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end);
+              predicate = function (t) { return t.cancelDate && t.cancelDate >= bounds.start && t.cancelDate <= bounds.end; };
+              break;
+            case "avg_duration":
+              title = "Unit Selesai (Rata-rata Pengerjaan)";
+              note = fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end);
+              predicate = function (t) {
+                return t.doneDate && t.doneDate >= bounds.start && t.doneDate <= bounds.end && t.hasDuration === true;
+              };
+              break;
+            case "overdue":
+              title = "Overdue (>3 hari)";
+              note = "Saat ini · tidak mengikuti filter";
+              predicate = function (t) { return t.isOverdue === true; };
+              break;
+            case "waiting_parts":
+              title = "Menunggu Sparepart";
+              note = "Saat ini · tidak mengikuti filter";
+              predicate = function (t) { return t.isActive === true && t.status === "MENUNGGU_SPAREPART"; };
+              break;
+            case "waiting_confirm":
+              title = "Menunggu Konfirmasi";
+              note = "Saat ini · tidak mengikuti filter";
+              predicate = function (t) { return t.isActive === true && t.status === "KONFIRMASI"; };
+              break;
+            case "unpicked":
+              title = "Selesai Belum Diambil";
+              note = "Saat ini · tidak mengikuti filter";
+              predicate = function (t) { return t.status === "SELESAI"; };
+              break;
+            case "antri":
+              title = "Antri";
+              note = "Saat ini · tidak mengikuti filter";
+              predicate = function (t) { return t.isActive === true && t.status === "ANTRI"; };
+              break;
+            case "warranty":
+              title = "Klaim Garansi";
+              note = fmtShortDate(bounds.start) + " - " + fmtShortDate(bounds.end);
+              predicate = function (t) {
+                return t.createdDate && t.createdDate >= bounds.start && t.createdDate <= bounds.end && t.isWarrantyClaim === true;
+              };
+              break;
+          }
+        }
+
+        var items = all.filter(predicate);
+        items.sort(function (a, b) {
+          var da = Number(a.createdAt) || 0;
+          var db = Number(b.createdAt) || 0;
+          if (da !== db) return da - db;
+          return String(a.serviceId || "").localeCompare(String(b.serviceId || ""), "id");
+        });
+        return { title: title, note: note, items: items, isBrand: isBrand };
+      }
+
+      function buildServiceDetailPanel(detail, bounds) {
+        var hasTickets = Array.isArray(state.data && state.data.serviceTickets);
+        var spec = getServiceDetailSpec(detail, bounds);
+
+        var panel = el("div", "card svc-detail-panel");
+        var head = el("div", "card-title");
+        var titleWrap = el("div");
+        titleWrap.appendChild(el("span", null, spec.title + " "));
+        var countBadge = el("span", "muted-note", numFmt.format(spec.items.length) + " unit");
+        titleWrap.appendChild(countBadge);
+        if (spec.note) {
+          var subLine = el("div", "muted-note", spec.note);
+          subLine.style.fontWeight = "500";
+          subLine.style.marginTop = "2px";
+          titleWrap.appendChild(subLine);
+        }
+        head.appendChild(titleWrap);
+
+        var closeBtn = el("button", "btn btn-outline", "Tutup");
+        closeBtn.type = "button";
+        closeBtn.style.minHeight = "36px";
+        closeBtn.style.padding = "6px 14px";
+        closeBtn.style.fontSize = "12.5px";
+        closeBtn.addEventListener("click", function () {
+          state.serviceDetail = null;
+          state.serviceDetailSearch = "";
+          state.serviceDetailScrollPending = false;
+          render();
+        });
+        head.appendChild(closeBtn);
+        panel.appendChild(head);
+
+        if (!hasTickets) {
+          panel.appendChild(el("p", "muted-note", "Terbitkan ulang laporan dari aplikasi agar daftar unit detail tersedia."));
+          return panel;
+        }
+
+        // 5. Detail merk HP juga menampilkan jumlah per tipe
+        if (spec.isBrand && spec.items.length > 0) {
+          var modelMap = Object.create(null);
+          var modelOrder = [];
+          spec.items.forEach(function (t) {
+            var disp = String(t.deviceModel || "").trim() || "Tidak diketahui";
+            var key = disp.toLowerCase();
+            if (!modelMap[key]) {
+              modelMap[key] = { name: disp, count: 0 };
+              modelOrder.push(key);
+            }
+            modelMap[key].count += 1;
+          });
+          var modelList = modelOrder.map(function (k) { return modelMap[k]; });
+          modelList.sort(function (a, b) {
+            if (b.count !== a.count) return b.count - a.count;
+            return a.name.localeCompare(b.name, "id");
+          });
+
+          var mbBox = el("div", "brand-models-box");
+          mbBox.appendChild(el("div", "brand-models-title", "Jumlah per Tipe (" + numFmt.format(modelList.length) + " tipe)"));
+          var mbList = el("div", "brand-models-list");
+          modelList.forEach(function (m) {
+            var chip = el("span", "brand-model-chip");
+            chip.appendChild(el("span", null, m.name));
+            chip.appendChild(el("strong", null, numFmt.format(m.count)));
+            mbList.appendChild(chip);
+          });
+          mbBox.appendChild(mbList);
+          panel.appendChild(mbBox);
+        }
+
+        var ctrl = el("div", "svc-detail-controls");
+        var searchInput = el("input", "svc-detail-search");
+        searchInput.type = "search";
+        searchInput.placeholder = "Cari kode tiket, nama, HP, keluhan, teknisi, status...";
+        searchInput.value = state.serviceDetailSearch || "";
+        ctrl.appendChild(searchInput);
+        panel.appendChild(ctrl);
+
+        var wrap = el("div", "table-wrap");
+        var tbl = el("table", "svc-ticket-table");
+        var thead = el("thead");
+        var hr = el("tr");
+        ["Kode Tiket", "Nama", "HP", "Keluhan", "Teknisi", "Status", "Tgl Masuk", "Umur"].forEach(function (h, idx) {
+          hr.appendChild(el("th", idx === 7 ? "num" : null, h));
+        });
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        var tbody = el("tbody");
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        panel.appendChild(wrap);
+
+        var emptyNote = el("p", "muted-note", "");
+        emptyNote.style.marginTop = "8px";
+        panel.appendChild(emptyNote);
+
+        function paintRows() {
+          var q = String(state.serviceDetailSearch || "").trim().toLowerCase();
+          var filtered = !q ? spec.items : spec.items.filter(function (t) {
+            var hay = [
+              t.serviceId, t.customerName, t.deviceModel, t.damageDescription,
+              t.technicianName, t.statusLabel, t.status, t.createdDate
+            ].join(" ").toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+          countBadge.textContent = q
+            ? (numFmt.format(filtered.length) + " dari " + numFmt.format(spec.items.length) + " unit")
+            : (numFmt.format(spec.items.length) + " unit");
+
+          tbody.textContent = "";
+          if (filtered.length === 0) {
+            wrap.classList.add("hidden");
+            emptyNote.classList.remove("hidden");
+            emptyNote.textContent = spec.items.length === 0
+              ? "Tidak ada unit pada kategori ini."
+              : "Tidak ada unit yang cocok dengan pencarian.";
+            return;
+          }
+          wrap.classList.remove("hidden");
+          emptyNote.classList.add("hidden");
+
+          filtered.forEach(function (t) {
+            var tr = el("tr");
+            var cells = [
+              { label: "Kode Tiket", val: t.serviceId || "-" },
+              { label: "Nama", val: t.customerName || "-" },
+              { label: "HP", val: t.deviceModel || "-" },
+              { label: "Keluhan", val: t.damageDescription || "-" },
+              { label: "Teknisi", val: t.technicianName || "-" },
+              { label: "Status", val: t.statusLabel || t.status || "-" },
+              { label: "Tgl Masuk", val: t.createdAt ? fmtDateTime(t.createdAt) : "-" }
+            ];
+            cells.forEach(function (c) {
+              var td = el("td", null, c.val);
+              td.setAttribute("data-label", c.label);
+              tr.appendChild(td);
+            });
+            var age = Number(t.ageDays) || 0;
+            var ageTd = el("td", "num");
+            ageTd.setAttribute("data-label", "Umur");
+            ageTd.appendChild(el("span", (t.isActive && age > 3) ? "delta delta-neg" : "delta delta-neu", numFmt.format(age) + " hari"));
+            tr.appendChild(ageTd);
+            tbody.appendChild(tr);
+          });
+        }
+
+        paintRows();
+        searchInput.addEventListener("input", function () {
+          state.serviceDetailSearch = searchInput.value;
+          paintRows();
+        });
+
+        if (state.serviceDetailScrollPending) {
+          state.serviceDetailScrollPending = false;
+          setTimeout(function () {
+            if (panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 0);
+        }
+        return panel;
       }
 
       function renderServis(curr, prev, bounds) {
@@ -2382,10 +2813,10 @@
         banner.appendChild(bannerStats);
         frag.appendChild(banner);
 
-        // 2. Kartu unit
+        // 2. Kartu unit (semua bisa diketuk)
         var unitHead = el("div", "section-heading");
         unitHead.appendChild(el("span", "section-heading-title", "Ringkasan Unit"));
-        unitHead.appendChild(el("span", "muted-note", "Masih Proses menunjukkan kondisi saat ini"));
+        unitHead.appendChild(el("span", "muted-note", "Ketuk kartu untuk rincian · Masih Proses = saat ini"));
         frag.appendChild(unitHead);
 
         var unitGrid = el("div", "kpi-grid");
@@ -2394,50 +2825,86 @@
         var doneRate = curr.repairsIn > 0 ? (curr.repairsDone / curr.repairsIn) * 100 : 0;
         var avgText = fmtDurationMs(curr.repairDurationSumMs, curr.repairDurationCount);
 
-        unitGrid.appendChild(buildKpiCard("Masuk", numFmt.format(curr.repairsIn) + " unit", dIn, bounds.prevLabel));
-        unitGrid.appendChild(buildKpiCard("Selesai", numFmt.format(curr.repairsDone) + " unit", dDone, "Rasio selesai " + pctFmt.format(doneRate) + "% · " + bounds.prevLabel));
-        unitGrid.appendChild(buildKpiCard("Masih Proses", numFmt.format(activeCount) + " unit", { text: "Saat ini", cls: "delta delta-neu" }, "Total antrian aktif"));
-        unitGrid.appendChild(buildKpiCard("Batal / Tidak Bisa", numFmt.format(curr.repairsCanceled) + " unit", null, bounds.label));
-        unitGrid.appendChild(buildKpiCard(
-          "Rata-rata Pengerjaan",
-          avgText,
-          null,
-          curr.repairDurationCount > 0 ? ("dari " + numFmt.format(curr.repairDurationCount) + " unit selesai") : "Belum ada data durasi"
+        unitGrid.appendChild(makeCardClickable(
+          buildKpiCard("Masuk", numFmt.format(curr.repairsIn) + " unit", dIn, bounds.prevLabel),
+          isServiceDetailSelected("card", "in"),
+          function () { toggleServiceDetail("card", "in"); }
+        ));
+        unitGrid.appendChild(makeCardClickable(
+          buildKpiCard("Selesai", numFmt.format(curr.repairsDone) + " unit", dDone, "Rasio selesai " + pctFmt.format(doneRate) + "% · " + bounds.prevLabel),
+          isServiceDetailSelected("card", "done"),
+          function () { toggleServiceDetail("card", "done"); }
+        ));
+        unitGrid.appendChild(makeCardClickable(
+          buildKpiCard("Masih Proses", numFmt.format(activeCount) + " unit", { text: "Saat ini", cls: "delta delta-neu" }, "Total antrian aktif"),
+          isServiceDetailSelected("card", "active"),
+          function () { toggleServiceDetail("card", "active"); }
+        ));
+        unitGrid.appendChild(makeCardClickable(
+          buildKpiCard("Batal / Tidak Bisa", numFmt.format(curr.repairsCanceled) + " unit", null, bounds.label),
+          isServiceDetailSelected("card", "canceled"),
+          function () { toggleServiceDetail("card", "canceled"); }
+        ));
+        unitGrid.appendChild(makeCardClickable(
+          buildKpiCard(
+            "Rata-rata Pengerjaan",
+            avgText,
+            null,
+            curr.repairDurationCount > 0 ? ("dari " + numFmt.format(curr.repairDurationCount) + " unit selesai") : "Belum ada data durasi"
+          ),
+          isServiceDetailSelected("card", "avg_duration"),
+          function () { toggleServiceDetail("card", "avg_duration"); }
         ));
         frag.appendChild(unitGrid);
 
-        // 3. Kartu masalah (▲▼ hanya untuk Garansi)
+        // 3. Kartu masalah (▲▼ hanya untuk Garansi, semua bisa diketuk)
         var probHead = el("div", "section-heading");
         probHead.appendChild(el("span", "section-heading-title", "Pantauan Masalah"));
-        probHead.appendChild(el("span", "muted-note", "Garansi mengikuti filter · lainnya kondisi saat ini"));
+        probHead.appendChild(el("span", "muted-note", "Ketuk kartu untuk rincian · Garansi ikut filter"));
         frag.appendChild(probHead);
 
         var probGrid = el("div", "kpi-grid");
         var nowTag = { text: "Saat ini", cls: "delta delta-neu" };
         var overCard = buildKpiCard("Overdue (>3 hari)", numFmt.format(overdueCount) + " unit", nowTag, "Aktif lebih dari 3 hari");
         if (overdueCount > 0) overCard.querySelector(".kpi-value").classList.add("text-neg");
-        probGrid.appendChild(overCard);
+        probGrid.appendChild(makeCardClickable(overCard, isServiceDetailSelected("card", "overdue"), function () { toggleServiceDetail("card", "overdue"); }));
 
         var partCard = buildKpiCard("Menunggu Sparepart", numFmt.format(waitingParts) + " unit", nowTag, "Status Menunggu Sparepart");
         if (waitingParts > 0) partCard.querySelector(".kpi-value").classList.add("text-warn");
-        probGrid.appendChild(partCard);
+        probGrid.appendChild(makeCardClickable(partCard, isServiceDetailSelected("card", "waiting_parts"), function () { toggleServiceDetail("card", "waiting_parts"); }));
 
         var confCard = buildKpiCard("Menunggu Konfirmasi", numFmt.format(waitingConfirm) + " unit", nowTag, "Status Konfirmasi");
         if (waitingConfirm > 0) confCard.querySelector(".kpi-value").classList.add("text-warn");
-        probGrid.appendChild(confCard);
+        probGrid.appendChild(makeCardClickable(confCard, isServiceDetailSelected("card", "waiting_confirm"), function () { toggleServiceDetail("card", "waiting_confirm"); }));
 
-        probGrid.appendChild(buildKpiCard("Selesai Belum Diambil", numFmt.format(unpickedCount) + " unit", nowTag, "Status Selesai"));
-        probGrid.appendChild(buildKpiCard("Antri", numFmt.format(queueAntri) + " unit", nowTag, "Status Antri"));
+        probGrid.appendChild(makeCardClickable(
+          buildKpiCard("Selesai Belum Diambil", numFmt.format(unpickedCount) + " unit", nowTag, "Status Selesai"),
+          isServiceDetailSelected("card", "unpicked"),
+          function () { toggleServiceDetail("card", "unpicked"); }
+        ));
+        probGrid.appendChild(makeCardClickable(
+          buildKpiCard("Antri", numFmt.format(queueAntri) + " unit", nowTag, "Status Antri"),
+          isServiceDetailSelected("card", "antri"),
+          function () { toggleServiceDetail("card", "antri"); }
+        ));
 
         var warrantyRate = curr.repairsDone > 0 ? (curr.repairsWarranty / curr.repairsDone) * 100 : 0;
         var dWarranty = computeTrendDelta(curr.repairsWarranty, prev.repairsWarranty, true);
-        probGrid.appendChild(buildKpiCard(
-          "Garansi",
-          numFmt.format(curr.repairsWarranty) + " unit",
-          dWarranty,
-          pctFmt.format(warrantyRate) + "% dari selesai · " + bounds.prevLabel
+        probGrid.appendChild(makeCardClickable(
+          buildKpiCard(
+            "Garansi",
+            numFmt.format(curr.repairsWarranty) + " unit",
+            dWarranty,
+            pctFmt.format(warrantyRate) + "% dari selesai · " + bounds.prevLabel
+          ),
+          isServiceDetailSelected("card", "warranty"),
+          function () { toggleServiceDetail("card", "warranty"); }
         ));
         frag.appendChild(probGrid);
+
+        if (state.serviceDetail && state.serviceDetail.type === "card") {
+          frag.appendChild(buildServiceDetailPanel(state.serviceDetail, bounds));
+        }
 
         // 4. Grafik: tren masuk vs selesai, donat status aktif, bar jenisServis, bar merk HP
         var chartsGrid1 = el("div", "split-grid");
@@ -2625,12 +3092,18 @@
         ));
         chartsGrid2.appendChild(buildHorizontalBarCard(
           "Merk HP Terbanyak",
-          "Redmi & Poco masuk Xiaomi",
+          "Ketuk merk untuk rincian tipe · Redmi & Poco masuk Xiaomi",
           buildRankList(curr.byBrand, 8),
           "Belum ada data merk HP pada periode ini.",
-          "var(--profit)"
+          "var(--profit)",
+          function (brandName) { toggleServiceDetail("brand", brandName); },
+          state.serviceDetail && state.serviceDetail.type === "brand" ? state.serviceDetail.key : null
         ));
         frag.appendChild(chartsGrid2);
+
+        if (state.serviceDetail && state.serviceDetail.type === "brand") {
+          frag.appendChild(buildServiceDetailPanel(state.serviceDetail, bounds));
+        }
 
         // 5. Lima unit aktif tertua (tidak mengikuti filter periode)
         var oldCard = el("div", "card");
@@ -2900,6 +3373,11 @@
         var btn = e.target.closest("button[data-tab]");
         if (!btn) return;
         state.tab = btn.getAttribute("data-tab");
+        if (state.tab !== "servis") {
+          state.serviceDetail = null;
+          state.serviceDetailSearch = "";
+          state.serviceDetailScrollPending = false;
+        }
         var all = tabBar.querySelectorAll("button[data-tab]");
         for (var i = 0; i < all.length; i++) {
           all[i].classList.toggle("active", all[i] === btn);
