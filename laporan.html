@@ -305,7 +305,7 @@
     }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -315,6 +315,7 @@
       border-radius: var(--radius-lg);
       padding: 14px 16px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
     .kpi-label {
       font-size: 12px;
@@ -336,6 +337,40 @@
       flex-wrap: wrap;
       font-size: 12px;
       color: var(--muted);
+    }
+    .kpi-meta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .kpi-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+    .kpi-meta-label {
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+    .kpi-meta-val {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .kpi-meta-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
     }
     .delta {
       display: inline-block;
@@ -538,6 +573,7 @@
       .container { padding: 12px; }
       .topbar { padding: 14px; }
       .store-name { font-size: 18px; }
+      .kpi-grid { grid-template-columns: 1fr; }
       .kpi-value { font-size: 18px; }
     }
     @media print {
@@ -1247,7 +1283,7 @@
         return { text: sign + pctFmt.format(pct) + "%", cls: cls, diff: curr - prev };
       }
 
-      function buildKpiCard(label, valueText, deltaObj, subNote) {
+      function buildKpiCard(label, valueText, deltaObj, subNote, metaItems) {
         var card = el("div", "kpi-card");
         card.appendChild(el("div", "kpi-label", label));
         card.appendChild(el("div", "kpi-value", valueText));
@@ -1261,7 +1297,53 @@
           }
           card.appendChild(sub);
         }
+        if (metaItems && metaItems.length > 0) {
+          var meta = el("div", "kpi-meta");
+          for (var i = 0; i < metaItems.length; i++) {
+            var item = metaItems[i];
+            if (!item) continue;
+            if (item.note) {
+              meta.appendChild(el("div", "kpi-meta-note", item.note));
+            } else {
+              var row = el("div", "kpi-meta-row");
+              row.appendChild(el("span", "kpi-meta-label", item.label));
+              row.appendChild(el("span", "kpi-meta-val" + (item.valCls ? " " + item.valCls : ""), item.value));
+              meta.appendChild(row);
+            }
+          }
+          card.appendChild(meta);
+        }
         return card;
+      }
+
+      function computeDailyMetricStats(txDays, getter) {
+        if (!txDays || txDays.length === 0) return null;
+        var maxVal = -Infinity;
+        var maxDate = "";
+        var minVal = Infinity;
+        var minDate = "";
+        var total = 0;
+        for (var i = 0; i < txDays.length; i++) {
+          var d = txDays[i];
+          var v = Number(getter(d)) || 0;
+          total += v;
+          if (v > maxVal) {
+            maxVal = v;
+            maxDate = d.date;
+          }
+          if (v < minVal) {
+            minVal = v;
+            minDate = d.date;
+          }
+        }
+        return {
+          maxVal: maxVal,
+          maxDate: maxDate,
+          minVal: minVal,
+          minDate: minDate,
+          avg: total / txDays.length,
+          count: txDays.length
+        };
       }
 
       function listCalendarDays(startKey, endKey) {
@@ -1301,19 +1383,72 @@
         }
 
         // 1. Kartu utama: Omzet, Laba kotor, Jumlah transaksi, Selisih kas laci
+        var isSingleDay = bounds.start === bounds.end;
+        var txDays = curr.activeDays.filter(function (d) { return (Number(d.trxCount) || 0) > 0; });
+
+        var nowCal = new Date();
+        var prevCalStartDt = new Date(nowCal.getFullYear(), nowCal.getMonth() - 1, 1);
+        var prevCalEndDt = new Date(nowCal.getFullYear(), nowCal.getMonth(), 0);
+        var prevCalStart = fmtDateKey(prevCalStartDt);
+        var prevCalEnd = fmtDateKey(prevCalEndDt);
+        var prevCalMonthName = prevCalStartDt.toLocaleDateString("id-ID", { month: "long" });
+        var prevCalLabel = "Bulan lalu (" + prevCalMonthName + ")";
+        var prevCalAgg = aggregateRange(prevCalStart, prevCalEnd);
+        var prevCalSessions = filterCashSessions(prevCalStart, prevCalEnd);
+
+        function buildTxMeta(stats, isMoney, prevTotal) {
+          var items = [];
+          if (!isSingleDay) {
+            if (stats) {
+              var maxStr = isMoney ? fmtRp(stats.maxVal) : (numFmt.format(stats.maxVal) + " trx");
+              var minStr = isMoney ? fmtRp(stats.minVal) : (numFmt.format(stats.minVal) + " trx");
+              var avgStr = isMoney ? fmtRp(stats.avg) : (pctFmt.format(stats.avg) + " trx");
+              items.push({ label: "Tertinggi", value: maxStr + " (" + fmtShortDate(stats.maxDate) + ")", valCls: isMoney && stats.maxVal < 0 ? "text-neg" : "" });
+              items.push({ label: "Terendah", value: minStr + " (" + fmtShortDate(stats.minDate) + ")", valCls: isMoney && stats.minVal < 0 ? "text-neg" : "" });
+              items.push({ label: "Rata-rata/hari", value: avgStr, valCls: isMoney && stats.avg < 0 ? "text-neg" : "" });
+              items.push({ note: "Hanya hari ada transaksi · dari " + numFmt.format(stats.count) + " hari" });
+            } else {
+              items.push({ note: "Belum ada hari transaksi · dari 0 hari" });
+            }
+          }
+          items.push({
+            label: prevCalLabel,
+            value: isMoney ? fmtRp(prevTotal) : (numFmt.format(prevTotal) + " trx"),
+            valCls: isMoney && prevTotal < 0 ? "text-neg" : ""
+          });
+          return items;
+        }
+
         var grid = el("div", "kpi-grid");
         var dOmzet = computeDelta(curr.omzet, prev.omzet);
         var dGross = computeDelta(curr.grossProfit, prev.grossProfit);
         var dTrx = computeDelta(curr.trxCount, prev.trxCount);
 
-        grid.appendChild(buildKpiCard("Omzet", fmtRp(curr.omzet), dOmzet, bounds.prevLabel));
+        var omzetStats = computeDailyMetricStats(txDays, function (d) { return d.omzet; });
+        var grossStats = computeDailyMetricStats(txDays, function (d) { return d.grossProfit; });
+        var trxStats = computeDailyMetricStats(txDays, function (d) { return d.trxCount; });
+
+        grid.appendChild(buildKpiCard(
+          "Omzet",
+          fmtRp(curr.omzet),
+          dOmzet,
+          bounds.prevLabel,
+          buildTxMeta(omzetStats, true, prevCalAgg.omzet)
+        ));
         grid.appendChild(buildKpiCard(
           "Laba Kotor",
           fmtRp(curr.grossProfit),
           dGross,
-          "Modal " + fmtRp(curr.totalCost) + " · Margin " + pctFmt.format(curr.grossMarginPct) + "%"
+          "Modal " + fmtRp(curr.totalCost) + " · Margin " + pctFmt.format(curr.grossMarginPct) + "%",
+          buildTxMeta(grossStats, true, prevCalAgg.grossProfit)
         ));
-        grid.appendChild(buildKpiCard("Jumlah Transaksi", numFmt.format(curr.trxCount) + " trx", dTrx, bounds.prevLabel));
+        grid.appendChild(buildKpiCard(
+          "Jumlah Transaksi",
+          numFmt.format(curr.trxCount) + " trx",
+          dTrx,
+          bounds.prevLabel,
+          buildTxMeta(trxStats, false, prevCalAgg.trxCount)
+        ));
 
         // Status & selisih kas laci
         var openCount = 0;
@@ -1321,6 +1456,8 @@
         var totalDisc = 0;
         var totalAbsDisc = 0;
         var anyNonZeroDisc = false;
+        var maxOverVal = null;
+        var maxShortVal = null;
         for (var si = 0; si < sessions.length; si++) {
           var s = sessions[si];
           if (String(s.status || "").toUpperCase() === "OPEN") {
@@ -1331,6 +1468,8 @@
             totalDisc += dv;
             totalAbsDisc += Math.abs(dv);
             if (Math.abs(dv) >= 1) anyNonZeroDisc = true;
+            if (dv >= 1 && (maxOverVal === null || dv > maxOverVal)) maxOverVal = dv;
+            if (dv <= -1 && (maxShortVal === null || dv < maxShortVal)) maxShortVal = dv;
           }
         }
         var cashCardValue = "Belum ada shift";
@@ -1355,7 +1494,62 @@
             cashSub = closedCount + " shift ditutup";
           }
         }
-        var cashCard = buildKpiCard("Selisih Kas Laci", cashCardValue, cashDelta, cashSub);
+
+        // Selisih kas laci bulan kalender sebelumnya
+        var prevClosedCount = 0;
+        var prevTotalDisc = 0;
+        var prevTotalAbsDisc = 0;
+        var prevAnyNonZeroDisc = false;
+        for (var psi = 0; psi < prevCalSessions.length; psi++) {
+          var ps = prevCalSessions[psi];
+          if (String(ps.status || "").toUpperCase() === "OPEN") continue;
+          prevClosedCount++;
+          var pdv = Number(ps.discrepancy) || 0;
+          prevTotalDisc += pdv;
+          prevTotalAbsDisc += Math.abs(pdv);
+          if (Math.abs(pdv) >= 1) prevAnyNonZeroDisc = true;
+        }
+        var prevCashText = "Belum ada shift";
+        var prevCashCls = "";
+        if (prevClosedCount > 0) {
+          if (!prevAnyNonZeroDisc && Math.abs(prevTotalDisc) < 1) {
+            prevCashText = "Cocok (Rp 0)";
+            prevCashCls = "text-pos";
+          } else if (Math.abs(prevTotalDisc) < 1) {
+            prevCashText = "Selisih " + fmtRp(prevTotalAbsDisc);
+            prevCashCls = "text-neg";
+          } else {
+            prevCashText = (prevTotalDisc > 0 ? "+" : "") + fmtRp(prevTotalDisc);
+            prevCashCls = "text-neg";
+          }
+        }
+
+        var cashMeta = [];
+        if (!isSingleDay) {
+          if (closedCount > 0) {
+            cashMeta.push({
+              label: "Lebih terbesar",
+              value: maxOverVal !== null ? ("+" + fmtRp(maxOverVal)) : "Rp 0",
+              valCls: maxOverVal !== null ? "text-warn" : ""
+            });
+            cashMeta.push({
+              label: "Kurang terbesar",
+              value: maxShortVal !== null ? fmtRp(maxShortVal) : "Rp 0",
+              valCls: maxShortVal !== null ? "text-neg" : ""
+            });
+            cashMeta.push({
+              label: "Rata-rata/shift",
+              value: fmtRp(totalAbsDisc / closedCount),
+              valCls: totalAbsDisc >= 1 ? "text-neg" : ""
+            });
+            cashMeta.push({ note: "Nilai mutlak · dari " + numFmt.format(closedCount) + " shift ditutup" });
+          } else {
+            cashMeta.push({ note: "Belum ada shift ditutup · dari 0 shift" });
+          }
+        }
+        cashMeta.push({ label: prevCalLabel, value: prevCashText, valCls: prevCashCls });
+
+        var cashCard = buildKpiCard("Selisih Kas Laci", cashCardValue, cashDelta, cashSub, cashMeta);
         if (openCount > 0) cashCard.querySelector(".kpi-value").classList.add("text-warn");
         else if (closedCount > 0 && !anyNonZeroDisc) cashCard.querySelector(".kpi-value").classList.add("text-pos");
         else if (closedCount > 0 && anyNonZeroDisc) cashCard.querySelector(".kpi-value").classList.add("text-neg");
