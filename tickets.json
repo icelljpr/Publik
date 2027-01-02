@@ -8,9 +8,34 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798906206401
+    "generatedAt": 1798906266053
   },
   "tickets": [
+    {
+      "serviceId": "SRV-1798906257",
+      "id": 193,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
+      "isFailure": false,
+      "deviceModel": "Redmi 12C",
+      "damageDescription": "Lem lcd",
+      "customerMasked": "Pelanggan Umum",
+      "phoneLast4": "",
+      "technicianName": "teknisi1",
+      "serviceFee": 20000,
+      "partsTotal": 0,
+      "totalPrice": 20000,
+      "estimatedCost": 0,
+      "downPayment": 0,
+      "estimatedCompletionTime": "",
+      "warrantyDays": 0,
+      "parts": [],
+      "createdAt": 1798906257003,
+      "updatedAt": 1798906259708,
+      "completedAt": 1798906257003
+    },
     {
       "serviceId": "SRV-1798906196",
       "id": 192,
