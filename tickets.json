@@ -8,16 +8,16 @@
     "operatingHours": "Senin - Sabtu: 08.30- 21.00 \nIstirahat siang jam 11.30-12.30 \nIstirahat sore jam 17.00-19.00\nMinggu libur",
     "warrantyPolicy": "Garansi servis & sparepart berlaku 7 - 30 hari sesuai nota (tidak berlaku untuk kerusakan akibat jatuh, tertindih, atau terkena cairan).",
     "telegramBot": "iCell_jpr_bot",
-    "generatedAt": 1798904554018
+    "generatedAt": 1798904558835
   },
   "tickets": [
     {
       "serviceId": "SRV-1798904547",
       "id": 191,
-      "status": "SELESAI",
-      "statusLabel": "Selesai",
-      "statusStep": 4,
-      "isTerminal": false,
+      "status": "DIAMBIL",
+      "statusLabel": "Diambil",
+      "statusStep": 5,
+      "isTerminal": true,
       "isFailure": false,
       "deviceModel": "Oppo A16",
       "damageDescription": "Bms, tombol",
@@ -39,7 +39,7 @@
         }
       ],
       "createdAt": 1798904547569,
-      "updatedAt": 1798904547569,
+      "updatedAt": 1798904552764,
       "completedAt": 1798904547569
     },
     {
